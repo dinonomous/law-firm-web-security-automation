@@ -1,0 +1,47 @@
+[project]
+name = "sentinel"
+version = "0.1.0"
+description = "Scope-guarded, evidence-first web security scanner for the firm's authorized assets"
+requires-python = ">=3.12"
+dependencies = [
+    "cvss>=3.6",
+    "httpx>=0.28",
+    "pydantic>=2.10",
+]
+
+[project.scripts]
+sentinel = "sentinel.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15",
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "S", "B", "UP", "SIM", "PTH", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+
+[[tool.mypy.overrides]]
+# cvss ships no type information.
+module = ["cvss", "cvss.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ground_truth: live tests against the docker-compose targets"]

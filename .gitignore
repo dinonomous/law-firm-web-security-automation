@@ -11,3 +11,6 @@ __pycache__/
 venv/
 node_modules/
 .DS_Store
+.sentinel/
+.mypy_cache/
+.ruff_cache/
