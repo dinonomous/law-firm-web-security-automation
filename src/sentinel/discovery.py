@@ -89,11 +89,20 @@ def discover(client: httpx.Client) -> Surface:
     return Surface(tuple(sorted(routes)), {p: _baseline(client, p) for p in prefixes})
 
 
-def is_not_found(surface: Surface, response: httpx.Response) -> bool:
+def is_not_found(surface: Surface, response: httpx.Response, notes: list[str]) -> bool:
+    """`notes` is the calling check's coverage notes: relying on an unstable baseline is
+    recorded there, so the report states the reduced coverage."""
     if response.status_code in (404, 410):
         return True
-    path = response.request.url.path
-    baseline = surface.not_found.get(prefix_of(path), surface.not_found["/"])
+    prefix = prefix_of(response.request.url.path)
+    if prefix not in surface.not_found:
+        prefix = "/"
+    baseline = surface.not_found[prefix]
     if response.status_code != baseline.status:
         return False
-    return baseline.digest is None or baseline.digest == _digest(response, baseline.echoes)
+    if baseline.digest is None:
+        note = f"baseline for {prefix} unstable: same-status responses treated as not found"
+        if note not in notes:
+            notes.append(note)
+        return True
+    return baseline.digest == _digest(response, baseline.echoes)
