@@ -21,6 +21,14 @@ def test_portal_sensitive_data_leaks_password_hash(baseline: Report) -> None:
     assert "/rest/memories" in found
     assert "password" in found["/rest/memories"]["signal"]
     assert found["/rest/memories"]["severity"] == "High"
+    # Reachable anonymously, so it keeps the PR:N vector (8.7) rather than falling back to PR:L.
+    assert found["/rest/memories"]["cvss"]["score"] == 8.7
+    # /rest/2fa/status returns a fresh enrolment secret each call: a per-request value, not a
+    # stored leak, so the two-GET stable-value check must not report it.
+    assert "/rest/2fa/status" not in found
+    # The masked password on authentication-details must never be flagged (only its deluxe token).
+    if "/rest/user/authentication-details" in found:
+        assert "password" not in found["/rest/user/authentication-details"]["signal"]
 
 
 def test_marketing_has_no_token_surface(baseline: Report) -> None:

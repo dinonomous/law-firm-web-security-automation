@@ -124,8 +124,9 @@ def upload_unvalidated(responses: Sequence[httpx.Response], args: Mapping[str, s
     requires=("customer_a",),
     title="File upload does not validate file type",
     impact=(
-        "The upload endpoint accepts a disallowed file type (its own policy allows only PDF and "
-        "ZIP), so an attacker can store unexpected content such as HTML or scripts on the server."
+        "The upload endpoint accepts a file type its own declared policy disallows (the form "
+        "offers only PDF and ZIP), so server-side type validation is not enforced and cannot be "
+        "relied on to keep unexpected content out."
     ),
     remediation=(
         "Validate uploads server-side against an allowlist of expected types (by content, not "

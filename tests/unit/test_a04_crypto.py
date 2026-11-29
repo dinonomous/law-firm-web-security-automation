@@ -5,6 +5,8 @@ from collections.abc import Callable
 import httpx
 
 from sentinel.checks.a04_crypto import (
+    SENSITIVE_ANON,
+    SENSITIVE_AUTH,
     bearer_token,
     decode_jwt,
     secret_keys,
@@ -89,13 +91,27 @@ def test_sensitive_field_oracle() -> None:
         request = httpx.Request("GET", "http://x.test/rest/memories")
         return httpx.Response(status, text=body, headers={"content-type": ctype}, request=request)
 
-    leaky = resp('{"data":[{"User":{"password":"9283f1b2e966"}}]}')
+    stored = resp('{"data":[{"User":{"password":"9283f1b2e966"}}]}')
     masked = resp('{"data":{"password":"****************"}}')
     html = resp("<html>pass</html>", ctype="text/html")
-    assert sensitive_field([leaky], {}) is not None
-    assert sensitive_field([masked], {}) is None
-    assert sensitive_field([html], {}) is None
-    assert sensitive_field([resp("{}", status=404)], {}) is None
+    # Identical stored value across both probes -> stable -> fires.
+    assert sensitive_field([stored, stored], {}) is not None
+    assert sensitive_field([masked, masked], {}) is None
+    # Any non-JSON / non-success probe aborts the comparison.
+    assert sensitive_field([stored, html], {}) is None
+    assert sensitive_field([stored, resp("{}", status=404)], {}) is None
+
+
+def test_sensitive_field_ignores_per_request_secret() -> None:
+    def resp(secret: str) -> httpx.Response:
+        request = httpx.Request("GET", "http://x.test/rest/2fa/status")
+        body = f'{{"secret":"{secret}"}}'
+        return httpx.Response(
+            200, text=body, headers={"content-type": "application/json"}, request=request
+        )
+
+    # A fresh enrolment secret each call (differs between probes) must not be flagged.
+    assert sensitive_field([resp("AAAA1111"), resp("BBBB2222")], {}) is None
 
 
 def _surface(*routes: str) -> Surface:
@@ -120,6 +136,28 @@ def test_sensitive_data_finds_leaky_route(make_context: Callable[..., Context]) 
     found = list(sensitive_data(ctx))
     assert [c.location.route for c in found] == ["/rest/memories"]
     assert "password" in found[0].signal
+    # Reachable anonymously here, so the anonymous (PR:N) vector is used.
+    assert found[0].cvss_vector == SENSITIVE_ANON
+
+
+def test_sensitive_data_falls_back_to_auth_role(make_context: Callable[..., Context]) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if not request.headers.get("authorization"):
+            return httpx.Response(401, text="no auth")
+        body = '{"data":[{"deluxeToken":"ab12"}]}'
+        return httpx.Response(200, text=body, headers={"content-type": "application/json"})
+
+    ctx = make_context(
+        handler,
+        surface=_surface("/api/Users"),
+        identities={
+            "anonymous": Identity("anonymous"),
+            "customer_a": Identity("customer_a", token="t"),
+        },
+    )
+    found = list(sensitive_data(ctx))
+    assert [c.location.route for c in found] == ["/api/Users"]
+    assert found[0].cvss_vector == SENSITIVE_AUTH  # needed auth, so PR:L
 
 
 def test_sensitive_data_silent_when_clean(make_context: Callable[..., Context]) -> None:
