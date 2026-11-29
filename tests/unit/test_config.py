@@ -24,6 +24,7 @@ def test_lab_scope_loads() -> None:
         "high",
     )
     assert (marketing.criticality, marketing.data_sensitivity) == ("low", "public")
+    assert (portal.default_accounts, marketing.default_accounts) == (["admin@juice-sh.op"], [])
 
 
 def test_expired_authorization_refused() -> None:

@@ -40,6 +40,8 @@ log_source = "client-portal"
 login_path = "/rest/user/login"
 register_path = "/api/Users"
 credentials_env = "JS"
+# Vendor-default account shipped with Juice Shop (name only, never a password).
+default_accounts = ["admin@juice-sh.op"]
 
 [assets.authorization]
 reference = "LOCAL-LAB-001"

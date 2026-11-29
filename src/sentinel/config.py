@@ -40,6 +40,9 @@ class Asset(_Strict):
     register_path: str | None = None
     # Env var prefix for pre-provisioned identities, e.g. "JS" reads JS_ADMIN_EMAIL.
     credentials_env: str | None = None
+    # Vendor-default account names to try with built-in default passwords. Names only:
+    # passwords never belong in this file.
+    default_accounts: list[str] = []
 
     @field_validator("url")
     @classmethod
