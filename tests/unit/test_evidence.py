@@ -4,6 +4,7 @@ import logging
 import time
 
 import httpx
+import pytest
 
 from sentinel.evidence import BODY_LIMIT, capture, log_filter, redact
 
@@ -110,3 +111,20 @@ def test_redaction_stays_linear_on_long_word_runs() -> None:
     start = time.monotonic()
     redact('{"email":"' + "A" * 200_000 + '"}')
     assert time.monotonic() - start < 2
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "express@4.22.1",
+        "https://cdn.example/npm/jquery@1.12.4/dist/jquery.min.js",
+        "@angular/core@17.3.0",
+    ],
+)
+def test_package_specs_are_not_emails(text: str) -> None:
+    assert redact(text) == text
+
+
+@pytest.mark.parametrize("email", ["a.b@firm.example", "x@y.co.uk", "first+tag@sub.firm.law"])
+def test_real_emails_redacted(email: str) -> None:
+    assert redact(f"contact {email}, thanks") == "contact [REDACTED:email], thanks"

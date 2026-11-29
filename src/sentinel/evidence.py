@@ -21,7 +21,12 @@ _PATTERNS = (
     ),
     # Signature may be empty (alg=none tokens).
     (re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]*"), "[REDACTED:jwt]"),
-    (re.compile(r"[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63})+"), "[REDACTED:email]"),
+    # The last label must be alphabetic, so package specs like express@4.22.1 (A03
+    # version evidence) are not mistaken for addresses.
+    (
+        re.compile(r"[\w.+-]{1,64}@(?:[\w-]{1,63}\.){1,8}[A-Za-z]{2,63}(?![\w-])"),
+        "[REDACTED:email]",
+    ),
     (re.compile(rf'("{_SENSITIVE_NAME}"\s*:\s*)"(?:[^"\\]|\\.)*"', re.I), rf'\1"{REDACTED}"'),
     (re.compile(rf"\b({_SENSITIVE_NAME}=)[^&\s\"'<>;]+", re.I), rf"\1{REDACTED}"),
 )
