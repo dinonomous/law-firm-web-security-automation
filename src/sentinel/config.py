@@ -74,6 +74,8 @@ class Config(_Strict):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
+        if min(self.scoring.bands.values(), default=1.0) != 0.0:
+            raise ValueError("scoring.bands needs a lowest band with floor 0.0")
         names = [a.name for a in self.assets]
         if len(names) != len(set(names)):
             raise ValueError("asset names must be unique")
