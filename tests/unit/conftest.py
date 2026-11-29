@@ -1,11 +1,23 @@
-from collections.abc import Callable
+"""Shared unit-test fixtures (no network: every client runs on httpx.MockTransport).
+
+Layout: one test file per check module, tests/unit/test_aNN_<module>.py, mirrored by
+tests/ground_truth/test_aNN_<module>.py. New check modules add files; they never edit
+shared ones.
+"""
+
+from collections.abc import Callable, Mapping
 from datetime import date
+from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 
+from sentinel import http
 from sentinel.config import Asset, Authorization
-from sentinel.registry import Location
+from sentinel.discovery import Baseline, Surface
+from sentinel.identities import Identity
+from sentinel.registry import Context, Location
 from sentinel.report import Cvss, Finding
 from sentinel.score import Priority
 from sentinel.state import fingerprint
@@ -32,6 +44,37 @@ def make_asset() -> Callable[..., Asset]:
             "allow_active": True,
         }
         return Asset(**fields | overrides)
+
+    return make
+
+
+Handler = Callable[[httpx.Request], httpx.Response]
+
+
+@pytest.fixture
+def make_context(make_asset: Callable[..., Asset]) -> Callable[..., Context]:
+    """A check Context whose HTTP traffic goes to `handler`; extra kwargs are asset fields."""
+
+    def make(
+        handler: Handler,
+        *,
+        surface: Surface | None = None,
+        identities: Mapping[str, Identity] | None = None,
+        active: bool = False,
+        **asset_fields: Any,
+    ) -> Context:
+        asset = make_asset(**asset_fields)
+        transport = httpx.MockTransport(handler)
+        client = http.client(asset, active=active, run_id="r", transport=transport)
+        default = Surface((), {p: Baseline(404, None, False) for p in ("/", "/api/", "/rest/")})
+        return Context(
+            asset,
+            client,
+            identities or {"anonymous": Identity("anonymous")},
+            surface or default,
+            active and asset.allow_active,
+            Path(__file__).parents[2] / "config",
+        )
 
     return make
 

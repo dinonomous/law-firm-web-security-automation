@@ -1,14 +1,10 @@
 from collections.abc import Callable, Iterator, Sequence
-from pathlib import Path
 
 import httpx
 import pytest
 
-from sentinel import http, registry
-from sentinel.config import Asset
-from sentinel.discovery import Baseline, Surface
-from sentinel.identities import Identity
-from sentinel.registry import Candidate, Context, Location, check, run
+from sentinel import registry
+from sentinel.registry import Candidate, Context, Location, check, load_checks, run
 from sentinel.verify import ORACLES, Recipe, Request
 
 VECTOR = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
@@ -25,7 +21,7 @@ META = {
 
 
 @pytest.fixture
-def ctx(make_asset: Callable[..., Asset], monkeypatch: pytest.MonkeyPatch) -> Context:
+def ctx(make_context: Callable[..., Context], monkeypatch: pytest.MonkeyPatch) -> Context:
     monkeypatch.setattr(registry, "CHECKS", {})
     calls = iter([True, False])  # replay of /a reproduces, replay of /b does not
 
@@ -33,12 +29,7 @@ def ctx(make_asset: Callable[..., Asset], monkeypatch: pytest.MonkeyPatch) -> Co
         return "fired" if next(calls) else None
 
     monkeypatch.setitem(ORACLES, "test-flaky", flaky)
-    asset = make_asset(profile="juice-shop")
-    transport = httpx.MockTransport(lambda r: httpx.Response(200))
-    client = http.client(asset, active=False, run_id="r", transport=transport)
-    surface = Surface((), {"/": Baseline(404, None, False)})
-    anonymous = {"anonymous": Identity("anonymous")}
-    return Context(asset, client, anonymous, surface, active=False, config_dir=Path("config"))
+    return make_context(lambda r: httpx.Response(200), profile="juice-shop")
 
 
 def _candidate(route: str) -> Candidate:
@@ -99,3 +90,7 @@ def test_bad_vector_rejected_at_registration(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setattr(registry, "CHECKS", {})
     with pytest.raises(Exception, match="CVSS"):
         check(id="T-BAD", mode="safe", **META | {"cvss_vector": "CVSS:4.0/AV:Q"})  # type: ignore[arg-type]
+
+
+def test_check_modules_auto_discovered() -> None:
+    assert {"A02-HEADERS", "A10-ERROR-HANDLING"} <= set(load_checks())
