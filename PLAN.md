@@ -1,260 +1,295 @@
-# Build Plan — Continuous Web Security Testing Tool
+# Build Plan: Continuous Web Security Testing Tool
 
-This is the implementation plan for the tool described in [CLAUDE.md](CLAUDE.md). Read that first for
-the brief. This document decides the stack, structure, architecture, the exact checks, and the build
-order. Nothing here is built yet — this is for review.
-
-The tool is codenamed **`sentinel`** (a custom scanner, not a wrapper around ZAP/Nuclei/sqlmap).
+How we build the tool described in [CLAUDE.md](CLAUDE.md), which holds the full brief. This file fixes the
+stack, structure, contracts, checks, and build order. The tool is a custom scanner called **`sentinel`**:
+every detection oracle is our own code, with no ZAP/Nuclei/sqlmap doing the core work.
 
 ---
 
-## 1. Ground truth (probed from the live target, not assumed)
+## 1. Ground truth (probed on `juice-shop:v20.4.0`, not assumed)
 
-Everything below was verified against `bkimminich/juice-shop:v20.4.0` running locally. The checks and
-oracles are designed around these facts, not around a generic idea of Juice Shop.
-
-| Fact | Evidence | Why it matters for the design |
+| Fact | Evidence | Design consequence |
 |---|---|---|
-| Boolean SQLi in product search | `q=xyzzy'))%20OR%201=1--` → 56 rows; `...AND 1=2--` → 0 rows; baseline → 0 | A05 oracle is **differential boolean**, not error-based. `q='` returns `success/[]`, so an error-based oracle would miss it. |
-| JWT is RS256, carries full user row incl. password MD5 | decoded token payload has `data.password`, `role`, `email`, `totpSecret` | A04 (sensitive data in token), A08 (tampering surface). |
-| Auth accepted via `Authorization: Bearer` **and** `token=` cookie | `whoami` returns the user on both | Session/identity handling must set both. |
-| IDOR on baskets | `/rest/basket/{1,2,3}` all return 200 with one identity | A01 differential oracle has a real positive to find. |
-| Malformed JSON → HTML stack trace, leaks `/juice-shop/node_modules/...` paths | `POST /rest/user/login` body `{"email":` → 500 + stack | A10 oracle + A02 verbose-error signal. |
-| DB resets on container restart; user/basket IDs are run-specific (saw id 26, bid 6) | re-registration each run | **Fingerprints must exclude concrete IDs.** Accounts must be **provisioned each run**. |
-| Juice Shop sets some headers (`X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`) but **`Access-Control-Allow-Origin: *`** and no CSP/HSTS | `curl -I /` | A02 header check needs per-header logic, not "all or nothing". |
-| API surface is enumerable from `main.js` | ~40 `/api/*` and `/rest/*` routes extracted from the bundle | Route discovery is deterministic (bundle mining), no LLM. |
-| Marketing site weaknesses | documented in `targets/marketing-site/PLANTED_WEAKNESSES.md` | Same finding types on both assets → demonstrates the asset-aware scoring model. |
+| Boolean SQLi in product search | `q=xyzzy'))%20OR%201=1--` returns 56 rows, `...AND%201=2--` returns 0, baseline 0. `q='` returns `success`/`[]` | A05 oracle is **boolean-differential**. An error-based oracle would miss it. |
+| Unknown paths return the SPA shell | `/no-such`, `/.git/HEAD`, `/.env` all return **200 text/html, 9,984 B** (same as `/`) | Exposed-path checks need a **"not found" baseline**, or `.git`/`.env` show up as critical false positives. |
+| The "not found" response differs by prefix | `/` → 200 shell. `/api/*` and `/rest/*` → **500** error page (2,432 / 2,424 B). `/ftp/*` → 403 | The baseline is learned **per path prefix**. The error page echoes the path twice, so the baseline **strips the echoed path** before comparing. |
+| The 500 page leaks a stack trace and framework name | `Express ^4.22.1`, `/juice-shop/build/routes/*.js:line:col` frames | A10 finding: **one per asset and prefix**, not one per random path. |
+| The echoed path is URL-encoded | `<b>` in the path comes back as `%3Cb%3E` | No reflected XSS through that path. Plain-HTTP XSS is a stated limitation. |
+| Malformed JSON body → 500 + stack | `POST /rest/user/login` with `{"email":` | A10 oracle (input handling). |
+| IDOR on baskets | one identity reads `/rest/basket/{other}` and gets 200 | A01 differential oracle has a real positive. |
+| Issued JWT is RS256 and carries the user row, including the password hash | decoded payload: `data.password`, `role`, `totpSecret` | A04 passive token analysis. |
+| Auth works via `Authorization: Bearer` and the `token=` cookie | `whoami` reads the cookie | Sessions set both. |
+| DB resets on restart. IDs are per run (basket ids 6, then 7/8) | re-registration each run | **Fingerprints and replay recipes never hold concrete IDs.** |
+| `ACAO: *`. `X-Content-Type-Options` and `X-Frame-Options` set. No CSP | `curl -I /` | Header check evaluates each header separately. |
+| API surface is minable | about 40 `/api/*` and `/rest/*` routes from `main.js` | Route discovery is deterministic. |
+| Marketing-site weaknesses W1–W6 | `targets/marketing-site/PLANTED_WEAKNESSES.md` | The same finding types on both assets demonstrate the scoring model. |
 
 ---
 
 ## 2. Stack
 
-Lazy defaults, current versions, no framework where the stdlib does it.
-
 | Concern | Choice | Why |
 |---|---|---|
-| Language | **Python 3.11+** (dev on 3.14) | stdlib covers most of this; fast to read. |
-| Packaging / env | **uv** + `pyproject.toml`, **src layout** | 2026 default; src layout stops accidental local imports. |
-| HTTP | **httpx** (sync client) | one connection pool, timeouts, no per-call boilerplate. Sync keeps checks trivial to read; concurrency is not a requirement at this scale. |
-| Models / config | **pydantic v2** | validates the scope config and the finding schema at the boundary — this is the trust boundary, so no shortcuts here. |
-| Risk score | **cvss** (Red Hat lib, CVSS 4.0 + 3.1) | don't hand-roll CVSS maths. We supply the vector per check; the lib computes the base score. |
-| Report templating | **Jinja2**, autoescape ON | evidence contains attacker payloads reflected from the target — autoescape + no-JS + strict CSP `<meta>` keeps the report itself from executing them. |
-| Tests | **pytest** | ground-truth tests run against the live container. |
-| Lint / types | **ruff** + **mypy** | one config in pyproject. |
+| Language | **Python ≥ 3.12** | Strong stdlib (`tomllib`, `hashlib`, `subprocess`, `argparse`). |
+| Env / packaging | **uv**, `pyproject.toml`, src layout, `uv.lock` committed | Reproducible. The src layout prevents accidental local imports. |
+| HTTP | **httpx** (sync) | One client, timeouts, event hooks for the scope guard. Sync keeps checks readable, and throughput is not a requirement. |
+| Data / validation | **pydantic v2** | Validates `scope.toml` and the finding schema at the trust boundary. Also exports the JSON Schema. |
+| Config | **TOML** via stdlib `tomllib` | No YAML dependency. |
+| Severity | **cvss** lib, **CVSS 4.0 only** | Avoids hand-written CVSS math. One version only, so scores stay comparable. |
+| HTML report | **Jinja2**, autoescape on | Evidence contains attacker payloads, so escaping is mandatory. |
+| Quality | **pytest**, **ruff**, **mypy --strict** (src) | |
 
-No database. State is a **JSON file** (`state.json`), committed to a dedicated branch by CI (see §7).
-A DB would be over-engineering for a single-writer, append-mostly scan history.
-
-Dependencies are for plumbing (HTTP, parsing, templating, CVSS maths). **Every detection oracle is
-our own code** — that is the graded "original work".
+Six runtime and dev dependencies cover the plumbing. Anything beyond them needs a written reason in DESIGN.md. Storage is a JSON
+state file (§7), with no database.
 
 ---
 
-## 3. Folder structure
+## 3. Layout
 
 ```
-assignment/
-├─ pyproject.toml            # uv, ruff, mypy, pytest config
-├─ docker-compose.yml        # targets (done)
-├─ .github/workflows/scan.yml
-├─ config/
-│  ├─ scope.yml              # asset inventory + allowlist (the authorization boundary)
-│  └─ advisories.json        # pinned A03 vuln data (offline snapshot, refreshed by a script)
-├─ src/sentinel/
-│  ├─ __main__.py            # CLI: scan | retest | report (argparse, no framework)
-│  ├─ config.py              # load+validate scope.yml (pydantic)
-│  ├─ scope.py               # allowlist guard — the ONE gate every request passes through
-│  ├─ http.py                # httpx wrapper: scope-checked, rate-limited, evidence-sanitising
-│  ├─ identities.py          # provision + log in test identities each run
-│  ├─ evidence.py            # redact/truncate/hash before anything is stored
-│  ├─ models.py              # Finding, Evidence, Coverage, ScanResult (pydantic)
-│  ├─ fingerprint.py         # stable finding id (no run-specific values)
-│  ├─ discovery.py           # route mining from JS bundles + crawl + robots
-│  ├─ checks/
-│  │  ├─ base.py             # Check protocol: discover→probe→verify→Finding; declares coverage
-│  │  ├─ a01_access_control.py
-│  │  ├─ a02_misconfig.py
-│  │  ├─ a03_supply_chain.py
-│  │  ├─ a04_crypto.py
-│  │  ├─ a05_injection.py
-│  │  ├─ a06_insecure_design.py
-│  │  ├─ a07_auth.py
-│  │  ├─ a08_integrity.py
-│  │  └─ a10_exceptions.py   # A09 logging: best-effort via docker logs, documented limitation
-│  ├─ verify.py              # reproduce N times → confidence (Tentative/Firm/Certain)
-│  ├─ score.py              # CVSS base × asset context → priority
-│  ├─ lifecycle.py           # dedup + new/recurring/fixed/reopened against state.json
-│  ├─ alert.py               # stub webhook, anti-fatigue gate
-│  └─ report/
-│     ├─ renderer.py
-│     ├─ sarif.py            # bonus
-│     └─ templates/report.html.j2
-├─ tests/
-│  ├─ test_scope.py          # out-of-scope refusal (unit, no network)
-│  ├─ test_fingerprint.py    # stable across run-specific IDs
-│  ├─ test_lifecycle.py      # new/recurring/fixed/reopened transitions
-│  ├─ test_evidence.py       # redaction actually redacts
-│  └─ ground_truth/          # live checks vs the container (marked, skipped if down)
-└─ reports/                  # git-ignored run output; one sample committed under docs/
+config/
+  scope.toml            assets, authorization, weights, rate limits, modes, owners, log source
+  access_matrix.toml    role × endpoint expectations (A01), human-written intent
+data/
+  advisories.json       pinned vuln snapshot for A03 (refreshed by script, never fetched mid-scan)
+  compliance.toml       OWASP category → ASVS 5.0 / SOC 2 / ISO 27001:2022
+src/sentinel/
+  cli.py                scan | retest  (argparse)
+  config.py             load + validate scope.toml (pydantic)
+  scope.py              allowlist guard (scheme+host+port exact; authorization present and unexpired)
+  http.py               the only HTTP client: scope hook, rate limit, method policy, budget, run headers
+  evidence.py           redact / truncate / hash. Also the logging filter
+  identities.py         log in identities from env. Opt-in self-registration per asset
+  discovery.py          bundle route mining, same-origin links, per-prefix not-found baseline
+  registry.py           @check decorator (all check metadata lives here) + runner + coverage
+  verify.py             reproduction → confidence (capped per check)
+  score.py              CVSS 4.0 → severity. Asset factors → priority band
+  state.py              fingerprint, lifecycle diff, replay recipes, state.json
+  report.py             JSON (canonical) + Markdown + exec summary
+  html.py, sarif.py     HTML report, SARIF 2.1.0
+  alert.py              anti-fatigue filter + webhook (stub by default)
+  checks/a01_access_control.py … a10_exceptions.py   one module per OWASP 2025 category
+  templates/report.html.j2
+scripts/refresh_advisories.py, scripts/lifecycle_demo.sh
+tests/unit/             pure tests, no network (httpx.MockTransport)
+tests/ground_truth/     live tests against docker-compose. Per-category files, must-find and must-not-find
+.github/workflows/ci.yml, scan.yml, dependabot.yml
+docs/rules-of-engagement.md, docs/sample-report/
 ```
 
-Partitioning rule: **one concern per module**, checks never talk to each other, everything
-side-effectful (HTTP, file writes) is funnelled through `http.py` / `evidence.py` so the safety and
-sanitisation rules live in exactly one place each. No check gets its own HTTP client.
+Checks are auto-discovered from `checks/`, so adding a category never edits a shared file. **Where
+app-specific knowledge lives:** generic checks get routes from discovery or config. Access-control
+expectations live in `access_matrix.toml`. Business-logic checks (A06) bind to an asset `profile =
+"juice-shop"` and are documented as human-written intent. Nothing else is hardcoded to Juice Shop.
 
 ---
 
-## 4. Architecture / data flow
+## 4. Contracts
 
-```
-scope.yml ─► config ─► scope guard ──────────────┐ (refuses out-of-scope, hard stop)
-                                                  ▼
- identities (provision A,B,admin each run) ─► http client (rate-limited, sanitising)
-                                                  │
- discovery (bundle mining → route list) ─────────┤
-                                                  ▼
-          checks[A01..A10]  ──►  raw signals  ──► verify (reproduce ×N → confidence)
-                                                  ▼
-                                    score (CVSS × asset) ─► lifecycle (dedup vs state.json)
-                                                  ▼
-                         report (HTML/MD/JSON + SARIF)  +  alert (new/escalated only)
-                                                  ▼
-                              state.json  ──► committed to `scan-state` branch by CI
-```
+**A check** is a plain function registered by `@check(...)`. The decorator holds all of its metadata in one
+place: `id`, `owasp`, `cwe`, `wstg`, `cvss_vector`, `mode` (safe/active), `max_confidence`, `profile`
+(optional), `title`, `impact` (one plain-English sentence for the exec summary), `remediation`. The function
+receives a context (client, identities, baseline, discovered routes) and yields **candidates**: location
+(method, **route template**, parameter), sanitized evidence, signals, and a **replay recipe**.
 
-Each **Check** returns, besides findings, a **coverage record**: `ran | skipped | errored` + reason.
-This is the fix for the "false fixed" trap — see §6.
+**Coverage.** The runner records `ran | skipped(reason) | errored(reason)` for every check and asset. A
+crashing check becomes `errored`. It never crashes the scan.
 
----
+**Finding schema** (pydantic, exported to `schemas/finding.schema.json`): `id` (fingerprint), `check_id`,
+`title`, `owasp`, `cwe`, `wstg`, `asset`, `location`, `severity`, `cvss{vector,score}`,
+`priority{score,band,factors}`, `confidence`, `verification_status`, `evidence[]`, `impact`, `remediation`,
+`lifecycle{status, first_seen, last_seen, escalated}`, `retest{outcome, at}`, `compliance[]`.
 
-## 5. OWASP coverage (9 of 10; target is ≥7)
+**Fingerprint** = `sha256(check_id | asset | method | route_template | parameter)`. It never includes concrete
+IDs, tokens, payload markers or timestamps.
 
-Each check: a **custom oracle** (not a banner), a WSTG reference, a CWE, and a CVSS vector. A03 is
-counted for coverage; A09 is partial (environment-dependent) and declared as a limitation.
-
-| ID | Check | Oracle (how we *prove* it, not guess) |
-|---|---|---|
-| A01 | IDOR on `/rest/basket/{id}`, BFLA on `/api/Users` as customer, `ACAO:*` CORS | **Differential**: resource fetched as owner vs. other identity vs. unauth; finding only if other-identity response ≈ owner's and ≠ unauth. |
-| A02 | Security headers, verbose errors, `/ftp` listing, cookie flags, exposed `/metrics` `/snippets` | Per-header presence/value; error body matched against stack-trace signatures; directory-listing structure parsed. |
-| A03 | Library+version from bundle/headers → match `config/advisories.json` | Version parsed (strip `-SNAPSHOT`), compared to **pinned offline** advisory ranges. No live OSV call, no fetching the CDN script. |
-| A04 | JWT alg/claims, password hash in responses, cleartext transport | Decode token, flag `data.password`/secrets in payload; flag `alg:none` acceptance (own forged token only). |
-| A05 | **Boolean SQLi** on `search?q=`, reflected XSS marker | SQLi: true-payload rows > baseline AND false-payload == baseline, repeated. XSS: unique marker returned unescaped in an HTML context. |
-| A06 | Negative quantity in basket, repeated coupon, workflow skip | Business-logic: perform the action **as a scanner-owned identity**, assert the server accepted the invalid state. |
-| A07 | User enumeration, login rate-limit, session-after-logout | Enumeration: compare responses/timing for known vs unknown user; rate-limit: bounded burst (documented exception to global limit), expect 429/lockout. |
-| A08 | JWT tampering accepted, missing SRI on third-party scripts | Forge **own** identity token, test against read-only `whoami`; parse `<script src>` for missing `integrity`. |
-| A10 | Malformed/oversized/wrong-type input | Send controlled bad input; flag 500 + stack trace / info leak vs. clean 4xx. |
-| A09 | Do probes leave log/alert traces? | Best-effort read of `docker logs`; **documented limitation** where not accessible. Counts as partial. |
-
-Ground-truth tests in `tests/ground_truth/` assert each oracle fires on the real container, so a
-refactor that silently breaks a check fails CI.
+**Replay recipe** = request template plus oracle name. Identities are referenced **by role** ("B's basket as
+seen by A") and resolved at replay time from freshly provisioned identities.
 
 ---
 
-## 6. The four requirements that are easy to get wrong (designed-in fixes)
+## 5. Checks (all 10 categories attempted. The brief requires ≥ 7)
 
-**Verification & confidence** (req 2). A finding is reproduced **N times** before it's reported.
-Confidence maps to reproduction + signal count, using Burp's vocabulary:
-`Tentative` (one signal, not reliably reproduced) · `Firm` (reproduced, single oracle) · `Certain`
-(reproduced, multiple independent signals). **Confidence is a separate gate, not a score multiplier** —
-a Tentative finding never alerts, which keeps the scoring model explainable.
+Mode: **S** = safe, **A** = active (two-key, §8). Cap = highest confidence the check may claim.
+"verify" = the oracle is confirmed against the container while the check is built, before the claim is made.
 
-**Risk score** (req 4). `priority = cvss_base (from the `cvss` lib) × asset_weight × data_sensitivity`.
-`client-portal` = High/privileged → weight 1.5; `marketing-site` = Low/none → weight 0.7. So the *same*
-CVE on the portal outranks it on the marketing site. The report prints the formula and the inputs per
-finding — the model is auditable, not a black box.
+| Check | Mode | Cap | Oracle (proof, not a banner) |
+|---|---|---|---|
+| A01-ACCESS-MATRIX | S | Certain | Role × endpoint table: a route expected to be denied returns 2xx with data that differs from the denied/anonymous baseline (BFLA, forced browsing). |
+| A01-IDOR | S | Certain | A fetches B-owned object. The body matches B's own view and differs from A's own view and from anonymous. |
+| A01-MASS-ASSIGN | A | Certain | Registration accepts a privileged field and the new scanner-owned account comes back elevated. *verify* |
+| A01-CORS | S | Certain | A foreign `Origin` gets `*` or a reflected value. Worse if credentials are allowed. |
+| A02-HEADERS | S | Certain | Per header: CSP/frame-ancestors, XCTO, XFO, Referrer-Policy, Permissions-Policy. HSTS only on HTTPS. |
+| A02-COOKIES | S | Certain | `Set-Cookie` without HttpOnly/SameSite (Secure on HTTPS). |
+| A02-EXPOSED-PATHS | S | Certain | Wordlist path that differs from the prefix baseline **and** matches a content oracle (listing, `# HELP`, PEM, OpenAPI). |
+| A02-DIR-LISTING | S | Certain | Listing structure with child links. |
+| A02-VERSION-LEAK | S | Firm | `Server` header and error-page framework versions. |
+| A02-DEFAULT-CREDS | S | Certain | Vendor-default accounts listed for that asset in `scope.toml` (opt-in) log in. |
+| A03-COMPONENTS | S | Firm | Versions from script URLs, bundle constants and banners matched against `data/advisories.json`. No third-party fetch. |
+| A04-TOKEN | S | Certain | Passive analysis of the issued token: algorithm, expiry, secret-bearing claims (e.g. password hash). |
+| A04-SENSITIVE-DATA | S | Firm | Responses captured during the scan contain non-empty secret-shaped fields. |
+| A05-SQLI-BOOL | S | Certain | True-payload rows > baseline **and** false-payload rows = baseline, reproduced. |
+| A05-XSS-REFLECT | S | Certain | Unique marker reflected **unescaped** in a `text/html` response. JSON reflections don't count. |
+| A05-SSTI | A | Certain | An arithmetic marker in a server-rendered field of the scanner's own profile renders evaluated. *verify* |
+| A06-NEGATIVE-QTY | A | Certain | Scanner-owned basket accepts a negative quantity. |
+| A06-CAPTCHA-REPLAY | A | Certain | The same captcha answer is accepted twice (missing anti-automation). *verify* |
+| A07-RATE-LIMIT | S* | Firm | Bounded burst of failed logins against a scanner-owned account gets no 429, lockout or backoff. *Documented exception to the global rate limit. |
+| A07-USER-ENUM | S | Certain | Response differential between an existing scanner-owned account and a non-existent address. The login flow is verified identical (negative control). *verify other flows* |
+| A07-SESSION | S | Firm | Token without expiry. Token still accepted after logout. *verify* |
+| A07-WEAK-PASSWORD | A | Certain | Registration accepts a trivially weak password. |
+| A08-SRI | S | Certain | Third-party `<script>`/`<link>` without `integrity`. |
+| A08-UPLOAD | A | Certain | Upload endpoint accepts a disallowed type or size from a scanner-owned account (harmless content). *verify* |
+| A09-LOG-SIGNAL | S | Firm | After the scan, read the asset's `log_source` (`docker logs`, list args) for this run's correlation id on failed logins, denials and injection probes. No log access → `skipped`. |
+| A10-ERROR-HANDLING | S | Certain | Malformed JSON, wrong types, oversized values and unknown API routes produce 5xx with stack frames or framework version. One finding per asset × prefix. |
 
-**Dedup & lifecycle** (reqs 3, 5). Fingerprint = `sha256(check_id | asset | route_template |
-parameter)`, where route_template is `/rest/basket/{id}` — **never** the concrete id, token, or random
-marker (those change every run; including them would flip everything fixed→new each scan). Lifecycle
-diffs this run's fingerprints against `state.json`: `new | recurring | fixed | reopened`.
-
-**The "false fixed" trap.** A finding flips to `fixed` **only if its check actually ran** — target
-healthy, identities logged in, check completed without error. If login fails, A01 returns nothing;
-without this guard every IDOR finding would wrongly read as fixed. Checks that `skipped`/`errored`
-leave their findings' status untouched. First-ever run = **baseline**: record state, send **no alerts**.
-
-**Regression** (req 3) is distinct from verification. Each confirmed finding stores a **replay recipe**
-(request template + oracle). `sentinel retest` replays only the open findings — no re-discovery — and
-writes `retest_outcome`. That's the brief's "retest outcome" report field.
-
----
-
-## 7. Safety model (req 5 — non-negotiable, built in from commit 1)
-
-- **Scope guard is the only way out.** Every request goes through `scope.py`; a host not in `scope.yml`
-  raises and aborts. Unit-tested first.
-- **Safe mode (default):** only `GET/HEAD/OPTIONS`, plus login/registration **for the scanner's own
-  test accounts**.
-- **Active mode (opt-in flag):** writes allowed **only to objects owned by scanner-provisioned
-  identities** (customers A and B are both ours, so IDOR write-tests stay "test accounts only").
-- **JWT tampering:** forge only the scanner's **own** identity; test the forged token against a
-  **read-only** endpoint. Never escalate to a real admin.
-- **Rate limits:** global per-asset throttle in `http.py`. The A07 rate-limit check gets a **bounded,
-  documented burst exception** against a scanner-owned account (otherwise the throttle hides the very
-  thing it tests).
-- **No third-party egress:** A03 reads versions from local responses and matches an **in-repo advisory
-  snapshot**; it does not call OSV.dev or fetch the CDN script (that would leak the firm's library
-  inventory and break the allowlist). A separate `scripts/refresh_advisories.py` updates the snapshot
-  deliberately, offline from scans.
-- **Evidence** passes through `evidence.py` before storage: redact tokens/passwords/emails/PII,
-  truncate bodies, hash where identity-but-not-value matters.
-- **Secrets:** `.env` git-ignored (done); admin password from a CI secret; `.env.example` ships
-  placeholders only. README documents RoE + written-authorization requirement for real systems.
+Not in this build, and stated in the report as limitations: active token-tampering tests (A04 is passive only);
+DOM XSS, which needs a headless browser (stretch); command injection (no safe probe target); timing-based
+enumeration (too flaky). Missing TLS/HSTS on `localhost` is noted as N/A locally, not scored.
 
 ---
 
-## 8. CI/CD (req 3-part-3) & Alerting (req 4-part)
+## 6. Verification, scoring, lifecycle, regression
 
-**`.github/workflows/scan.yml`** — `schedule:` (cron) + `workflow_dispatch:`. Steps: checkout →
-`docker compose up -d` + wait healthy → `sentinel scan` → upload `reports/` as artifacts → **restore
-`state.json` from the `scan-state` branch, diff, commit it back**. Hardening per 2026 practice: actions
-**pinned to commit SHA**, per-job least-privilege `permissions:` (the state commit job gets
-`contents: write`, nothing else gets it).
+**Confidence.** `Certain` = the oracle fired and fired again on an independent reproduction. `Firm` = fired
+once, or capped. `Tentative` = heuristic only. Each check's `max_confidence` caps it, so banner- and
+version-inferred findings can never claim Certain. Confidence is a **gate, not a score input**: Tentative
+findings are reported but never alert or fail CI.
 
-> **State lives on a git branch, not the Actions cache.** Cache entries evict after 7 days, are
-> branch-scoped, and can't be overwritten — if state vanished, every finding would read "new" and page
-> everyone. A committed `scan-state` branch is durable, diffable (covers "track fixes over time" + the
-> run-diff bonus), and shared across branches.
+**Severity** = CVSS 4.0 qualitative rating of the check's vector (Low < 4.0 ≤ Medium < 7.0 ≤ High < 9.0 ≤
+Critical).
 
-**Build fails only on *new* High/Critical** findings (not pre-existing, not the whole backlog).
+**Priority** = `cvss_score × criticality_factor × sensitivity_factor`, all from `scope.toml`
+(criticality high 1.0 / medium 0.85 / low 0.7; sensitivity privileged 1.0 / internal 0.9 / public 0.8). Bands:
+**P1 ≥ 8.0, P2 ≥ 6.0, P3 ≥ 3.5, P4 below**. Example: the same 6.9 header finding is **P2 on client-portal
+(6.9)** and **P3 on marketing-site (3.9)**. A 9.3 Critical on marketing scores 5.2 and can rank below a
+portal Medium. That's intentional, since marketing holds no privileged data, and the CI gate still fires on
+it because the gate uses **severity**. The report prints each factor. A unit test asserts portal > marketing
+for the same check.
 
-**Alerting** (`alert.py`): a stub Slack-style webhook (URL from env; logs the payload if unset).
-Anti-fatigue gate — notify **only** on `new`, `reopened`, or **materially escalated** (severity went
-up) High/Critical findings, and **never on a baseline run**. Tentative-confidence findings never alert.
+**Lifecycle.** This run's fingerprints are compared with `state.json`: `new | recurring | fixed | reopened`,
+plus an `escalated` flag (priority band up, or confidence crossing to ≥ Firm). A finding becomes **fixed only
+if its check ran** on that asset with its prerequisites met (target healthy, identities logged in, no error).
+Skipped or errored coverage leaves the status untouched. **No prior state = baseline run:** state is
+recorded, no alerts are sent, and the gate passes.
 
----
-
-## 9. Build order (phased; each phase ends green and reviewable)
-
-1. **Skeleton + safety.** pyproject, scope.yml, `scope.py` + guard, `http.py`, `models.py`,
-   `evidence.py`. Tests: scope refusal, redaction. *No checks yet* — the guardrails exist before any
-   probe does.
-2. **Identities + discovery.** Provision A/B/admin each run; bundle mining. Ground-truth test: routes
-   found, logins succeed.
-3. **Checks A01, A02, A05.** The three with confirmed live positives. Verify engine + confidence.
-   Ground-truth tests per oracle.
-4. **Checks A03, A04, A07, A08, A10** (+ A09 best-effort). Advisory snapshot.
-5. **Score + lifecycle + state.** CVSS integration, fingerprint, dedup, new/fixed/reopened, `retest`.
-6. **Report (HTML/MD/JSON) + exec summary + SARIF.** Commit a sample report.
-7. **CI workflow + alert stub.** 
-8. **README.md + DESIGN.md.** Docs last, when there's something true to document.
-
-`/security-review` and `/ponytail-review` run at the **end of each phase** (phases 1, 3, 5, 7) — once
-code exists for them to read; there is no diff to review before phase 1. `skill-security-auditor` is
-for auditing third-party skills, so it's **not used** on this codebase — noted so it's a deliberate
-omission, not a miss.
-
-## 10. Bonus (if time; brief lists these as optional)
-
-Run-diff (free, falls out of §6), **SARIF** (phase 6), compliance mapping (SOC 2 / ISO 27001 / ASVS
-5.0 tags on each check), a static HTML dashboard over the JSON. ASVS 5.0 released 2025-05-30; chapter
-IDs changed from 4.0, so tags will cite 5.0 IDs.
+**Regression.** `sentinel retest` provisions identities, replays only the open findings' recipes (no
+discovery), follows the same coverage rule, and writes `retest.outcome` (`still-vulnerable | fixed |
+not-retested`).
 
 ---
 
-## Decisions (locked)
+## 7. Reporting
 
-1. **Scope of effort** — **Full 9 categories** (A01–A08 + A10, A09 best-effort). Plan as written.
-2. **Target environment** — **committed now** (this commit), ahead of the scanner.
-3. **Alerting** — **stub webhook** (logs payload, zero config); real Slack wiring left as an env-var
-   option documented in the README.
+- `report.json` is canonical. `report.md` is written to `$GITHUB_STEP_SUMMARY` in CI. `report.html`. `report.sarif`.
+- **Executive summary** for the managing partner, generated from data (no LLM): posture in one sentence, top 3
+  risks in plain English (from each check's `impact`), whether privileged client data is exposed, trend vs the
+  last run (new/fixed/reopened), and recommended priorities (P1/P2 with owner). The scoring model is explained
+  under it.
+- Also: findings table by priority, coverage table (ran/skipped/errored with reasons), attack-surface diff
+  (routes new since the last run), limitations.
+- **HTML:** single file, **no JavaScript**, CSP `<meta>` (`default-src 'none'`, hashed inline style),
+  `<meta name="color-scheme" content="light dark">` + `light-dark()` tokens with a `prefers-color-scheme`
+  fallback, semantic `<table>` with `<caption>` and scoped headers inside a `role="region" tabindex="0"`
+  wrapper, container-query stacking on narrow widths, `<details>` for evidence.
+- **SARIF 2.1.0:** `ruleId` = check id, `partialFingerprints` = our fingerprint, `security-severity` = CVSS
+  score, location = `config/scope.toml` (DAST results have no source line).
+- **Sample report** comes from `scripts/lifecycle_demo.sh`: baseline run → add one header in the marketing
+  `nginx.conf` → run (finding **fixed**) → revert → run (finding **reopened**). This shows the tracking
+  requirement working instead of only claiming it.
+
+---
+
+## 8. Safety (built before the first check exists)
+
+- **Authorization is enforced, not just documented.** Each asset in `scope.toml` needs an `authorization`
+  block (reference, approver, expiry). The scanner refuses assets without one or past expiry (exit 2).
+  `docs/rules-of-engagement.md` is the template a real engagement signs.
+- **Scope guard on every request, redirects included.** Scheme, host and port must match exactly
+  (`localhost:3000` ≠ `localhost:5432`). The guard is unit-tested against userinfo tricks, alternate IP
+  encodings, trailing dots and open redirects.
+- **Two-key active mode.** Writes happen only with `--mode active` **and** `allow_active = true` on the asset.
+  The default is safe: GET/HEAD/OPTIONS plus login. DELETE is always blocked. Active checks touch only objects
+  owned by scanner identities. Self-registration is per-asset opt-in (fine for a lab, never assumed on firm
+  systems).
+- **Politeness.** Per-asset rate limit and request budget. The A07 burst exception is bounded and documented.
+  Every request carries `User-Agent: sentinel/<ver>` and `X-Sentinel-Run: <id>`, which ops can filter on and
+  A09 correlates.
+- **No third-party egress.** A03 uses the in-repo snapshot. The jQuery CDN URL is parsed, never fetched (the
+  guard would block it anyway).
+- **Evidence and secrets.** Sanitized at capture (auth headers, cookies, JWTs, emails, password fields, PEM
+  keys; bodies truncated; full-body sha256 kept). The same sanitizer filters logs. State holds no response
+  bodies. Credentials come only from env or CI secrets. Generated passwords are masked in CI. gitleaks runs
+  in CI.
+
+**Threat model of the scanner itself (STRIDE):**
+
+| Threat | Control |
+|---|---|
+| Out-of-scope request via redirect, discovered link or config typo | Guard on every request; exact scheme/host/port; authorization expiry |
+| Tokens or PII leaking into logs, reports, state or alerts | Sanitizer at capture + logging filter; state without bodies; alerts carry ids and titles only |
+| Target-controlled evidence executing in our report | Autoescape, no JS, CSP meta |
+| Compromised action or dependency in CI | SHA-pinned actions, `uv.lock`, least-privilege job permissions, write access only in the state job |
+| Scanner harming the target | Safe default, two-key active mode, scanner-owned objects only, rate limit + budget |
+
+---
+
+## 9. CI/CD and alerting
+
+- **`ci.yml`** (push/PR): ruff, ruff format check, mypy, unit tests, gitleaks. A ground-truth job runs
+  `docker compose up -d --wait` and then `pytest tests/ground_truth`.
+- **`scan.yml`** (daily `schedule` + `workflow_dispatch` with `mode`/`checks` inputs):
+  1. **scan job** (`contents: read`): bring up the targets, fetch `state.json` from the `scan-state` branch,
+     run `sentinel scan --mode active` (the lab assets allow it), upload `reports/` with `if: always()`.
+  2. **persist job** (`contents: write`, needs scan): commit `state.json` to the orphan `scan-state` branch,
+     under a `concurrency` group.
+  - Actions pinned to SHAs, with Dependabot keeping the pins current.
+  - **State lives on a branch, not in the Actions cache:** cache entries are evicted and scoped per branch,
+    and losing state would make every finding "new".
+- **Gate / exit codes:** `0` passed. `1` = a **new, reopened or escalated** High/Critical finding at ≥ Firm
+  confidence. `2` = config, scope or authorization error. Pre-existing findings never fail the build.
+- **SARIF upload** to GitHub code scanning needs GitHub Code Security on a **private** repo. The SARIF file is
+  always kept as an artifact, and the upload step runs only when repo variable `CODE_SCANNING=true`.
+- **Alerting (stub):** `reports/alerts.json` + stdout. If `ALERT_WEBHOOK_URL` is set, a Slack-compatible POST.
+  - One message per run, addressed to the asset `owner`.
+  - Sent only for new, reopened or escalated findings at High/Critical or P1/P2, with confidence ≥ Firm.
+  - Never sent on a baseline run, and never includes evidence (ids, titles, priority and a link to the run
+    only).
+
+---
+
+## 10. Code standards (no bloat)
+
+- Functions over classes. Pydantic and dataclasses only for data. No interface with one implementation, no
+  factories or managers, no `utils.py`.
+- One source of truth: check metadata on its decorator. Asset facts and weights in `scope.toml`. Compliance
+  per category in `data/compliance.toml`.
+- All HTTP goes through `http.py` and all stored evidence through `evidence.py`. No check builds its own client
+  or writes files.
+- Narrow exceptions only. The single broad `except` is the runner's per-check boundary, which records
+  `errored`.
+- `mypy --strict` on src. Ruff with `S` (bandit), `B`, `UP`, `SIM`, `PTH`, `RUF`. No `eval`, `exec`, `pickle`
+  or `shell=True`. `subprocess` with list args only.
+- Comments say *why*. Docstrings only where name and types don't say it. No dead code and no TODOs on main.
+- Deterministic output (sorted, stable ids, no timestamps in fingerprints), so reports diff cleanly and golden
+  tests stay stable.
+- Every oracle gets one positive and one negative test. Small, meaningful commits. No AI attribution in commits.
+
+---
+
+## 11. Build waves (agents build, the main session evaluates)
+
+| Wave | Agents | Delivers | Done when |
+|---|---|---|---|
+| **1** | 1 | Everything in §3 except the checks, `html.py`, `sarif.py`, `alert.py` and retest. First checks: **A02-HEADERS** and **A10-ERROR-HANDLING**. JSON + Markdown report. Unit tests. `ci.yml`. | A scan of both assets shows the header finding on both, with the portal ranked higher. A second run shows it as `recurring`. An out-of-scope target exits 2. Tests and lint are green. |
+| **2** | 4 in parallel, each in its own worktree | (a) A01 + A06 + access matrix. (b) A02 rest + A03 + A09 + advisories snapshot. (c) A04 + A07 + A08. (d) A05. Each with unit tests and a ground-truth file. | All checks hit their must-find positives, and the negative controls stay silent. |
+| **3** | 2 in parallel | (e) HTML report, SARIF, exec summary, compliance. (f) retest, alerting, `scan.yml`, state branch, gate, Dependabot. | Gate exit codes are tested. Retest resolves identities fresh. |
+| **4** | 1 | README, DESIGN.md, rules of engagement, lifecycle demo, committed sample report. | Fresh clone → `docker compose up` → scan works from the README alone. |
+
+After each wave the main session reviews the diff, runs the tests and a live scan, and does a security and
+over-engineering review before merging.
+
+## 12. Decisions (locked)
+
+1. All 10 categories attempted (§5). A09 depends on log access.
+2. Target environment committed.
+3. Alerting is a stub. A real webhook is optional via env.
