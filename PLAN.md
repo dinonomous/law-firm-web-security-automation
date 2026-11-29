@@ -90,7 +90,9 @@ expectations live in `access_matrix.toml`. Business-logic checks (A06) bind to a
 place: `id`, `owasp`, `cwe`, `wstg`, `cvss_vector`, `mode` (safe/active), `max_confidence`, `profile`
 (optional), `title`, `impact` (one plain-English sentence for the exec summary), `remediation`. The function
 receives a context (client, identities, baseline, discovered routes) and yields **candidates**: location
-(method, **route template**, parameter), sanitized evidence, signals, and a **replay recipe**.
+(method, **route template**, parameter), sanitized evidence, signals, and a **replay recipe**. A candidate
+may override the decorator's CVSS vector when one check covers issues of different severity (A02 rates
+each header separately). The decorator's vector stays the documented default.
 
 **Coverage.** The runner records `ran | skipped(reason) | errored(reason)` for every check and asset. A
 crashing check becomes `errored`. It never crashes the scan.
@@ -133,7 +135,7 @@ Mode: **S** = safe, **A** = active (two-key, §8). Cap = highest confidence the 
 | A05-SSTI | A | Certain | An arithmetic marker in a server-rendered field of the scanner's own profile renders evaluated. *verify* |
 | A06-NEGATIVE-QTY | A | Certain | Scanner-owned basket accepts a negative quantity. |
 | A06-CAPTCHA-REPLAY | A | Certain | The same captcha answer is accepted twice (missing anti-automation). *verify* |
-| A07-RATE-LIMIT | S* | Firm | Bounded burst of failed logins against a scanner-owned account gets no 429, lockout or backoff. *Documented exception to the global rate limit. |
+| A07-RATE-LIMIT | S | Firm | 15 failed logins against a scanner-owned account get no 429, lockout or backoff. At the normal 10 rps limit that already exceeds any sane lockout threshold, so no rate-limit exception is needed. |
 | A07-USER-ENUM | S | Certain | Response differential between an existing scanner-owned account and a non-existent address. The login flow is verified identical (negative control). *verify other flows* |
 | A07-SESSION | S | Firm | Token without expiry. Token still accepted after logout. *verify* |
 | A07-WEAK-PASSWORD | A | Certain | Registration accepts a trivially weak password. |
@@ -211,7 +213,7 @@ not-retested`).
   The default is safe: GET/HEAD/OPTIONS plus login. DELETE is always blocked. Active checks touch only objects
   owned by scanner identities. Self-registration is per-asset opt-in (fine for a lab, never assumed on firm
   systems).
-- **Politeness.** Per-asset rate limit and request budget. The A07 burst exception is bounded and documented.
+- **Politeness.** Per-asset rate limit and request budget, with no exceptions.
   Every request carries `User-Agent: sentinel/<ver>` and `X-Sentinel-Run: <id>`, which ops can filter on and
   A09 correlates.
 - **No third-party egress.** A03 uses the in-repo snapshot. The jQuery CDN URL is parsed, never fetched (the
