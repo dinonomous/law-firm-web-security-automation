@@ -1,0 +1,63 @@
+# Authorized scope and asset inventory for sentinel.
+#
+# Every request is checked against the asset origins below (scheme, host and port must
+# match exactly). An asset without a current authorization block is refused (exit 2).
+# Real firm systems need signed written authorization and rules of engagement before
+# they are added here; these two entries cover the local docker-compose lab only.
+
+# priority = CVSS 4.0 base score x criticality factor x sensitivity factor
+[scoring.criticality]
+high = 1.0
+medium = 0.85
+low = 0.7
+
+[scoring.sensitivity]
+privileged = 1.0
+internal = 0.9
+public = 0.8
+
+# Minimum priority score per band.
+[scoring.bands]
+P1 = 8.0
+P2 = 6.0
+P3 = 3.5
+P4 = 0.0
+
+[[assets]]
+name = "client-portal"
+url = "http://localhost:3000"
+owner = "Client Portal product owner (IT Applications)"
+criticality = "high"
+data_sensitivity = "privileged"
+rate_limit_rps = 10
+request_budget = 1500
+# Lab only: writes are still gated by `--mode active` on the command line.
+allow_active = true
+# Lab only: scanner registers its own customer accounts each run (the DB resets on restart).
+self_register = true
+profile = "juice-shop"
+log_source = "client-portal"
+login_path = "/rest/user/login"
+register_path = "/api/Users"
+credentials_env = "JS"
+
+[assets.authorization]
+reference = "LOCAL-LAB-001"
+approver = "IT Security Lead"
+expires = 2027-12-31
+
+[[assets]]
+name = "marketing-site"
+url = "http://localhost:8080"
+owner = "Marketing web team"
+criticality = "low"
+data_sensitivity = "public"
+rate_limit_rps = 5
+request_budget = 300
+allow_active = true
+log_source = "marketing-site"
+
+[assets.authorization]
+reference = "LOCAL-LAB-001"
+approver = "IT Security Lead"
+expires = 2027-12-31
