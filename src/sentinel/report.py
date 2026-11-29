@@ -89,7 +89,10 @@ def ordered(findings: list[Finding]) -> list[Finding]:
 
 def _cell(text: str) -> str:
     # Signals and details can carry target-controlled text: keep it inert in Markdown.
-    return html.escape(text, quote=False).replace("|", "\\|").replace("\n", " ")
+    escaped = html.escape(text, quote=False).replace("\n", " ")
+    for char in "\\|*_`":
+        escaped = escaped.replace(char, "\\" + char)
+    return escaped
 
 
 def _location(f: Finding) -> str:
