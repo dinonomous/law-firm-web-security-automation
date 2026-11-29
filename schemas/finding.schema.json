@@ -1,0 +1,368 @@
+{
+  "$defs": {
+    "Cvss": {
+      "properties": {
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "vector": {
+          "title": "Vector",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vector",
+        "score"
+      ],
+      "title": "Cvss",
+      "type": "object"
+    },
+    "Exchange": {
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "request_body": {
+          "title": "Request Body",
+          "type": "string"
+        },
+        "request_headers": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Request Headers",
+          "type": "array"
+        },
+        "response_body": {
+          "title": "Response Body",
+          "type": "string"
+        },
+        "response_bytes": {
+          "title": "Response Bytes",
+          "type": "integer"
+        },
+        "response_headers": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Response Headers",
+          "type": "array"
+        },
+        "response_sha256": {
+          "title": "Response Sha256",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "url",
+        "status",
+        "request_headers",
+        "request_body",
+        "response_headers",
+        "response_body",
+        "response_bytes",
+        "response_sha256",
+        "truncated"
+      ],
+      "title": "Exchange",
+      "type": "object"
+    },
+    "Location": {
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "parameter": {
+          "default": "",
+          "title": "Parameter",
+          "type": "string"
+        },
+        "route": {
+          "title": "Route",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "route"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Priority": {
+      "properties": {
+        "band": {
+          "title": "Band",
+          "type": "string"
+        },
+        "factors": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Factors",
+          "type": "object"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "score",
+        "band",
+        "factors"
+      ],
+      "title": "Priority",
+      "type": "object"
+    },
+    "Recipe": {
+      "properties": {
+        "args": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Args",
+          "type": "object"
+        },
+        "oracle": {
+          "title": "Oracle",
+          "type": "string"
+        },
+        "requests": {
+          "items": {
+            "$ref": "#/$defs/Request"
+          },
+          "title": "Requests",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requests",
+        "oracle"
+      ],
+      "title": "Recipe",
+      "type": "object"
+    },
+    "Request": {
+      "properties": {
+        "body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body"
+        },
+        "content_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Type"
+        },
+        "method": {
+          "default": "GET",
+          "title": "Method",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "default": "anonymous",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "Request",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "asset": {
+      "title": "Asset",
+      "type": "string"
+    },
+    "check_id": {
+      "title": "Check Id",
+      "type": "string"
+    },
+    "confidence": {
+      "enum": [
+        "tentative",
+        "firm",
+        "certain"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "cvss": {
+      "$ref": "#/$defs/Cvss"
+    },
+    "cwe": {
+      "title": "Cwe",
+      "type": "string"
+    },
+    "escalated": {
+      "title": "Escalated",
+      "type": "boolean"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Exchange"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "first_seen": {
+      "title": "First Seen",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "impact": {
+      "title": "Impact",
+      "type": "string"
+    },
+    "last_seen": {
+      "title": "Last Seen",
+      "type": "string"
+    },
+    "lifecycle_status": {
+      "enum": [
+        "new",
+        "recurring",
+        "fixed",
+        "reopened"
+      ],
+      "title": "Lifecycle Status",
+      "type": "string"
+    },
+    "location": {
+      "$ref": "#/$defs/Location"
+    },
+    "owasp_category": {
+      "title": "Owasp Category",
+      "type": "string"
+    },
+    "priority": {
+      "$ref": "#/$defs/Priority"
+    },
+    "remediation": {
+      "title": "Remediation",
+      "type": "string"
+    },
+    "replay": {
+      "$ref": "#/$defs/Recipe"
+    },
+    "severity": {
+      "enum": [
+        "None",
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "signal": {
+      "title": "Signal",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "verification_status": {
+      "enum": [
+        "reproduced",
+        "not-reproduced"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "wstg": {
+      "title": "Wstg",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "check_id",
+    "title",
+    "owasp_category",
+    "cwe",
+    "wstg",
+    "asset",
+    "location",
+    "severity",
+    "cvss",
+    "priority",
+    "confidence",
+    "verification_status",
+    "signal",
+    "evidence",
+    "impact",
+    "remediation",
+    "replay",
+    "lifecycle_status",
+    "first_seen",
+    "last_seen",
+    "escalated"
+  ],
+  "title": "Finding",
+  "type": "object"
+}
