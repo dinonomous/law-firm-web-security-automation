@@ -5,6 +5,11 @@ from typing import Any
 import pytest
 
 from sentinel.config import Asset, Authorization
+from sentinel.registry import Location
+from sentinel.report import Cvss, Finding
+from sentinel.score import Priority
+from sentinel.state import fingerprint
+from sentinel.verify import Recipe, Request
 
 
 @pytest.fixture
@@ -27,5 +32,41 @@ def make_asset() -> Callable[..., Asset]:
             "allow_active": True,
         }
         return Asset(**fields | overrides)
+
+    return make
+
+
+@pytest.fixture
+def make_finding() -> Callable[..., Finding]:
+    """A valid client-portal A02-HEADERS finding; tests override what they exercise."""
+    loc = Location(method="GET", route="/", parameter="content-security-policy")
+    fp = fingerprint("A02-HEADERS", "client-portal", loc)
+
+    def make(**overrides: Any) -> Finding:
+        fields: dict[str, Any] = {
+            "id": fp,
+            "check_id": "A02-HEADERS",
+            "title": "t",
+            "owasp_category": "A02",
+            "cwe": "CWE-693",
+            "wstg": "WSTG-CONF-14",
+            "asset": "client-portal",
+            "location": loc,
+            "severity": "Medium",
+            "cvss": Cvss(vector="CVSS:4.0/x", score=5.3),
+            "priority": Priority(score=5.3, band="P3", factors={}),
+            "confidence": "certain",
+            "verification_status": "reproduced",
+            "signal": "header absent",
+            "evidence": [],
+            "impact": "i",
+            "remediation": "r",
+            "replay": Recipe(requests=[Request(path="/")], oracle="header-weak"),
+            "lifecycle_status": "new",
+            "first_seen": "2026-11-01T00:00:00+00:00",
+            "last_seen": "2026-11-01T00:00:00+00:00",
+            "escalated": False,
+        }
+        return Finding(**fields | overrides)
 
     return make
