@@ -1,0 +1,8 @@
+# Default gitleaks rules plus one exception: the evidence tests feed the sanitizer
+# synthetic JWTs, PEM blocks and passwords to prove none of them survive.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic secrets in the sanitizer's own tests"
+paths = ['''tests/unit/test_evidence\.py''']
