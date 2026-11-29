@@ -56,3 +56,61 @@ def test_severity_follows_each_header(baseline: Report) -> None:
         "referrer-policy": "Low",
         "permissions-policy": "Low",
     }
+
+
+# --- A02-COOKIES ---------------------------------------------------------------------------
+
+
+def test_cookies_marketing_only(baseline: Report) -> None:
+    # nginx sets hp_visitor with no flags; Juice Shop sets no cookie on the root response.
+    marketing = findings(baseline, "A02-COOKIES", "marketing-site")
+    assert "hp_visitor" in marketing
+    assert "httponly" in marketing["hp_visitor"]["signal"]
+    assert findings(baseline, "A02-COOKIES", "client-portal") == {}
+
+
+# --- A02-EXPOSED-PATHS ---------------------------------------------------------------------
+
+
+def test_portal_exposes_metrics_not_dotfiles(baseline: Report) -> None:
+    found = findings(baseline, "A02-EXPOSED-PATHS", "client-portal")
+    assert set(found) == {"/metrics"}  # # HELP content oracle
+    assert found["/metrics"]["confidence"] == "certain"
+    # Trap: /.git/HEAD and /.env return the 200 SPA shell == baseline, so they are NOT findings.
+    assert "/.git/HEAD" not in found and "/.env" not in found
+
+
+def test_marketing_exposes_backup(baseline: Report) -> None:
+    assert set(findings(baseline, "A02-EXPOSED-PATHS", "marketing-site")) == {"/index.html.bak"}
+
+
+# --- A02-DIR-LISTING -----------------------------------------------------------------------
+
+
+def test_dir_listing_on_both_assets(baseline: Report) -> None:
+    assert "/ftp/" in findings(baseline, "A02-DIR-LISTING", "client-portal")
+    assert "/assets/docs/" in findings(baseline, "A02-DIR-LISTING", "marketing-site")
+
+
+# --- A02-VERSION-LEAK ----------------------------------------------------------------------
+
+
+def test_version_leak_firm_on_both_assets(baseline: Report) -> None:
+    portal = findings(baseline, "A02-VERSION-LEAK", "client-portal")["/"]
+    marketing = findings(baseline, "A02-VERSION-LEAK", "marketing-site")["/"]
+    assert portal["confidence"] == "firm" and marketing["confidence"] == "firm"
+    assert "Express" in portal["signal"]  # from the 500 error page
+    assert "nginx" in marketing["signal"]  # from the Server header
+
+
+# --- A02-DEFAULT-CREDS ---------------------------------------------------------------------
+
+
+def test_default_creds_portal_only(baseline: Report) -> None:
+    portal = findings(baseline, "A02-DEFAULT-CREDS", "client-portal")
+    assert set(portal) == {"admin@juice-sh.op"}
+    assert portal["admin@juice-sh.op"]["severity"] == "Critical"
+    assert portal["admin@juice-sh.op"]["confidence"] == "certain"
+    # marketing has no login and no opted-in default accounts: nothing to try, check still ran.
+    assert findings(baseline, "A02-DEFAULT-CREDS", "marketing-site") == {}
+    assert coverage(baseline, "A02-DEFAULT-CREDS", "marketing-site") == "ran"
