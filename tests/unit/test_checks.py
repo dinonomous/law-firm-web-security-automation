@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from pathlib import Path
 
 import httpx
 import pytest
@@ -75,9 +76,8 @@ def _ctx(
     target = make_asset(**asset)
     client = http.client(target, active=False, run_id="r", transport=httpx.MockTransport(handler))
     not_found = {p: Baseline(500, None, True) for p in ("/", "/api/", "/rest/")}
-    return Context(
-        target, client, {"anonymous": Identity("anonymous")}, Surface((), not_found), False
-    )
+    anonymous = {"anonymous": Identity("anonymous")}
+    return Context(target, client, anonymous, Surface((), not_found), False, Path("config"))
 
 
 def test_headers_one_finding_per_header_and_hsts_note(make_asset: Callable[..., Asset]) -> None:

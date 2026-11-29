@@ -4,6 +4,7 @@ import importlib
 import pkgutil
 from collections.abc import Callable, Collection, Iterable, Mapping
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 from typing import Literal
 
 import httpx
@@ -40,6 +41,8 @@ class Context:
     identities: Mapping[str, Identity]
     surface: Surface
     active: bool
+    # Directory holding scope.toml: checks load their own config files from here.
+    config_dir: Path
     # Free-text remarks a check wants in its coverage row, e.g. "HSTS: N/A over http".
     notes: list[str] = field(default_factory=list)
 

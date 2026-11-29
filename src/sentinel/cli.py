@@ -73,7 +73,11 @@ def _finding(
 
 
 def _scan_asset(
-    asset: config.Asset, active_mode: bool, run_id: str, selected: Collection[str] | None
+    asset: config.Asset,
+    active_mode: bool,
+    run_id: str,
+    selected: Collection[str] | None,
+    config_dir: Path,
 ) -> tuple[list[registry.Observation], list[registry.Coverage]]:
     with http.client(asset, active=active_mode, run_id=run_id) as client:
         try:
@@ -86,7 +90,7 @@ def _scan_asset(
         for role, reason in sorted(unavailable.items()):
             log.info("%s: %s unavailable: %s", asset.name, role, reason)
         active = active_mode and asset.allow_active
-        ctx = registry.Context(asset, client, ids, surface, active)
+        ctx = registry.Context(asset, client, ids, surface, active, config_dir)
         return registry.run(ctx, unavailable, selected)
 
 
@@ -110,7 +114,9 @@ def scan(args: argparse.Namespace) -> int:
     coverage: list[registry.Coverage] = []
     for asset in cfg.assets:
         log.info("%s: scanning %s", asset.name, asset.url)
-        observations, rows = _scan_asset(asset, args.mode == "active", run_id, selected)
+        observations, rows = _scan_asset(
+            asset, args.mode == "active", run_id, selected, args.config.parent
+        )
         findings += [_finding(o, asset, cfg.scoring, now) for o in observations]
         coverage += rows
 

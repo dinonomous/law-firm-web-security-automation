@@ -1,4 +1,5 @@
 from collections.abc import Callable, Iterator, Sequence
+from pathlib import Path
 
 import httpx
 import pytest
@@ -36,7 +37,8 @@ def ctx(make_asset: Callable[..., Asset], monkeypatch: pytest.MonkeyPatch) -> Co
     transport = httpx.MockTransport(lambda r: httpx.Response(200))
     client = http.client(asset, active=False, run_id="r", transport=transport)
     surface = Surface((), {"/": Baseline(404, None, False)})
-    return Context(asset, client, {"anonymous": Identity("anonymous")}, surface, active=False)
+    anonymous = {"anonymous": Identity("anonymous")}
+    return Context(asset, client, anonymous, surface, active=False, config_dir=Path("config"))
 
 
 def _candidate(route: str) -> Candidate:
