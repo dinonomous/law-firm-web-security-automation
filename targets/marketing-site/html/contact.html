@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Halden &amp; Pryce LLP</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Halden &amp; Pryce LLP</a>
+    <nav><a href="/">Home</a> <a href="/about.html">About</a> <a href="/contact.html">Contact</a></nav>
+  </header>
+  <main>
+    <h1>Contact us</h1>
+    <p>Please do not send confidential information through this form.</p>
+    <form id="contact" action="/contact-submit" method="post">
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Email <input type="email" name="email" autocomplete="email" required></label>
+      <label>Message <textarea name="message" rows="5" required></textarea></label>
+      <button type="submit">Send</button>
+    </form>
+    <script>
+      // Form is a mock: the endpoint returns 405 and stores nothing.
+      $("#contact").on("submit", function (e) { e.preventDefault(); alert("Thanks, this demo form does not send anything."); });
+    </script>
+  </main>
+  <footer>
+    <p>&copy; 2026 Halden &amp; Pryce LLP. Fictional firm for a local security-testing exercise. Attorney advertising.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Local, intentionally vulnerable TARGET environment. Never expose beyond localhost.
+services:
+  client-portal:
+    image: bkimminich/juice-shop:v20.4.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      # Image is distroless (no shell/curl), so use the bundled node runtime.
+      test: ["CMD", "/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+  marketing-site:
+    image: nginx:1.30.8-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./targets/marketing-site/html:/usr/share/nginx/html:ro
+      - ./targets/marketing-site/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped

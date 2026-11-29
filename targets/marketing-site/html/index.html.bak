@@ -1,0 +1,33 @@
+<!-- backup before 2025 redesign; TODO delete -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Halden &amp; Pryce LLP</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Halden &amp; Pryce LLP</a>
+    <nav><a href="/">Home</a> <a href="/about.html">About</a> <a href="/contact.html">Contact</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Counsel for complex transactions</h1>
+      <p>Mergers and acquisitions, data privacy and commercial disputes, with a team that answers the phone.</p>
+      <a class="button" href="/contact.html">Book a consultation (old)</a>
+    </section>
+    <section class="grid">
+      <article><h2>M&amp;A</h2><p>Buy-side and sell-side advice for mid-market deals.</p></article>
+      <article><h2>Privacy &amp; Data</h2><p>GDPR and state privacy compliance programs and breach response.</p></article>
+      <article><h2>Disputes</h2><p>Commercial litigation and arbitration.</p></article>
+    </section>
+    <p class="small">Download our <a href="/assets/docs/">practice brochures</a>.</p>
+  </main>
+  <footer>
+    <p>&copy; 2026 Halden &amp; Pryce LLP. Fictional firm for a local security-testing exercise. Attorney advertising.</p>
+  </footer>
+</body>
+</html>
