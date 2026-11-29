@@ -1,6 +1,7 @@
 import hashlib
 import json
 import logging
+import time
 
 import httpx
 
@@ -102,3 +103,10 @@ def test_log_filter_sanitizes_formatted_message() -> None:
     )
     assert log_filter(record)
     assert record.getMessage() == "GET /x?token=[REDACTED] for [REDACTED:email]"
+
+
+def test_redaction_stays_linear_on_long_word_runs() -> None:
+    # A10 sends a 200 KB value; unbounded patterns made capture take minutes.
+    start = time.monotonic()
+    redact('{"email":"' + "A" * 200_000 + '"}')
+    assert time.monotonic() - start < 2

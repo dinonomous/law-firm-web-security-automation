@@ -10,7 +10,10 @@ from pydantic import BaseModel
 REDACTED = "[REDACTED]"
 BODY_LIMIT = 2048
 
-_SENSITIVE_NAME = r"[\w-]*(?:pass|pwd|secret|token|answer|api[_-]?key|credential|totp)[\w-]*"
+# Every repeat is bounded: unbounded classes go quadratic on 200 KB runs of word characters.
+_SENSITIVE_NAME = (
+    r"[\w-]{0,32}(?:pass|pwd|secret|token|answer|api[_-]?key|credential|totp)[\w-]{0,32}"
+)
 _PATTERNS = (
     (
         re.compile(r"-----BEGIN [A-Z0-9 ]+-----.*?-----END [A-Z0-9 ]+-----", re.S),
@@ -18,7 +21,7 @@ _PATTERNS = (
     ),
     # Signature may be empty (alg=none tokens).
     (re.compile(r"eyJ[\w-]+\.[\w-]+\.[\w-]*"), "[REDACTED:jwt]"),
-    (re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "[REDACTED:email]"),
+    (re.compile(r"[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63})+"), "[REDACTED:email]"),
     (re.compile(rf'("{_SENSITIVE_NAME}"\s*:\s*)"(?:[^"\\]|\\.)*"', re.I), rf'\1"{REDACTED}"'),
     (re.compile(rf"\b({_SENSITIVE_NAME}=)[^&\s\"'<>;]+", re.I), rf"\1{REDACTED}"),
 )
