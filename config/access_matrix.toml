@@ -1,0 +1,37 @@
+# Role x endpoint authorization intent for A01-ACCESS-MATRIX. Human-authored.
+#
+# Each endpoint lists the roles that SHOULD be allowed to reach it. Any provisioned
+# identity whose role is NOT in `allow` is expected to be denied. If such a role still
+# gets a 2xx response whose body differs from the anonymous/denied baseline, that is a
+# broken function-level authorization finding (vertical escalation / forced browsing).
+#
+# `profile` binds an entry to assets with that profile in scope.toml, so generic assets
+# (the marketing site) are left untested here. Routes hold no concrete object ids, so a
+# finding's fingerprint stays stable across runs.
+
+# --- OWASP Juice Shop (client portal) -------------------------------------------------
+# Listing every user account (emails, roles, password hashes) must be admin-only.
+# Confirmed live: an anonymous request is 401, a freshly registered customer gets 200.
+[[endpoint]]
+profile = "juice-shop"
+method = "GET"
+path = "/api/Users"
+allow = ["admin"]
+note = "Full user directory incl. password hashes; administrative function."
+
+# The admin "user authentication details" view exposes every user's credentials record.
+[[endpoint]]
+profile = "juice-shop"
+method = "GET"
+path = "/rest/user/authentication-details"
+allow = ["admin"]
+note = "Per-user authentication details (password hashes); administrative function."
+
+# Admin order overview. Juice Shop correctly denies non-admins here (403), so this entry
+# is a negative control: it proves the oracle does not fire on a properly protected route.
+[[endpoint]]
+profile = "juice-shop"
+method = "GET"
+path = "/rest/order-history/orders"
+allow = ["admin"]
+note = "All customers' orders; must stay admin-only (negative control)."
