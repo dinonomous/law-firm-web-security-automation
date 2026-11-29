@@ -44,7 +44,7 @@ def _finding(
     observation: registry.Observation, asset: config.Asset, scoring: config.Scoring, now: str
 ) -> report.Finding:
     spec, candidate = observation.spec, observation.candidate
-    base, severity = score.cvss(spec.cvss_vector)
+    base, severity = score.cvss(observation.cvss_vector)
     location = candidate.location
     return report.Finding(
         id=state.fingerprint(spec.id, asset.name, location),
@@ -56,7 +56,7 @@ def _finding(
         asset=asset.name,
         location=location,
         severity=severity,
-        cvss=report.Cvss(vector=spec.cvss_vector, score=base),
+        cvss=report.Cvss(vector=observation.cvss_vector, score=base),
         priority=score.priority(base, asset, scoring),
         confidence=observation.confidence,
         verification_status="reproduced" if observation.reproduced else "not-reproduced",

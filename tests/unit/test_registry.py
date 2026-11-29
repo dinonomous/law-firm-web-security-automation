@@ -32,9 +32,9 @@ def ctx(make_context: Callable[..., Context], monkeypatch: pytest.MonkeyPatch) -
     return make_context(lambda r: httpx.Response(200), profile="juice-shop")
 
 
-def _candidate(route: str) -> Candidate:
+def _candidate(route: str, vector: str | None = None) -> Candidate:
     recipe = Recipe(requests=[Request(path=route)], oracle="test-flaky")
-    return Candidate(Location(method="GET", route=route), recipe, "fired", ())
+    return Candidate(Location(method="GET", route=route), recipe, "fired", (), vector)
 
 
 def test_runner_applicability_coverage_and_confidence(ctx: Context) -> None:
@@ -94,3 +94,26 @@ def test_bad_vector_rejected_at_registration(monkeypatch: pytest.MonkeyPatch) ->
 
 def test_check_modules_auto_discovered() -> None:
     assert {"A02-HEADERS", "A10-ERROR-HANDLING"} <= set(load_checks())
+
+
+LOW = "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N"
+
+
+def test_candidate_vector_overrides_check_default(ctx: Context) -> None:
+    @check(id="T-VECTORS", mode="safe", **META)  # type: ignore[arg-type]
+    def vectors(c: Context) -> Iterator[Candidate]:
+        yield _candidate("/a", LOW)
+        yield _candidate("/b")
+
+    observations, _ = run(ctx, {}, None)
+    assert [o.cvss_vector for o in observations] == [LOW, VECTOR]
+
+
+def test_malformed_candidate_vector_errors_only_that_check(ctx: Context) -> None:
+    @check(id="T-BAD-OVERRIDE", mode="safe", **META)  # type: ignore[arg-type]
+    def bad(c: Context) -> Iterator[Candidate]:
+        yield _candidate("/a", "CVSS:4.0/AV:Q")
+
+    observations, coverage = run(ctx, {}, None)
+    assert observations == []
+    assert coverage[0].status == "errored"

@@ -45,3 +45,14 @@ def test_second_run_is_recurring(baseline: Report, scan: Callable[[], Report]) -
     headers = findings(second, "A02-HEADERS", "client-portal")
     assert {f["lifecycle_status"] for f in headers.values()} == {"recurring"}
     assert set(headers) == set(findings(baseline, "A02-HEADERS", "client-portal"))
+
+
+def test_severity_follows_each_header(baseline: Report) -> None:
+    found = findings(baseline, "A02-HEADERS", "marketing-site")
+    assert {header: f["severity"] for header, f in found.items()} == {
+        "content-security-policy": "Medium",
+        "x-frame-options": "Medium",
+        "x-content-type-options": "Low",
+        "referrer-policy": "Low",
+        "permissions-policy": "Low",
+    }

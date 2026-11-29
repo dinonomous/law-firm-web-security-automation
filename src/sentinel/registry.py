@@ -32,6 +32,8 @@ class Candidate:
     recipe: Recipe
     signal: str
     evidence: tuple[Exchange, ...]
+    # Overrides the check's default vector when one check covers issues of different weight.
+    cvss_vector: str | None = None
 
 
 @dataclass
@@ -80,6 +82,7 @@ class Observation:
     candidate: Candidate
     confidence: Confidence
     reproduced: bool
+    cvss_vector: str  # the candidate's override, else the check's default
 
 
 CHECKS: dict[str, CheckSpec] = {}
@@ -180,7 +183,10 @@ def run(
 
 
 def _verify(ctx: Context, spec: CheckSpec, candidate: Candidate) -> Observation:
+    vector = candidate.cvss_vector or spec.cvss_vector
+    score.cvss(vector)  # a malformed override errors this check, not the whole scan
     # Independent reproduction: the recipe is replayed from scratch with fresh placeholders.
     signal, _ = attempt(ctx.client, ctx.identities, candidate.recipe)
     reproduced = signal is not None
-    return Observation(spec, candidate, confidence(reproduced, spec.max_confidence), reproduced)
+    level = confidence(reproduced, spec.max_confidence)
+    return Observation(spec, candidate, level, reproduced, vector)

@@ -5,6 +5,7 @@ import pytest
 
 from sentinel.checks.a02_misconfig import header_weak, security_headers
 from sentinel.registry import Context
+from sentinel.score import cvss
 
 
 def _response(status: int = 200, text: str = "", **headers: str) -> httpx.Response:
@@ -45,3 +46,15 @@ def test_headers_one_finding_per_header_and_hsts_note(make_context: Callable[...
         "x-frame-options",
     }
     assert ctx.notes == ["strict-transport-security: not applicable over http"]
+
+
+def test_each_header_scored_on_its_own_vector(make_context: Callable[..., Context]) -> None:
+    candidates = security_headers(make_context(lambda r: httpx.Response(200)))
+    severity = {c.location.parameter: cvss(c.cvss_vector or "")[1] for c in candidates}
+    assert severity == {
+        "content-security-policy": "Medium",
+        "x-frame-options": "Medium",
+        "x-content-type-options": "Low",
+        "referrer-policy": "Low",
+        "permissions-policy": "Low",
+    }
