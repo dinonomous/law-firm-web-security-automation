@@ -88,6 +88,14 @@ class Observation:
 CHECKS: dict[str, CheckSpec] = {}
 
 
+class SkipCheck(Exception):
+    """A check cannot assess the asset (e.g. no log access), as opposed to a bug.
+
+    The runner records it as `skipped`, so prior findings keep their lifecycle status
+    instead of being wrongly marked fixed.
+    """
+
+
 def check(
     *,
     id: str,
@@ -173,6 +181,9 @@ def run(
         check_ctx = replace(ctx, notes=[])
         try:
             found = [_verify(check_ctx, spec, c) for c in spec.func(check_ctx)]
+        except SkipCheck as e:  # the check opted out: can't assess, so leave lifecycle untouched
+            coverage.append(Coverage(**row, status="skipped", detail=evidence.redact(str(e))))
+            continue
         except Exception as e:  # the one broad boundary: a failing check never ends the scan
             detail = evidence.redact(f"{type(e).__name__}: {e}")
             coverage.append(Coverage(**row, status="errored", detail=detail))

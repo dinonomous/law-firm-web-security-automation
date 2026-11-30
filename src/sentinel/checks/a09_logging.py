@@ -23,7 +23,7 @@ from datetime import UTC, datetime, timedelta
 import httpx
 
 from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
+from sentinel.registry import Candidate, Context, Location, SkipCheck, check
 from sentinel.verify import Recipe, Request, execute, oracle
 
 MEDIUM = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N"  # 6.9
@@ -32,7 +32,9 @@ SETTLE_SECONDS = 2.0  # let the container flush its logs before we read them
 SUFFIX = {"injection": "inj", "access-denial": "den", "auth-failure": "auth"}
 
 
-class LogAccessError(Exception):
+class LogAccessError(SkipCheck):
+    """No way to read the asset's logs: a skip, not a finding and not a scan error."""
+
     """The asset's logs could not be read, so its logging posture was not observed."""
 
 
