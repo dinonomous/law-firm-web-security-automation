@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 from sentinel.engine.registry import Location
 from sentinel.engine.verify import RANK
-from sentinel.output.report import Finding, Retest
+from sentinel.findings.model import Finding, Retest
 
 OPEN = frozenset({"new", "recurring", "reopened"})
 

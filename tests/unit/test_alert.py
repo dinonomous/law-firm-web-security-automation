@@ -6,9 +6,9 @@ from typing import Any
 import httpx
 import pytest
 
+from sentinel.findings.model import Finding
 from sentinel.findings.score import Priority
 from sentinel.output.alert import payload, run_link, select, send
-from sentinel.output.report import Finding
 from sentinel.safety.evidence import Exchange
 from tests.unit.test_report import _report
 

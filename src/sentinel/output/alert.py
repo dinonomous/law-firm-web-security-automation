@@ -16,7 +16,7 @@ import httpx
 
 from sentinel.config import Asset
 from sentinel.safety.evidence import redact
-from sentinel.output.report import Finding, Run
+from sentinel.findings.model import Finding, Run
 from sentinel.findings.score import URGENT
 from sentinel.engine.verify import RANK
 

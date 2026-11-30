@@ -10,28 +10,16 @@ import pytest
 
 from sentinel.config import load
 from sentinel.engine.registry import Coverage, Location, load_checks
+from sentinel.findings.model import Cvss, Finding, Report, Retest, Run, schema_json
 from sentinel.findings.score import Priority
-from sentinel.output.report import (
-    Cvss,
-    Finding,
-    Report,
-    Retest,
-    Run,
-    compliance,
-    html_page,
-    markdown,
-    ordered,
-    schema_json,
-    summarize,
-    write,
-)
+from sentinel.output.report import compliance, html_page, markdown, ordered, summarize, write
 from sentinel.safety.evidence import Exchange
 
 SCHEMA = Path(__file__).parents[2] / "schemas" / "finding.schema.json"
 
 
 def test_committed_schema_matches_model() -> None:
-    # Regenerate: uv run python -c 'from sentinel.report import schema_json; print(schema_json())'
+    # Regenerate: uv run python -c 'from sentinel.findings.model import schema_json; print(schema_json())'
     assert SCHEMA.read_text() == schema_json() + "\n"
 
 

@@ -7,9 +7,9 @@ import pytest
 
 from sentinel.engine.registry import Location
 from sentinel.engine.verify import Outcome
+from sentinel.findings.model import Finding, Lifecycle, Retest
 from sentinel.findings.score import Priority
 from sentinel.findings.state import State, StateError, diff, fingerprint, gate, load, save
-from sentinel.output.report import Finding, Lifecycle, Retest
 from sentinel.safety.evidence import Exchange
 
 T0, T1 = "2026-11-01T00:00:00+00:00", "2026-11-02T00:00:00+00:00"

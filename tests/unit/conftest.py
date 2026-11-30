@@ -18,9 +18,9 @@ from sentinel.engine.discovery import Baseline, Surface
 from sentinel.engine.identities import Identity
 from sentinel.engine.registry import Context, Location
 from sentinel.engine.verify import Recipe, Request
+from sentinel.findings.model import Cvss, Finding
 from sentinel.findings.score import Priority
 from sentinel.findings.state import fingerprint
-from sentinel.output.report import Cvss, Finding
 from sentinel.safety import http
 
 

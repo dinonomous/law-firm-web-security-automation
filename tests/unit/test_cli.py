@@ -8,8 +8,8 @@ import pytest
 from sentinel.cli import main
 from sentinel.engine.registry import Location
 from sentinel.engine.verify import Recipe, Request
+from sentinel.findings.model import Finding
 from sentinel.findings.state import State, fingerprint, load, save
-from sentinel.output.report import Finding
 from sentinel.safety import http
 
 SCOPE = Path(__file__).parents[2] / "config" / "scope.toml"

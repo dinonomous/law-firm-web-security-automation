@@ -13,7 +13,7 @@ import httpx
 
 from sentinel import __version__, config
 from sentinel.engine import discovery, identities, registry, verify
-from sentinel.findings import score, state
+from sentinel.findings import model, score, state
 from sentinel.output import alert, report, sarif
 from sentinel.safety import evidence, http, scope
 
@@ -38,11 +38,11 @@ def _parser() -> argparse.ArgumentParser:
 
 def _finding(
     observation: registry.Observation, asset: config.Asset, scoring: config.Scoring, now: str
-) -> report.Finding:
+) -> model.Finding:
     spec, candidate = observation.spec, observation.candidate
     base, severity = score.cvss(observation.cvss_vector)
     location = candidate.location
-    return report.Finding(
+    return model.Finding(
         id=state.fingerprint(spec.id, asset.name, location),
         check_id=spec.id,
         title=f"{spec.title}: {location.parameter}" if location.parameter else spec.title,
@@ -52,7 +52,7 @@ def _finding(
         asset=asset.name,
         location=location,
         severity=severity,
-        cvss=report.Cvss(vector=observation.cvss_vector, score=base),
+        cvss=model.Cvss(vector=observation.cvss_vector, score=base),
         priority=score.priority(base, asset, scoring),
         confidence=observation.confidence,
         verification_status="reproduced" if observation.reproduced else "not-reproduced",
@@ -72,20 +72,20 @@ def _finding(
 def _retest(
     client: httpx.Client,
     ids: Mapping[str, identities.Identity],
-    finding: report.Finding,
+    finding: model.Finding,
     now: str,
-) -> report.Retest:
+) -> model.Retest:
     outcome, reason = verify.replay(client, ids, finding.replay)
-    return report.Retest(outcome=outcome, at=now, reason=evidence.redact(reason))
+    return model.Retest(outcome=outcome, at=now, reason=evidence.redact(reason))
 
 
 def _replay_unseen(
     client: httpx.Client,
     ids: Mapping[str, identities.Identity],
-    unseen: list[report.Finding],
+    unseen: list[model.Finding],
     coverage: list[registry.Coverage],
     now: str,
-) -> dict[str, report.Retest]:
+) -> dict[str, model.Retest]:
     """Retest prior open findings this scan did not observe, before any is called fixed."""
     rows = {c.check_id: c for c in coverage}
     retests = {}
@@ -95,19 +95,19 @@ def _replay_unseen(
             # Coverage rule: a check that did not run proves nothing, so nothing is replayed
             # either (this covers --checks subsets and an unreachable target).
             detail = f"check {row.status}: {row.detail}" if row else "check not in this build"
-            retests[f.id] = report.Retest(outcome="not-retested", at=now, reason=detail)
+            retests[f.id] = model.Retest(outcome="not-retested", at=now, reason=detail)
         elif f.replay.replay_limit:
             # The recipe cannot judge itself; the check just ran fresh (new CAPTCHA, fresh
             # log read) and did not see it, which is the only re-test this finding has.
             reason = f"check re-ran fresh and did not observe it ({f.replay.replay_limit})"
-            retests[f.id] = report.Retest(outcome="fixed", at=now, reason=reason)
+            retests[f.id] = model.Retest(outcome="fixed", at=now, reason=reason)
         else:
             retests[f.id] = _retest(client, ids, f, now)
     return retests
 
 
 AssetResult = tuple[
-    list[report.Finding], list[registry.Coverage], list[str] | None, dict[str, report.Retest]
+    list[model.Finding], list[registry.Coverage], list[str] | None, dict[str, model.Retest]
 ]
 
 
@@ -116,7 +116,7 @@ def _scan_asset(
     args: argparse.Namespace,
     run_id: str,
     selected: Collection[str] | None,
-    prior_open: list[report.Finding],
+    prior_open: list[model.Finding],
     scoring: config.Scoring,
     now: str,
 ) -> AssetResult:
@@ -151,7 +151,7 @@ def _start() -> tuple[str, str]:
     return f"{started:%Y%m%dT%H%M%SZ}-{secrets.token_hex(3)}", started.isoformat()
 
 
-def _open_on(prior: state.State | None, asset: str) -> list[report.Finding]:
+def _open_on(prior: state.State | None, asset: str) -> list[model.Finding]:
     findings = prior.findings.values() if prior else []
     return sorted(
         (f for f in findings if f.asset == asset and f.lifecycle_status in state.OPEN),
@@ -162,14 +162,14 @@ def _open_on(prior: state.State | None, asset: str) -> list[report.Finding]:
 def _publish(
     out: Path,
     cfg: config.Config,
-    run: report.Run,
+    run: model.Run,
     result: state.Diff,
     coverage: list[registry.Coverage],
     routes: dict[str, list[str]],
     new_routes: dict[str, list[str]],
 ) -> None:
     checks = registry.CHECKS
-    rep = report.Report(
+    rep = model.Report(
         run=run,
         scoring=cfg.scoring,
         assets=cfg.assets,
@@ -212,9 +212,9 @@ def scan(args: argparse.Namespace) -> int:
         raise Refusal(f"refusing to scan: unknown check ids {', '.join(sorted(unknown))}")
 
     run_id, now = _start()
-    findings: list[report.Finding] = []
+    findings: list[model.Finding] = []
     coverage: list[registry.Coverage] = []
-    retests: dict[str, report.Retest] = {}
+    retests: dict[str, model.Retest] = {}
     old_routes = prior.routes if prior else {}
     routes = dict(old_routes)
     new_routes: dict[str, list[str]] = {}
@@ -235,7 +235,7 @@ def scan(args: argparse.Namespace) -> int:
     result = state.diff(prior.findings if prior else None, findings, retests, now)
     state.save(args.state, state.State(findings=result.tracked, routes=routes))
     tripped = state.gate(result, baseline=baseline)
-    run = report.Run(
+    run = model.Run(
         id=run_id,
         started_at=now,
         mode=args.mode,
@@ -262,7 +262,7 @@ def retest(args: argparse.Namespace) -> int:
         raise Refusal(f"refusing to retest: no state at {args.state} (run a scan first)")
     registry.load_checks()  # registers the oracles the stored recipes name
     run_id, now = _start()
-    retests: dict[str, report.Retest] = {}
+    retests: dict[str, model.Retest] = {}
     for asset in cfg.assets:
         if not (open_findings := _open_on(prior, asset.name)):
             continue
@@ -276,7 +276,7 @@ def retest(args: argparse.Namespace) -> int:
                 retests[f.id] = _retest(client, ids, f, now)
     result = state.diff(prior.findings, [], retests, now)
     state.save(args.state, state.State(findings=result.tracked, routes=prior.routes))
-    run = report.Run(
+    run = model.Run(
         id=run_id,
         command="retest",
         started_at=now,

@@ -2,7 +2,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-from sentinel.output.report import Cvss, Finding
+from sentinel.findings.model import Cvss, Finding
 from sentinel.output.sarif import sarif, write
 from tests.unit.test_report import _report
 
