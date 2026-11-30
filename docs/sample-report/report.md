@@ -1,6 +1,6 @@
 # sentinel scan report
 
-Run `20261130T030153Z-9300ba`, started 2026-11-30T03:01:53+00:00, mode `active`, sentinel 0.1.0.
+Run `20261130T031852Z-d3ab59`, started 2026-11-30T03:18:52+00:00, mode `active`, sentinel 0.1.0.
 
 ## Executive summary
 
@@ -93,7 +93,7 @@ Bands: P1 >= 8.0, P2 >= 6.0, P3 >= 3.5, P4 >= 0.0. The same issue therefore rank
 - Impact: A low-privilege account reaches administrative data it should never see, such as the full user directory and stored password hashes, enabling account takeover.
 - Remediation: Enforce the role check on the server for every administrative route, denying by default, and cover it with authorization tests rather than relying on the UI to hide it.
 - Controls: ASVS 5.0 V8 Authorization, ASVS 5.0 V3.5 Browser Origin Separation, SOC 2 CC6.1, SOC 2 CC6.3, ISO 27001:2022 A.5.15 Access control, ISO 27001:2022 A.8.3 Information access restriction
-- Observed: `client-portal` GET /api/Users: customer\_a receives HTTP 200 (133079 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes); `client-portal` GET /rest/user/authentication-details: customer\_a receives HTTP 200 (169598 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)
+- Observed: `client-portal` GET /api/Users: customer\_a receives HTTP 200 (146308 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes); `client-portal` GET /rest/user/authentication-details: customer\_a receives HTTP 200 (186385 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)
 
 **A01-CORS** (A01:2025 Broken Access Control, CWE-942, WSTG-CLNT-07)
 
@@ -156,7 +156,7 @@ Bands: P1 >= 8.0, P2 >= 6.0, P3 >= 3.5, P4 >= 0.0. The same issue therefore rank
 - Impact: The exact server and framework versions are published in headers or error pages, letting an attacker look up version-specific exploits instead of probing blindly.
 - Remediation: Turn off version banners (server\_tokens off, remove X-Powered-By) and replace framework debug error pages with a generic handler that reveals no version.
 - Controls: ASVS 5.0 V13 Configuration, ASVS 5.0 V3.4 Browser Security Mechanism Headers, ASVS 5.0 V3.3 Cookie Setup, SOC 2 CC7.1, SOC 2 CC8.1, ISO 27001:2022 A.8.9 Configuration management
-- Observed: `client-portal` GET /: /api/sentinel-afdac9e84df0 error page: Express ^4.22.1; /rest/sentinel-b24c888d75f1 error page: Express ^4.22.1; `marketing-site` GET /: server: nginx/1.30.8
+- Observed: `client-portal` GET /: /api/sentinel-81c22aebd25b error page: Express ^4.22.1; /rest/sentinel-c279e203afe4 error page: Express ^4.22.1; `marketing-site` GET /: server: nginx/1.30.8
 
 **A03-COMPONENTS** (A03:2025 Software Supply Chain Failures, CWE-1395, WSTG-CONF-01)
 
@@ -254,7 +254,7 @@ Bands: P1 >= 8.0, P2 >= 6.0, P3 >= 3.5, P4 >= 0.0. The same issue therefore rank
 - Impact: Unexpected input makes the server reveal internal file paths, code structure and framework versions, which shortens an attacker's path to a targeted exploit.
 - Remediation: Handle errors in one global handler that returns a generic message and a correlation id, log details server-side only, disable framework debug error pages, and answer malformed or oversized input with a 4xx instead of an exception.
 - Controls: ASVS 5.0 V16.5 Error Handling, ASVS 5.0 V2 Validation and Business Logic, SOC 2 CC7.1, ISO 27001:2022 A.8.28 Secure coding, ISO 27001:2022 A.8.26 Application security requirements
-- Observed: `client-portal` \* /api/\*: HTTP 500 to GET /api/sentinel-4339f97276b6: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; `client-portal` \* /rest/\*: HTTP 500 to GET /rest/sentinel-6ea4f8395b32: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node\_modules/raw-body/index.js:163:17'
+- Observed: `client-portal` \* /api/\*: HTTP 500 to GET /api/sentinel-4fe18903dce3: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; `client-portal` \* /rest/\*: HTTP 500 to GET /rest/sentinel-52bcfcd099cc: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node\_modules/raw-body/index.js:163:17'
 
 ## Coverage
 

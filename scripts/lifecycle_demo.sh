@@ -9,13 +9,14 @@
 #   run 2  -> fixed    (header added; the stored replay recipe runs, oracle stays silent)
 #   run 3  -> reopened (header removed again; the check observes it once more)
 #
-# Everything else stays "recurring". `fixed` only shows in run 2's report and `new` only in
-# run 1's, so the committed run-3 report shows new (portal findings) + reopened + recurring,
-# and run2-report.md is kept alongside to show the `fixed` transition. The full console
-# transcript of all three runs is the honest proof.
+# Everything else stays "recurring". No single report can show new + fixed + reopened at once:
+# `new` only appears in run 1, `fixed` only in run 2, `reopened` only in run 3. So the committed
+# run-3 report shows reopened + recurring, run2-report.md is kept for the `fixed` transition, and
+# lifecycle-demo.txt (the full three-run console transcript) is the honest proof of all three.
 #
 # Idempotent-ish: the demo state is deleted at the start and the nginx.conf edit is reverted
-# through git on exit, so a clean repo is restored even if a run fails midway.
+# through git on exit. Re-running regenerates docs/sample-report/ with fresh run ids (so the repo
+# shows a diff there) but always restores nginx.conf.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."  # repo root
@@ -79,40 +80,51 @@ else:
 PY
 }
 
+main() {
+  rm -f "$STATE"
+  rm -rf "$OUT"
+
+  echo "=== Run 1: baseline (header absent) ==="
+  wait_header absent
+  run_scan run1
+  proof
+
+  echo
+  echo "=== Add X-Content-Type-Options: nosniff to the marketing site, reload nginx ==="
+  # Server level, next to the Set-Cookie line: an add_header inside a location block would
+  # drop the inherited Set-Cookie and flip a second finding. See the nginx.conf comment.
+  sed -i '/add_header Set-Cookie/a\    add_header X-Content-Type-Options "nosniff" always;' "$NGINX"
+  docker compose restart "$SERVICE" >/dev/null
+  wait_header present
+
+  echo "=== Run 2: header present -> the finding is fixed ==="
+  run_scan run2
+  proof
+
+  echo
+  echo "=== Revert the header, reload nginx ==="
+  git checkout -- "$NGINX"
+  docker compose restart "$SERVICE" >/dev/null
+  wait_header absent
+
+  echo "=== Run 3: header gone again -> the finding is reopened ==="
+  run_scan run3
+  proof
+
+  echo
+  echo "=== Publishing the sample report (run 3) to $SAMPLE/ ==="
+  cp "$OUT/run3/report.md" "$OUT/run3/report.html" "$OUT/run3/report.json" "$OUT/run3/report.sarif" "$SAMPLE/"
+  cp "$OUT/run2/report.md" "$SAMPLE/run2-report.md"  # shows the `fixed` transition
+  echo "Done. Sample report in $SAMPLE/ (run2-report.md shows the fixed state)."
+}
+
 require_lab
-rm -f "$STATE"
-rm -rf "$OUT"
-
-echo "=== Run 1: baseline (header absent) ==="
-wait_header absent
-run_scan run1
-proof
-
-echo
-echo "=== Add X-Content-Type-Options: nosniff to the marketing site, reload nginx ==="
-# Server level, next to the Set-Cookie line: an add_header inside a location block would
-# drop the inherited Set-Cookie and flip a second finding. See the nginx.conf comment.
-sed -i '/add_header Set-Cookie/a\    add_header X-Content-Type-Options "nosniff" always;' "$NGINX"
-docker compose restart "$SERVICE" >/dev/null
-wait_header present
-
-echo "=== Run 2: header present -> the finding is fixed ==="
-run_scan run2
-proof
-
-echo
-echo "=== Revert the header, reload nginx ==="
-git checkout -- "$NGINX"
-docker compose restart "$SERVICE" >/dev/null
-wait_header absent
-
-echo "=== Run 3: header gone again -> the finding is reopened ==="
-run_scan run3
-proof
-
-echo
-echo "=== Publishing the sample report (run 3) to $SAMPLE/ ==="
+# Refuse to start on a dirty nginx.conf: the EXIT trap's `git checkout` would otherwise
+# silently discard the user's own uncommitted edits to it.
+if ! git diff --quiet -- "$NGINX"; then
+  echo "$NGINX has uncommitted changes; commit or stash them first." >&2
+  exit 1
+fi
 mkdir -p "$SAMPLE"
-cp "$OUT/run3/report.md" "$OUT/run3/report.html" "$OUT/run3/report.json" "$OUT/run3/report.sarif" "$SAMPLE/"
-cp "$OUT/run2/report.md" "$SAMPLE/run2-report.md"  # shows the `fixed` transition
-echo "Done. Sample report in $SAMPLE/ (run2-report.md shows the fixed state)."
+# Tee the whole transcript into the committed sample dir: it is part of the proof.
+main 2>&1 | tee "$SAMPLE/lifecycle-demo.txt"

@@ -1,8 +1,8 @@
 {
   "run": {
-    "id": "20261130T030153Z-9300ba",
+    "id": "20261130T031852Z-d3ab59",
     "command": "scan",
-    "started_at": "2026-11-30T03:01:53+00:00",
+    "started_at": "2026-11-30T03:18:52+00:00",
     "mode": "active",
     "sentinel_version": "0.1.0",
     "baseline": false,
@@ -133,7 +133,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -176,7 +176,7 @@
             ],
             [
               "etag",
-              "W/\"310-d00/faYmfiZMZQ0ZXdWJnOGCtec\""
+              "W/\"310-3Tmk5D00egDHkGwZ3kYgU2IsQ/c\""
             ],
             [
               "vary",
@@ -184,7 +184,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:58 GMT"
+              "Mon, 30 Nov 2026 03:18:57 GMT"
             ],
             [
               "connection",
@@ -197,7 +197,7 @@
           ],
           "response_body": "{\"authentication\":{\"token\":\"[REDACTED]\",\"bid\":1,\"umail\":\"[REDACTED:email]\"}}",
           "response_bytes": 784,
-          "response_sha256": "9e08314a7a49c17032fe0c5723b92ea10b53082a6ba1ab2dc05c182d8f5fa63e",
+          "response_sha256": "4940ffbc0213c190144985d85fa699e32a174d7d388dccec4a924113bb55894a",
           "truncated": false
         }
       ],
@@ -218,8 +218,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -289,7 +289,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -324,7 +324,7 @@
             ],
             [
               "location",
-              "/api/Users/427"
+              "/api/Users/469"
             ],
             [
               "content-type",
@@ -336,7 +336,7 @@
             ],
             [
               "etag",
-              "W/\"154-dSww2+Ojb+h9/Krnw7umlUMvg/A\""
+              "W/\"154-rQDQYBKqS0xP0URnxKdemXCxhLc\""
             ],
             [
               "vary",
@@ -344,7 +344,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:58 GMT"
+              "Mon, 30 Nov 2026 03:18:57 GMT"
             ],
             [
               "connection",
@@ -355,9 +355,9 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"username\":\"\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"0.0.0.0\",\"profileImage\":\"/assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"id\":427,\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"updatedAt\":\"2026-11-30T03:01:58.310Z\",\"createdAt\":\"2026-11-30T03:01:58.310Z\",\"deletedAt\":null}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"username\":\"\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"0.0.0.0\",\"profileImage\":\"/assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"id\":469,\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"updatedAt\":\"2026-11-30T03:18:57.186Z\",\"createdAt\":\"2026-11-30T03:18:57.186Z\",\"deletedAt\":null}}",
           "response_bytes": 340,
-          "response_sha256": "e758e936a446c06ba34052fb923280ea9db7776217270fd7ef1952ede55fa92e",
+          "response_sha256": "d84bad2286fcbafdb7a5497b1ff2aff7aaff03f96dcf72122e8149b1445afa84",
           "truncated": false
         }
       ],
@@ -380,8 +380,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -451,7 +451,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -494,7 +494,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:14 GMT"
+              "Mon, 30 Nov 2026 03:19:13 GMT"
             ],
             [
               "connection",
@@ -541,7 +541,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -584,7 +584,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:14 GMT"
+              "Mon, 30 Nov 2026 03:19:13 GMT"
             ],
             [
               "connection",
@@ -629,8 +629,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -701,7 +701,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -744,7 +744,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:28 GMT"
+              "Mon, 30 Nov 2026 03:19:27 GMT"
             ],
             [
               "connection",
@@ -787,7 +787,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -830,7 +830,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:28 GMT"
+              "Mon, 30 Nov 2026 03:19:27 GMT"
             ],
             [
               "connection",
@@ -877,7 +877,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -920,7 +920,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:28 GMT"
+              "Mon, 30 Nov 2026 03:19:27 GMT"
             ],
             [
               "connection",
@@ -968,8 +968,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1010,7 +1010,7 @@
       },
       "confidence": "certain",
       "verification_status": "reproduced",
-      "signal": "customer_a receives HTTP 200 (133079 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)",
+      "signal": "customer_a receives HTTP 200 (146308 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)",
       "evidence": [
         {
           "method": "GET",
@@ -1039,7 +1039,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -1078,7 +1078,7 @@
             ],
             [
               "etag",
-              "W/\"207d7-g51Kr+mGe/6LWY406LBbBM8X1Yc\""
+              "W/\"23b84-U5FhbPfZ2Pug+8/ftaM2CzSv6FI\""
             ],
             [
               "vary",
@@ -1090,7 +1090,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:56 GMT"
+              "Mon, 30 Nov 2026 03:18:54 GMT"
             ],
             [
               "connection",
@@ -1106,8 +1106,8 @@
             ]
           ],
           "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":7,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":8,\"username\":\"\",\"email\":\"[REDACTE",
-          "response_bytes": 133079,
-          "response_sha256": "1b6d1cfec8e178df742336ba88cbaab19796cc8a9ca788347cdc876c781f9449",
+          "response_bytes": 146308,
+          "response_sha256": "9c8c01348df854ec0b2440e65333d32aea7522c1aa56116113702e36a8200a48",
           "truncated": true
         },
         {
@@ -1137,7 +1137,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -1172,7 +1172,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:56 GMT"
+              "Mon, 30 Nov 2026 03:18:55 GMT"
             ],
             [
               "connection",
@@ -1219,8 +1219,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1261,7 +1261,7 @@
       },
       "confidence": "certain",
       "verification_status": "reproduced",
-      "signal": "customer_a receives HTTP 200 (169598 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)",
+      "signal": "customer_a receives HTTP 200 (186385 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)",
       "evidence": [
         {
           "method": "GET",
@@ -1290,7 +1290,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -1329,7 +1329,7 @@
             ],
             [
               "etag",
-              "W/\"2967e-9OKY2k0yXdHIYrrWKcllKs01JpM\""
+              "W/\"2d811-O8n1e5UqTxGbHn0vHLFCYN0sAXw\""
             ],
             [
               "vary",
@@ -1341,7 +1341,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:56 GMT"
+              "Mon, 30 Nov 2026 03:18:55 GMT"
             ],
             [
               "connection",
@@ -1356,9 +1356,9 @@
               "chunked"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":1796007654},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"crea",
-          "response_bytes": 169598,
-          "response_sha256": "e4948a5616d0c07787fc0019306cadfc7eb84e5b39daad14e2c297dbf793ac5f",
+          "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":1796008672},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"crea",
+          "response_bytes": 186385,
+          "response_sha256": "f8c3ca84f8a01c09c10cf71b04bbf87cd7e1b1d8775c2162e5b0e9839dae503b",
           "truncated": true
         },
         {
@@ -1388,7 +1388,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -1423,7 +1423,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:56 GMT"
+              "Mon, 30 Nov 2026 03:18:55 GMT"
             ],
             [
               "connection",
@@ -1470,8 +1470,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1541,7 +1541,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -1580,7 +1580,7 @@
             ],
             [
               "etag",
-              "W/\"20a49-i+sU27ytlhUc0TtT94bY0GyC0Jc\""
+              "W/\"23df6-asSg8bm2sxzPMwp6tDGog6qOoaQ\""
             ],
             [
               "vary",
@@ -1592,7 +1592,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:07 GMT"
+              "Mon, 30 Nov 2026 03:19:06 GMT"
             ],
             [
               "connection",
@@ -1608,8 +1608,8 @@
             ]
           ],
           "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":7,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":8,\"username\":\"\",\"email\":\"[REDACTE",
-          "response_bytes": 133705,
-          "response_sha256": "29507c75d4fee7d0b2b6a897babd782d9c5749aed9ff5b04e086f756898e0911",
+          "response_bytes": 146934,
+          "response_sha256": "2576660704c7835a1fa9654bc220b4557c4fa390e88cba1b6efad8072f6c5e4d",
           "truncated": true
         },
         {
@@ -1639,7 +1639,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -1678,7 +1678,7 @@
             ],
             [
               "etag",
-              "W/\"20a49-i+sU27ytlhUc0TtT94bY0GyC0Jc\""
+              "W/\"23df6-asSg8bm2sxzPMwp6tDGog6qOoaQ\""
             ],
             [
               "vary",
@@ -1690,7 +1690,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:07 GMT"
+              "Mon, 30 Nov 2026 03:19:06 GMT"
             ],
             [
               "connection",
@@ -1706,8 +1706,8 @@
             ]
           ],
           "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":7,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null},{\"id\":8,\"username\":\"\",\"email\":\"[REDACTE",
-          "response_bytes": 133705,
-          "response_sha256": "29507c75d4fee7d0b2b6a897babd782d9c5749aed9ff5b04e086f756898e0911",
+          "response_bytes": 146934,
+          "response_sha256": "2576660704c7835a1fa9654bc220b4557c4fa390e88cba1b6efad8072f6c5e4d",
           "truncated": true
         }
       ],
@@ -1735,8 +1735,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1807,7 +1807,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -1850,7 +1850,7 @@
             ],
             [
               "etag",
-              "W/\"178-3epzYlqxAW7s9gckrp1bcyem9gU\""
+              "W/\"178-tBqay6+kHZbahGyf80ZBMRaZmp8\""
             ],
             [
               "vary",
@@ -1858,7 +1858,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:17 GMT"
+              "Mon, 30 Nov 2026 03:19:16 GMT"
             ],
             [
               "connection",
@@ -1869,9 +1869,9 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"id\":425,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"/assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-30T03:01:55.708Z\",\"updatedAt\":\"2026-11-30T03:02:17.285Z\",\"deletedAt\":null}",
+          "response_body": "{\"id\":467,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"/assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-30T03:18:54.569Z\",\"updatedAt\":\"2026-11-30T03:19:16.224Z\",\"deletedAt\":null}",
           "response_bytes": 376,
-          "response_sha256": "24346b6a2cccab1c731dec265878a3a57e308f0e0bb4ba53e17714896587cda8",
+          "response_sha256": "72da896d92e2d36919f98c4bd67295bde5f9adfa388d6f7e631168984ca962c0",
           "truncated": false
         },
         {
@@ -1901,7 +1901,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -1944,7 +1944,7 @@
             ],
             [
               "etag",
-              "W/\"178-3epzYlqxAW7s9gckrp1bcyem9gU\""
+              "W/\"178-tBqay6+kHZbahGyf80ZBMRaZmp8\""
             ],
             [
               "vary",
@@ -1952,7 +1952,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:17 GMT"
+              "Mon, 30 Nov 2026 03:19:16 GMT"
             ],
             [
               "connection",
@@ -1963,9 +1963,9 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"id\":425,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"/assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-30T03:01:55.708Z\",\"updatedAt\":\"2026-11-30T03:02:17.285Z\",\"deletedAt\":null}",
+          "response_body": "{\"id\":467,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"/assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-30T03:18:54.569Z\",\"updatedAt\":\"2026-11-30T03:19:16.224Z\",\"deletedAt\":null}",
           "response_bytes": 376,
-          "response_sha256": "24346b6a2cccab1c731dec265878a3a57e308f0e0bb4ba53e17714896587cda8",
+          "response_sha256": "72da896d92e2d36919f98c4bd67295bde5f9adfa388d6f7e631168984ca962c0",
           "truncated": false
         }
       ],
@@ -1993,8 +1993,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2065,7 +2065,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -2104,7 +2104,7 @@
             ],
             [
               "etag",
-              "W/\"2998f-9p0NEnA5I3f7cesbQ2wMm73E1ZY\""
+              "W/\"2db22-1nzuKgxDWhui2UEkPHz2hNMnQU0\""
             ],
             [
               "vary",
@@ -2116,7 +2116,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:19 GMT"
+              "Mon, 30 Nov 2026 03:19:18 GMT"
             ],
             [
               "connection",
@@ -2131,9 +2131,9 @@
               "chunked"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":1796007719},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"crea",
-          "response_bytes": 170383,
-          "response_sha256": "acacf88af7c0d60537cc9f6db78ceaee19bbb1231f8b5a5db93ff59ed16f5869",
+          "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":1796008738},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"crea",
+          "response_bytes": 187170,
+          "response_sha256": "da5df6799a753cbc96c0a9c98f305592f3f4935cd852185ecb7fee150181ea08",
           "truncated": true
         },
         {
@@ -2163,7 +2163,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -2202,7 +2202,7 @@
             ],
             [
               "etag",
-              "W/\"2998f-9p0NEnA5I3f7cesbQ2wMm73E1ZY\""
+              "W/\"2db22-1nzuKgxDWhui2UEkPHz2hNMnQU0\""
             ],
             [
               "vary",
@@ -2214,7 +2214,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:19 GMT"
+              "Mon, 30 Nov 2026 03:19:18 GMT"
             ],
             [
               "connection",
@@ -2229,9 +2229,9 @@
               "chunked"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":1796007719},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"crea",
-          "response_bytes": 170383,
-          "response_sha256": "acacf88af7c0d60537cc9f6db78ceaee19bbb1231f8b5a5db93ff59ed16f5869",
+          "response_body": "{\"status\":\"success\",\"data\":[{\"id\":1,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":1796008738},{\"id\":2,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":3,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":4,\"username\":\"bkimminich\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":5,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"deluxe\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/default.svg\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"createdAt\":\"2026-11-29T16:28:22.754Z\",\"updatedAt\":\"2026-11-29T16:28:22.754Z\",\"deletedAt\":null,\"lastLoginTime\":null},{\"id\":6,\"username\":\"\",\"email\":\"[REDACTED:email]\",\"password\":\"[REDACTED]\",\"role\":\"admin\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\",\"totpSecret\":\"[REDACTED]\",\"isActive\":true,\"crea",
+          "response_bytes": 187170,
+          "response_sha256": "da5df6799a753cbc96c0a9c98f305592f3f4935cd852185ecb7fee150181ea08",
           "truncated": true
         }
       ],
@@ -2259,8 +2259,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2331,7 +2331,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -2394,7 +2394,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:22 GMT"
+              "Mon, 30 Nov 2026 03:19:21 GMT"
             ],
             [
               "connection",
@@ -2434,8 +2434,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2506,7 +2506,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -2525,7 +2525,7 @@
               "44"
             ]
           ],
-          "request_body": "{\"BasketId\":205,\"ProductId\":1,\"quantity\":-1}",
+          "request_body": "{\"BasketId\":217,\"ProductId\":1,\"quantity\":-1}",
           "response_headers": [
             [
               "access-control-allow-origin",
@@ -2557,7 +2557,7 @@
             ],
             [
               "etag",
-              "W/\"9e-iiZjC1aE1XrxwxOS4oBisKkoRbs\""
+              "W/\"9e-Cnc7pT8jAyRC0PbkzLcdqqHQ51k\""
             ],
             [
               "vary",
@@ -2565,7 +2565,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:36 GMT"
+              "Mon, 30 Nov 2026 03:19:35 GMT"
             ],
             [
               "connection",
@@ -2576,14 +2576,14 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"id\":44,\"ProductId\":1,\"BasketId\":205,\"quantity\":-1,\"updatedAt\":\"2026-11-30T03:02:36.415Z\",\"createdAt\":\"2026-11-30T03:02:36.415Z\"}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"id\":49,\"ProductId\":1,\"BasketId\":217,\"quantity\":-1,\"updatedAt\":\"2026-11-30T03:19:35.638Z\",\"createdAt\":\"2026-11-30T03:19:35.638Z\"}}",
           "response_bytes": 158,
-          "response_sha256": "bb8faa8224c7a02a14cddf0ad4dd2ec993bfdebec21e7c0242a602f49fcf9d0f",
+          "response_sha256": "02e80533cf2d5692a3893e3fd512ab2456361777966d7509137db6529db925f7",
           "truncated": false
         },
         {
           "method": "GET",
-          "url": "http://localhost:3000/rest/basket/205",
+          "url": "http://localhost:3000/rest/basket/217",
           "status": 200,
           "request_headers": [
             [
@@ -2608,7 +2608,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -2651,7 +2651,7 @@
             ],
             [
               "etag",
-              "W/\"2f2-L9jxmu0O8DYGQ98EGgRCGvasUvo\""
+              "W/\"2f2-e3jyWbqGMVeI/6sogFJ3D8jWgzE\""
             ],
             [
               "vary",
@@ -2659,7 +2659,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:36 GMT"
+              "Mon, 30 Nov 2026 03:19:35 GMT"
             ],
             [
               "connection",
@@ -2670,9 +2670,9 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"id\":205,\"coupon\":null,\"UserId\":425,\"createdAt\":\"2026-11-30T03:01:55.809Z\",\"updatedAt\":\"2026-11-30T03:01:55.809Z\",\"Products\":[{\"id\":1,\"name\":\"Apple Juice (1000ml)\",\"description\":\"The all-time classic.\",\"price\":1.99,\"deluxePrice\":0.99,\"image\":\"apple_juice.jpg\",\"alternateImages\":[{\"file\":\"apple_juice-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"apple_juice-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"apple_juice-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-11-29T16:28:24.443Z\",\"updatedAt\":\"2026-11-29T16:28:24.443Z\",\"deletedAt\":null,\"BasketItem\":{\"ProductId\":1,\"BasketId\":205,\"id\":44,\"quantity\":-1,\"createdAt\":\"2026-11-30T03:02:36.415Z\",\"updatedAt\":\"2026-11-30T03:02:36.415Z\"}}]}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"id\":217,\"coupon\":null,\"UserId\":467,\"createdAt\":\"2026-11-30T03:18:54.702Z\",\"updatedAt\":\"2026-11-30T03:18:54.702Z\",\"Products\":[{\"id\":1,\"name\":\"Apple Juice (1000ml)\",\"description\":\"The all-time classic.\",\"price\":1.99,\"deluxePrice\":0.99,\"image\":\"apple_juice.jpg\",\"alternateImages\":[{\"file\":\"apple_juice-1x.avif\",\"format\":\"image/avif\",\"density\":\"1x\"},{\"file\":\"apple_juice-2x.avif\",\"format\":\"image/avif\",\"density\":\"2x\"},{\"file\":\"apple_juice-3x.avif\",\"format\":\"image/avif\",\"density\":\"3x\"}],\"createdAt\":\"2026-11-29T16:28:24.443Z\",\"updatedAt\":\"2026-11-29T16:28:24.443Z\",\"deletedAt\":null,\"BasketItem\":{\"ProductId\":1,\"BasketId\":217,\"id\":49,\"quantity\":-1,\"createdAt\":\"2026-11-30T03:19:35.638Z\",\"updatedAt\":\"2026-11-30T03:19:35.638Z\"}}]}}",
           "response_bytes": 754,
-          "response_sha256": "e7ac35362986b1485637166f7415111023aadc472508816419faaaa3c64736c9",
+          "response_sha256": "d98212705de3750c0b5af0a381a799a54b7f033ea863e7979215a8cc8afd7dc5",
           "truncated": false
         }
       ],
@@ -2700,8 +2700,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2769,7 +2769,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -2808,7 +2808,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:58 GMT"
+              "Mon, 30 Nov 2026 03:18:57 GMT"
             ],
             [
               "connection",
@@ -2846,8 +2846,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2917,7 +2917,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -2928,7 +2928,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:59 GMT"
+              "Mon, 30 Nov 2026 03:18:58 GMT"
             ],
             [
               "connection",
@@ -2940,12 +2940,12 @@
             ],
             [
               "content-length",
-              "26642"
+              "26631"
             ]
           ],
-          "response_body": "# HELP juiceshop_llm_input_tokens_total Number of total input tokens processed\n# TYPE juiceshop_llm_input_tokens_total counter\njuiceshop_llm_input_tokens_total{app=\"juiceshop\"} 0\n\n# HELP juiceshop_llm_input_tokens Number of input tokens processed\n# TYPE juiceshop_llm_input_tokens counter\n\n# HELP juiceshop_llm_output_tokens_total Number of total output tokens processed\n# TYPE juiceshop_llm_output_tokens_total counter\njuiceshop_llm_output_tokens_total{app=\"juiceshop\"} 0\n\n# HELP juiceshop_llm_output_tokens Number of output tokens processed\n# TYPE juiceshop_llm_output_tokens counter\n\n# HELP juiceshop_llm_tool_calls_total Number of tool calls made\n# TYPE juiceshop_llm_tool_calls_total counter\n\n# HELP file_uploads_count Total number of successful file uploads grouped by file type.\n# TYPE file_uploads_count counter\nfile_uploads_count{file_type=\"text/plain\",app=\"juiceshop\"} 3\nfile_uploads_count{file_type=\"text/html\",app=\"juiceshop\"} 67\nfile_uploads_count{file_type=\"application/pdf\",app=\"juiceshop\"} 1\n\n# HELP file_upload_errors Total number of failed file uploads grouped by file type.\n# TYPE file_upload_errors counter\n\n# HELP http_requests_count Total HTTP request count grouped by status code.\n# TYPE http_requests_count counter\nhttp_requests_count{status_code=\"2XX\",app=\"juiceshop\"} 12248\nhttp_requests_count{status_code=\"4XX\",app=\"juiceshop\"} 3171\nhttp_requests_count{status_code=\"3XX\",app=\"juiceshop\"} 36\nhttp_requests_count{status_code=\"5XX\",app=\"juiceshop\"} 4011\n\n# HELP juiceshop_startup_duration_seconds Duration juiceshop required to perform a certain task during startup\n# TYPE juiceshop_startup_duration_seconds gauge\njuiceshop_startup_duration_seconds{task=\"validateConfig\",app=\"juiceshop\"} 0.022636485\njuiceshop_startup_duration_seconds{task=\"cleanupFtpFolder\",app=\"juiceshop\"} 0.07503356\njuiceshop_startup_duration_seconds{task=\"validatePreconditions\",app=\"juiceshop\"} 0.34678366\njuiceshop_startup_duration_seconds{task=\"datacreator\",app=\"juiceshop\"} 6.537890875\njuiceshop_startup_duration_seconds{task=\"customizeApplication\"",
-          "response_bytes": 26642,
-          "response_sha256": "92f1c23f8f203da4a5bfadeb3e77336c9aba4d1fd58a8523ada9bfa0e509c5a9",
+          "response_body": "# HELP juiceshop_llm_input_tokens_total Number of total input tokens processed\n# TYPE juiceshop_llm_input_tokens_total counter\njuiceshop_llm_input_tokens_total{app=\"juiceshop\"} 0\n\n# HELP juiceshop_llm_input_tokens Number of input tokens processed\n# TYPE juiceshop_llm_input_tokens counter\n\n# HELP juiceshop_llm_output_tokens_total Number of total output tokens processed\n# TYPE juiceshop_llm_output_tokens_total counter\njuiceshop_llm_output_tokens_total{app=\"juiceshop\"} 0\n\n# HELP juiceshop_llm_output_tokens Number of output tokens processed\n# TYPE juiceshop_llm_output_tokens counter\n\n# HELP juiceshop_llm_tool_calls_total Number of tool calls made\n# TYPE juiceshop_llm_tool_calls_total counter\n\n# HELP file_uploads_count Total number of successful file uploads grouped by file type.\n# TYPE file_uploads_count counter\nfile_uploads_count{file_type=\"text/plain\",app=\"juiceshop\"} 3\nfile_uploads_count{file_type=\"text/html\",app=\"juiceshop\"} 77\nfile_uploads_count{file_type=\"application/pdf\",app=\"juiceshop\"} 1\n\n# HELP file_upload_errors Total number of failed file uploads grouped by file type.\n# TYPE file_upload_errors counter\n\n# HELP http_requests_count Total HTTP request count grouped by status code.\n# TYPE http_requests_count counter\nhttp_requests_count{status_code=\"2XX\",app=\"juiceshop\"} 13640\nhttp_requests_count{status_code=\"4XX\",app=\"juiceshop\"} 3701\nhttp_requests_count{status_code=\"3XX\",app=\"juiceshop\"} 41\nhttp_requests_count{status_code=\"5XX\",app=\"juiceshop\"} 4645\n\n# HELP juiceshop_startup_duration_seconds Duration juiceshop required to perform a certain task during startup\n# TYPE juiceshop_startup_duration_seconds gauge\njuiceshop_startup_duration_seconds{task=\"validateConfig\",app=\"juiceshop\"} 0.022636485\njuiceshop_startup_duration_seconds{task=\"cleanupFtpFolder\",app=\"juiceshop\"} 0.07503356\njuiceshop_startup_duration_seconds{task=\"validatePreconditions\",app=\"juiceshop\"} 0.34678366\njuiceshop_startup_duration_seconds{task=\"datacreator\",app=\"juiceshop\"} 6.537890875\njuiceshop_startup_duration_seconds{task=\"customizeApplication\"",
+          "response_bytes": 26631,
+          "response_sha256": "acb163af3379bc8898df319701a638d27961d21c169c33d214cef3d8688ce310",
           "truncated": true
         }
       ],
@@ -2969,8 +2969,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -3040,7 +3040,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3091,7 +3091,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:36 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3134,7 +3134,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3185,7 +3185,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:36 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3228,7 +3228,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3279,7 +3279,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3322,7 +3322,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3373,7 +3373,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3416,7 +3416,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3467,7 +3467,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3510,7 +3510,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3561,7 +3561,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3604,7 +3604,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3655,7 +3655,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3698,7 +3698,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3749,7 +3749,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3792,7 +3792,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3843,7 +3843,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3886,7 +3886,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -3937,7 +3937,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:36 GMT"
             ],
             [
               "connection",
@@ -3980,7 +3980,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -4031,7 +4031,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:37 GMT"
             ],
             [
               "connection",
@@ -4074,7 +4074,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -4125,7 +4125,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:37 GMT"
+              "Mon, 30 Nov 2026 03:19:37 GMT"
             ],
             [
               "connection",
@@ -4168,7 +4168,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -4219,7 +4219,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:38 GMT"
+              "Mon, 30 Nov 2026 03:19:37 GMT"
             ],
             [
               "connection",
@@ -4262,7 +4262,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -4313,7 +4313,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:38 GMT"
+              "Mon, 30 Nov 2026 03:19:37 GMT"
             ],
             [
               "connection",
@@ -4356,7 +4356,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -4407,7 +4407,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:38 GMT"
+              "Mon, 30 Nov 2026 03:19:37 GMT"
             ],
             [
               "connection",
@@ -4539,8 +4539,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -4610,7 +4610,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -4661,7 +4661,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:40 GMT"
+              "Mon, 30 Nov 2026 03:19:39 GMT"
             ],
             [
               "connection",
@@ -4704,7 +4704,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -4739,7 +4739,7 @@
             ],
             [
               "location",
-              "/api/Users/429"
+              "/api/Users/471"
             ],
             [
               "content-type",
@@ -4751,7 +4751,7 @@
             ],
             [
               "etag",
-              "W/\"14c-p+oe6Yfd97UmZE5Q5CJrN5mYSyU\""
+              "W/\"14c-YhaLCamGzQuBL7GoqF5P7zKn7uU\""
             ],
             [
               "vary",
@@ -4759,7 +4759,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:40 GMT"
+              "Mon, 30 Nov 2026 03:19:39 GMT"
             ],
             [
               "connection",
@@ -4770,9 +4770,9 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"username\":\"\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"0.0.0.0\",\"profileImage\":\"/assets/public/images/uploads/default.svg\",\"isActive\":true,\"id\":429,\"email\":\"[REDACTED:email]\",\"updatedAt\":\"2026-11-30T03:02:40.321Z\",\"createdAt\":\"2026-11-30T03:02:40.321Z\",\"deletedAt\":null}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"username\":\"\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"0.0.0.0\",\"profileImage\":\"/assets/public/images/uploads/default.svg\",\"isActive\":true,\"id\":471,\"email\":\"[REDACTED:email]\",\"updatedAt\":\"2026-11-30T03:19:39.546Z\",\"createdAt\":\"2026-11-30T03:19:39.546Z\",\"deletedAt\":null}}",
           "response_bytes": 332,
-          "response_sha256": "22826d8fccca49060adad9b0e477ab084f39eb1a286da0fa25007230d2c523aa",
+          "response_sha256": "93847a2d377fe79c0a382e06456c308983ec6e4160c7bb5260368e9967de88fd",
           "truncated": false
         }
       ],
@@ -4800,8 +4800,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -4871,7 +4871,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -4906,7 +4906,7 @@
             ],
             [
               "location",
-              "/api/Users/431"
+              "/api/Users/473"
             ],
             [
               "content-type",
@@ -4918,7 +4918,7 @@
             ],
             [
               "etag",
-              "W/\"14e-FHwV5MD7KzoXPBDOQ6xLaImh5j8\""
+              "W/\"14e-Kmfjk1HqVcWpLu6pnTOJydQ0w5k\""
             ],
             [
               "vary",
@@ -4926,7 +4926,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:40 GMT"
+              "Mon, 30 Nov 2026 03:19:39 GMT"
             ],
             [
               "connection",
@@ -4937,9 +4937,9 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"username\":\"\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"0.0.0.0\",\"profileImage\":\"/assets/public/images/uploads/default.svg\",\"isActive\":true,\"id\":431,\"email\":\"[REDACTED:email]\",\"updatedAt\":\"2026-11-30T03:02:40.624Z\",\"createdAt\":\"2026-11-30T03:02:40.624Z\",\"deletedAt\":null}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"username\":\"\",\"role\":\"customer\",\"deluxeToken\":\"[REDACTED]\",\"lastLoginIp\":\"0.0.0.0\",\"profileImage\":\"/assets/public/images/uploads/default.svg\",\"isActive\":true,\"id\":473,\"email\":\"[REDACTED:email]\",\"updatedAt\":\"2026-11-30T03:19:39.894Z\",\"createdAt\":\"2026-11-30T03:19:39.894Z\",\"deletedAt\":null}}",
           "response_bytes": 334,
-          "response_sha256": "027ada7d9c21c93c6431c9872d3117c1f9e24f798f2d5fa63b3df07ddd9690ea",
+          "response_sha256": "bda7cbc87d9658d418fbb997b01a99871e5577f8758a7def9cca7bf283d13c38",
           "truncated": false
         }
       ],
@@ -4960,8 +4960,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -5006,7 +5006,7 @@
       "evidence": [
         {
           "method": "GET",
-          "url": "http://localhost:3000/?q=8bdc0e3ba471inj%27%20OR%201%3D1--",
+          "url": "http://localhost:3000/?q=bd4f405713cfinj%27%20OR%201%3D1--",
           "status": 200,
           "request_headers": [
             [
@@ -5031,7 +5031,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -5086,7 +5086,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:41 GMT"
+              "Mon, 30 Nov 2026 03:19:40 GMT"
             ],
             [
               "connection",
@@ -5108,7 +5108,7 @@
         },
         {
           "method": "GET",
-          "url": "http://localhost:3000/api/Addresss?probe=8bdc0e3ba471den",
+          "url": "http://localhost:3000/api/Addresss?probe=bd4f405713cfden",
           "status": 401,
           "request_headers": [
             [
@@ -5133,7 +5133,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -5176,7 +5176,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:41 GMT"
+              "Mon, 30 Nov 2026 03:19:40 GMT"
             ],
             [
               "connection",
@@ -5194,7 +5194,7 @@
         },
         {
           "method": "POST",
-          "url": "http://localhost:3000/rest/user/login?probe=8bdc0e3ba471auth",
+          "url": "http://localhost:3000/rest/user/login?probe=bd4f405713cfauth",
           "status": 401,
           "request_headers": [
             [
@@ -5219,7 +5219,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -5270,7 +5270,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:41 GMT"
+              "Mon, 30 Nov 2026 03:19:40 GMT"
             ],
             [
               "connection",
@@ -5318,8 +5318,8 @@
         "replay_limit": "the log gap is read from docker logs, outside the replay; re-judged only by a fresh scan"
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -5359,11 +5359,11 @@
       },
       "confidence": "certain",
       "verification_status": "reproduced",
-      "signal": "HTTP 500 to GET /api/sentinel-4339f97276b6: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'",
+      "signal": "HTTP 500 to GET /api/sentinel-4fe18903dce3: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'",
       "evidence": [
         {
           "method": "GET",
-          "url": "http://localhost:3000/api/sentinel-4339f97276b6",
+          "url": "http://localhost:3000/api/sentinel-4fe18903dce3",
           "status": 500,
           "request_headers": [
             [
@@ -5388,7 +5388,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -5427,7 +5427,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:44 GMT"
+              "Mon, 30 Nov 2026 03:19:43 GMT"
             ],
             [
               "connection",
@@ -5442,9 +5442,9 @@
               "chunked"
             ]
           ],
-          "response_body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: Unexpected path: /api/sentinel-4339f97276b6</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /api/sentinel-4339f97276b6</h2>\n      <ul id=\"stacktrace\"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:18:18</li><li> &nbsp; &nbsp;at /juice-shop/build/lib/utils.js:275:26</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:235:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &n",
+          "response_body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: Unexpected path: /api/sentinel-4fe18903dce3</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /api/sentinel-4fe18903dce3</h2>\n      <ul id=\"stacktrace\"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:18:18</li><li> &nbsp; &nbsp;at /juice-shop/build/lib/utils.js:275:26</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:235:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &n",
           "response_bytes": 2452,
-          "response_sha256": "1c5a7466a5fe3079b26d100872deecd4a8d2b54f9703ac137ab8a47fc8028253",
+          "response_sha256": "ef07f350643a52780591b9e9a1053de031117f41f483c370c87f22b6518947ee",
           "truncated": true
         }
       ],
@@ -5465,8 +5465,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -5506,11 +5506,11 @@
       },
       "confidence": "certain",
       "verification_status": "reproduced",
-      "signal": "HTTP 500 to GET /rest/sentinel-6ea4f8395b32: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node_modules/raw-body/index.js:163:17'",
+      "signal": "HTTP 500 to GET /rest/sentinel-52bcfcd099cc: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node_modules/raw-body/index.js:163:17'",
       "evidence": [
         {
           "method": "GET",
-          "url": "http://localhost:3000/rest/sentinel-6ea4f8395b32",
+          "url": "http://localhost:3000/rest/sentinel-52bcfcd099cc",
           "status": 500,
           "request_headers": [
             [
@@ -5535,7 +5535,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -5574,7 +5574,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:44 GMT"
+              "Mon, 30 Nov 2026 03:19:43 GMT"
             ],
             [
               "connection",
@@ -5589,9 +5589,9 @@
               "chunked"
             ]
           ],
-          "response_body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: Unexpected path: /rest/sentinel-6ea4f8395b32</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /rest/sentinel-6ea4f8395b32</h2>\n      <ul id=\"stacktrace\"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:18:18</li><li> &nbsp; &nbsp;at /juice-shop/build/lib/utils.js:275:26</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:235:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> ",
+          "response_body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: Unexpected path: /rest/sentinel-52bcfcd099cc</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /rest/sentinel-52bcfcd099cc</h2>\n      <ul id=\"stacktrace\"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:18:18</li><li> &nbsp; &nbsp;at /juice-shop/build/lib/utils.js:275:26</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:235:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> ",
           "response_bytes": 2454,
-          "response_sha256": "10692b62e676d6bde8424b8486083acad7663afb3e162578a3a6ecab014a114b",
+          "response_sha256": "d7657e3da1bb524d0f47c5ac6186a3fe4fb9cb047ee84d8e2c14410d635dd10d",
           "truncated": true
         },
         {
@@ -5621,7 +5621,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -5668,7 +5668,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:44 GMT"
+              "Mon, 30 Nov 2026 03:19:43 GMT"
             ],
             [
               "connection",
@@ -5715,7 +5715,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -5762,7 +5762,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:44 GMT"
+              "Mon, 30 Nov 2026 03:19:43 GMT"
             ],
             [
               "connection",
@@ -5809,7 +5809,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -5856,7 +5856,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:44 GMT"
+              "Mon, 30 Nov 2026 03:19:43 GMT"
             ],
             [
               "connection",
@@ -5915,8 +5915,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -5956,7 +5956,7 @@
       },
       "confidence": "firm",
       "verification_status": "reproduced",
-      "signal": "/api/sentinel-afdac9e84df0 error page: Express ^4.22.1; /rest/sentinel-b24c888d75f1 error page: Express ^4.22.1",
+      "signal": "/api/sentinel-81c22aebd25b error page: Express ^4.22.1; /rest/sentinel-c279e203afe4 error page: Express ^4.22.1",
       "evidence": [
         {
           "method": "GET",
@@ -5985,7 +5985,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -6040,7 +6040,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:01 GMT"
+              "Mon, 30 Nov 2026 03:19:00 GMT"
             ],
             [
               "connection",
@@ -6062,7 +6062,7 @@
         },
         {
           "method": "GET",
-          "url": "http://localhost:3000/api/sentinel-afdac9e84df0",
+          "url": "http://localhost:3000/api/sentinel-81c22aebd25b",
           "status": 500,
           "request_headers": [
             [
@@ -6087,7 +6087,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -6126,7 +6126,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:01 GMT"
+              "Mon, 30 Nov 2026 03:19:00 GMT"
             ],
             [
               "connection",
@@ -6141,14 +6141,14 @@
               "chunked"
             ]
           ],
-          "response_body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: Unexpected path: /api/sentinel-afdac9e84df0</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /api/sentinel-afdac9e84df0</h2>\n      <ul id=\"stacktrace\"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:18:18</li><li> &nbsp; &nbsp;at /juice-shop/build/lib/utils.js:275:26</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:235:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &n",
+          "response_body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: Unexpected path: /api/sentinel-81c22aebd25b</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /api/sentinel-81c22aebd25b</h2>\n      <ul id=\"stacktrace\"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:18:18</li><li> &nbsp; &nbsp;at /juice-shop/build/lib/utils.js:275:26</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:235:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &n",
           "response_bytes": 2452,
-          "response_sha256": "2794dcf31f1df0c85b88fd061ffe87cf179d7141a67d3f75a0a70b68cf11c356",
+          "response_sha256": "f659aa958dcdc074680e85f086f778a422dc561111e8f098762fd87be138e364",
           "truncated": true
         },
         {
           "method": "GET",
-          "url": "http://localhost:3000/rest/sentinel-b24c888d75f1",
+          "url": "http://localhost:3000/rest/sentinel-c279e203afe4",
           "status": 500,
           "request_headers": [
             [
@@ -6173,7 +6173,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -6212,7 +6212,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:01 GMT"
+              "Mon, 30 Nov 2026 03:19:00 GMT"
             ],
             [
               "connection",
@@ -6227,9 +6227,9 @@
               "chunked"
             ]
           ],
-          "response_body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: Unexpected path: /rest/sentinel-b24c888d75f1</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /rest/sentinel-b24c888d75f1</h2>\n      <ul id=\"stacktrace\"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:18:18</li><li> &nbsp; &nbsp;at /juice-shop/build/lib/utils.js:275:26</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:235:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> ",
+          "response_body": "<html>\n  <head>\n    <meta charset='utf-8'> \n    <title>Error: Unexpected path: /rest/sentinel-c279e203afe4</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px \"Helvetica Neue\", \"Lucida Grande\", \"Arial\";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id=\"wrapper\">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /rest/sentinel-c279e203afe4</h2>\n      <ul id=\"stacktrace\"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:18:18</li><li> &nbsp; &nbsp;at /juice-shop/build/lib/utils.js:275:26</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:235:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> ",
           "response_bytes": 2454,
-          "response_sha256": "476025964f1e77c932a08571d1b97714032927ee58e8b5ef8454af79f6843021",
+          "response_sha256": "5e6df03b6ee450afc7ab3279e252edd534317a3db78073ec941d029c17b25742",
           "truncated": true
         }
       ],
@@ -6264,8 +6264,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -6310,7 +6310,7 @@
       "evidence": [
         {
           "method": "GET",
-          "url": "http://localhost:3000/rest/basket/206",
+          "url": "http://localhost:3000/rest/basket/218",
           "status": 200,
           "request_headers": [
             [
@@ -6335,7 +6335,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -6378,7 +6378,7 @@
             ],
             [
               "etag",
-              "W/\"9d-pyCyFVnzqRvaLiRxTSmSjOxfmgQ\""
+              "W/\"9d-3Gb7JhSZcFobTgq99YG8DN7AxAs\""
             ],
             [
               "vary",
@@ -6386,7 +6386,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:57 GMT"
+              "Mon, 30 Nov 2026 03:18:56 GMT"
             ],
             [
               "connection",
@@ -6397,14 +6397,14 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"id\":206,\"coupon\":null,\"UserId\":426,\"createdAt\":\"2026-11-30T03:01:56.009Z\",\"updatedAt\":\"2026-11-30T03:01:56.009Z\",\"Products\":[]}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"id\":218,\"coupon\":null,\"UserId\":468,\"createdAt\":\"2026-11-30T03:18:54.885Z\",\"updatedAt\":\"2026-11-30T03:18:54.885Z\",\"Products\":[]}}",
           "response_bytes": 157,
-          "response_sha256": "4767092735d72046fb7d76a4dee0eb478c212554dbe539d63f2f9feef57494d3",
+          "response_sha256": "b89265b03a0cd03259d9be67ff92cd12f04753139d04bd19e31002ae66075e89",
           "truncated": false
         },
         {
           "method": "GET",
-          "url": "http://localhost:3000/rest/basket/206",
+          "url": "http://localhost:3000/rest/basket/218",
           "status": 200,
           "request_headers": [
             [
@@ -6429,7 +6429,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -6472,7 +6472,7 @@
             ],
             [
               "etag",
-              "W/\"9d-pyCyFVnzqRvaLiRxTSmSjOxfmgQ\""
+              "W/\"9d-3Gb7JhSZcFobTgq99YG8DN7AxAs\""
             ],
             [
               "vary",
@@ -6480,7 +6480,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:57 GMT"
+              "Mon, 30 Nov 2026 03:18:56 GMT"
             ],
             [
               "connection",
@@ -6491,14 +6491,14 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"id\":206,\"coupon\":null,\"UserId\":426,\"createdAt\":\"2026-11-30T03:01:56.009Z\",\"updatedAt\":\"2026-11-30T03:01:56.009Z\",\"Products\":[]}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"id\":218,\"coupon\":null,\"UserId\":468,\"createdAt\":\"2026-11-30T03:18:54.885Z\",\"updatedAt\":\"2026-11-30T03:18:54.885Z\",\"Products\":[]}}",
           "response_bytes": 157,
-          "response_sha256": "4767092735d72046fb7d76a4dee0eb478c212554dbe539d63f2f9feef57494d3",
+          "response_sha256": "b89265b03a0cd03259d9be67ff92cd12f04753139d04bd19e31002ae66075e89",
           "truncated": false
         },
         {
           "method": "GET",
-          "url": "http://localhost:3000/rest/basket/205",
+          "url": "http://localhost:3000/rest/basket/217",
           "status": 200,
           "request_headers": [
             [
@@ -6523,7 +6523,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -6566,7 +6566,7 @@
             ],
             [
               "etag",
-              "W/\"9d-VpJ9DpYpaoRaWMBpjyjWTM591Zo\""
+              "W/\"9d-ZSjMSFAkIq/Z4Dq5oHENwEvQ5D8\""
             ],
             [
               "vary",
@@ -6574,7 +6574,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:57 GMT"
+              "Mon, 30 Nov 2026 03:18:56 GMT"
             ],
             [
               "connection",
@@ -6585,14 +6585,14 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"id\":205,\"coupon\":null,\"UserId\":425,\"createdAt\":\"2026-11-30T03:01:55.809Z\",\"updatedAt\":\"2026-11-30T03:01:55.809Z\",\"Products\":[]}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"id\":217,\"coupon\":null,\"UserId\":467,\"createdAt\":\"2026-11-30T03:18:54.702Z\",\"updatedAt\":\"2026-11-30T03:18:54.702Z\",\"Products\":[]}}",
           "response_bytes": 157,
-          "response_sha256": "704ef603682f9a4effd2b1d785491e0b342c44f4dc50ab113d4af8178651fd1c",
+          "response_sha256": "e8fba890ac1ed45eefee0f18826b36e48dffa42d579884b31c45687a3a355dab",
           "truncated": false
         },
         {
           "method": "GET",
-          "url": "http://localhost:3000/rest/basket/206",
+          "url": "http://localhost:3000/rest/basket/218",
           "status": 401,
           "request_headers": [
             [
@@ -6617,7 +6617,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -6652,7 +6652,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:57 GMT"
+              "Mon, 30 Nov 2026 03:18:56 GMT"
             ],
             [
               "connection",
@@ -6711,8 +6711,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -6782,7 +6782,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -6837,7 +6837,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:00 GMT"
+              "Mon, 30 Nov 2026 03:18:59 GMT"
             ],
             [
               "connection",
@@ -6877,8 +6877,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -6948,7 +6948,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -7011,7 +7011,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:39 GMT"
+              "Mon, 30 Nov 2026 03:19:39 GMT"
             ],
             [
               "connection",
@@ -7049,8 +7049,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -7120,7 +7120,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -7139,7 +7139,7 @@
               "201"
             ]
           ],
-          "request_body": "--sentinelUploadBoundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"sentinel-982b283a268a.html\"\r\nContent-Type: text/html\r\n\r\n<html>sentinel upload probe</html>\r\n--sentinelUploadBoundary--\r\n",
+          "request_body": "--sentinelUploadBoundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"sentinel-3d145fef0d15.html\"\r\nContent-Type: text/html\r\n\r\n<html>sentinel upload probe</html>\r\n--sentinelUploadBoundary--\r\n",
           "response_headers": [
             [
               "access-control-allow-origin",
@@ -7163,7 +7163,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:40 GMT"
+              "Mon, 30 Nov 2026 03:19:40 GMT"
             ],
             [
               "connection",
@@ -7206,7 +7206,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "authorization",
@@ -7225,7 +7225,7 @@
               "500172"
             ]
           ],
-          "request_body": "--sentinelUploadBoundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"sentinel-6158a10cb2d2.pdf\"\r\nContent-Type: application/pdf\r\n\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "request_body": "--sentinelUploadBoundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"sentinel-4b9ae38ed209.pdf\"\r\nContent-Type: application/pdf\r\n\r\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
           "response_headers": [
             [
               "access-control-allow-origin",
@@ -7261,7 +7261,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:41 GMT"
+              "Mon, 30 Nov 2026 03:19:40 GMT"
             ],
             [
               "connection",
@@ -7306,8 +7306,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -7377,7 +7377,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -7388,7 +7388,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:47 GMT"
+              "Mon, 30 Nov 2026 03:19:46 GMT"
             ],
             [
               "content-type",
@@ -7430,8 +7430,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -7501,7 +7501,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -7512,7 +7512,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:49 GMT"
+              "Mon, 30 Nov 2026 03:19:48 GMT"
             ],
             [
               "content-type",
@@ -7569,8 +7569,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -7640,7 +7640,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -7651,7 +7651,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:52 GMT"
+              "Mon, 30 Nov 2026 03:19:51 GMT"
             ],
             [
               "content-type",
@@ -7705,8 +7705,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -7776,7 +7776,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -7787,7 +7787,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:51 GMT"
+              "Mon, 30 Nov 2026 03:19:50 GMT"
             ],
             [
               "content-type",
@@ -7843,8 +7843,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -7914,7 +7914,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -7925,7 +7925,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:51 GMT"
+              "Mon, 30 Nov 2026 03:19:50 GMT"
             ],
             [
               "content-type",
@@ -7981,8 +7981,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -8052,7 +8052,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -8107,7 +8107,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:01:57 GMT"
+              "Mon, 30 Nov 2026 03:18:56 GMT"
             ],
             [
               "connection",
@@ -8145,8 +8145,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -8216,7 +8216,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -8271,7 +8271,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:00 GMT"
+              "Mon, 30 Nov 2026 03:18:59 GMT"
             ],
             [
               "connection",
@@ -8311,8 +8311,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -8382,7 +8382,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -8437,7 +8437,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:00 GMT"
+              "Mon, 30 Nov 2026 03:18:59 GMT"
             ],
             [
               "connection",
@@ -8477,8 +8477,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -8548,7 +8548,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -8556,10 +8556,10 @@
             ],
             [
               "content-length",
-              "105"
+              "106"
             ]
           ],
-          "request_body": "{\"comment\": \"sentinel anti-automation probe b11faa4e7bd3\", \"rating\": 1, \"captchaId\": 197, \"captcha\": \"0\"}",
+          "request_body": "{\"comment\": \"sentinel anti-automation probe eedf9e72bd48\", \"rating\": 1, \"captchaId\": 232, \"captcha\": \"62\"}",
           "response_headers": [
             [
               "access-control-allow-origin",
@@ -8583,7 +8583,7 @@
             ],
             [
               "location",
-              "/api/Feedbacks/119"
+              "/api/Feedbacks/139"
             ],
             [
               "content-type",
@@ -8595,7 +8595,7 @@
             ],
             [
               "etag",
-              "W/\"c5-ZokEdNhvSPidtMH20eomzY7Bahw\""
+              "W/\"c5-8XWgeEueIB8eX7bv7SEfTAidqEQ\""
             ],
             [
               "vary",
@@ -8603,7 +8603,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:36 GMT"
+              "Mon, 30 Nov 2026 03:19:35 GMT"
             ],
             [
               "connection",
@@ -8614,9 +8614,9 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"id\":119,\"comment\":\"sentinel anti-automation probe b11faa4e7bd3\",\"rating\":1,\"updatedAt\":\"2026-11-30T03:02:36.017Z\",\"createdAt\":\"2026-11-30T03:02:36.017Z\",\"UserId\":null}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"id\":139,\"comment\":\"sentinel anti-automation probe eedf9e72bd48\",\"rating\":1,\"updatedAt\":\"2026-11-30T03:19:35.239Z\",\"createdAt\":\"2026-11-30T03:19:35.239Z\",\"UserId\":null}}",
           "response_bytes": 197,
-          "response_sha256": "d02d6bfc6575b5ef30da368895f0637dc14e8eb32bd1235e71444f59f829e046",
+          "response_sha256": "2b85c40049ff810437bad423a7d12ff6bc4706d467709ab7e4c45c1fe8f34dcd",
           "truncated": false
         },
         {
@@ -8646,7 +8646,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ],
             [
               "content-type",
@@ -8654,10 +8654,10 @@
             ],
             [
               "content-length",
-              "105"
+              "106"
             ]
           ],
-          "request_body": "{\"comment\": \"sentinel anti-automation probe af3f65f04122\", \"rating\": 1, \"captchaId\": 197, \"captcha\": \"0\"}",
+          "request_body": "{\"comment\": \"sentinel anti-automation probe 018a67232310\", \"rating\": 1, \"captchaId\": 232, \"captcha\": \"62\"}",
           "response_headers": [
             [
               "access-control-allow-origin",
@@ -8681,7 +8681,7 @@
             ],
             [
               "location",
-              "/api/Feedbacks/120"
+              "/api/Feedbacks/140"
             ],
             [
               "content-type",
@@ -8693,7 +8693,7 @@
             ],
             [
               "etag",
-              "W/\"c5-BI0VSt7d8y8wrwT4hLYk1mHCpP0\""
+              "W/\"c5-RmKE4s4F4PC3dUhUVH4MpQT+XMQ\""
             ],
             [
               "vary",
@@ -8701,7 +8701,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:36 GMT"
+              "Mon, 30 Nov 2026 03:19:35 GMT"
             ],
             [
               "connection",
@@ -8712,9 +8712,9 @@
               "timeout=5"
             ]
           ],
-          "response_body": "{\"status\":\"success\",\"data\":{\"id\":120,\"comment\":\"sentinel anti-automation probe af3f65f04122\",\"rating\":1,\"updatedAt\":\"2026-11-30T03:02:36.116Z\",\"createdAt\":\"2026-11-30T03:02:36.116Z\",\"UserId\":null}}",
+          "response_body": "{\"status\":\"success\",\"data\":{\"id\":140,\"comment\":\"sentinel anti-automation probe 018a67232310\",\"rating\":1,\"updatedAt\":\"2026-11-30T03:19:35.340Z\",\"createdAt\":\"2026-11-30T03:19:35.340Z\",\"UserId\":null}}",
           "response_bytes": 197,
-          "response_sha256": "ec8ca5540de31982645875e1a0339c7e1467f3637ccccf432ada28809da4e464",
+          "response_sha256": "13e90544bb19a5fa4a4c3a666ee0b0f72d7b8fcaa3c127794b6835cfc95d180d",
           "truncated": false
         }
       ],
@@ -8726,14 +8726,14 @@
             "method": "POST",
             "path": "/api/Feedbacks",
             "role": "anonymous",
-            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 197, \"captcha\": \"0\"}",
+            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 232, \"captcha\": \"62\"}",
             "content_type": "application/json"
           },
           {
             "method": "POST",
             "path": "/api/Feedbacks",
             "role": "anonymous",
-            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 197, \"captcha\": \"0\"}",
+            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 232, \"captcha\": \"62\"}",
             "content_type": "application/json"
           }
         ],
@@ -8742,8 +8742,8 @@
         "replay_limit": "recipe holds a one-time CAPTCHA id; re-judged only by a fresh scan"
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -8811,7 +8811,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -8822,7 +8822,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:51 GMT"
+              "Mon, 30 Nov 2026 03:19:50 GMT"
             ],
             [
               "content-type",
@@ -8878,8 +8878,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -8949,7 +8949,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -8960,7 +8960,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:51 GMT"
+              "Mon, 30 Nov 2026 03:19:50 GMT"
             ],
             [
               "content-type",
@@ -9016,8 +9016,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -9087,7 +9087,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -9098,7 +9098,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:51 GMT"
+              "Mon, 30 Nov 2026 03:19:50 GMT"
             ],
             [
               "content-type",
@@ -9154,8 +9154,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "reopened",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -9225,7 +9225,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -9236,7 +9236,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:55 GMT"
+              "Mon, 30 Nov 2026 03:19:54 GMT"
             ],
             [
               "content-type",
@@ -9290,8 +9290,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -9361,7 +9361,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -9372,7 +9372,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:46 GMT"
+              "Mon, 30 Nov 2026 03:19:46 GMT"
             ],
             [
               "content-type",
@@ -9429,8 +9429,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -9500,7 +9500,7 @@
             ],
             [
               "x-sentinel-run",
-              "20261130T030153Z-9300ba"
+              "20261130T031852Z-d3ab59"
             ]
           ],
           "request_body": "",
@@ -9511,7 +9511,7 @@
             ],
             [
               "date",
-              "Mon, 30 Nov 2026 03:02:53 GMT"
+              "Mon, 30 Nov 2026 03:19:52 GMT"
             ],
             [
               "content-type",
@@ -9567,8 +9567,8 @@
         "replay_limit": null
       },
       "lifecycle_status": "recurring",
-      "first_seen": "2026-11-30T02:59:43+00:00",
-      "last_seen": "2026-11-30T03:01:53+00:00",
+      "first_seen": "2026-11-30T03:16:41+00:00",
+      "last_seen": "2026-11-30T03:18:52+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [

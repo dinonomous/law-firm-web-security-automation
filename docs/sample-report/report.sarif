@@ -137,7 +137,7 @@
             }
           ],
           "message": {
-            "text": "Missing function-level authorization (BFLA) on client-portal at GET /api/Users: customer_a receives HTTP 200 (133079 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)"
+            "text": "Missing function-level authorization (BFLA) on client-portal at GET /api/Users: customer_a receives HTTP 200 (146308 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)"
           },
           "partialFingerprints": {
             "sentinel/v1": "86fe266a0563ec8253c3b173d5f22bc0071ab608752e5768c9871cade34e8014"
@@ -166,7 +166,7 @@
             }
           ],
           "message": {
-            "text": "Missing function-level authorization (BFLA) on client-portal at GET /rest/user/authentication-details: customer_a receives HTTP 200 (169598 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)"
+            "text": "Missing function-level authorization (BFLA) on client-portal at GET /rest/user/authentication-details: customer_a receives HTTP 200 (186385 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)"
           },
           "partialFingerprints": {
             "sentinel/v1": "62e435f3c0aa8a2beb5c1ebba09f411188d07d38471c3bb71210d065c472dbd8"
@@ -514,7 +514,7 @@
             }
           ],
           "message": {
-            "text": "Unhandled error leaks stack trace or framework version on client-portal at * /api/*: HTTP 500 to GET /api/sentinel-4339f97276b6: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'"
+            "text": "Unhandled error leaks stack trace or framework version on client-portal at * /api/*: HTTP 500 to GET /api/sentinel-4fe18903dce3: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'"
           },
           "partialFingerprints": {
             "sentinel/v1": "0284bc0baef47f8a1993c2ee89cee9c18debca586147ef435a74a0b9abe590ea"
@@ -543,7 +543,7 @@
             }
           ],
           "message": {
-            "text": "Unhandled error leaks stack trace or framework version on client-portal at * /rest/*: HTTP 500 to GET /rest/sentinel-6ea4f8395b32: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node_modules/raw-body/index.js:163:17'"
+            "text": "Unhandled error leaks stack trace or framework version on client-portal at * /rest/*: HTTP 500 to GET /rest/sentinel-52bcfcd099cc: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node_modules/raw-body/index.js:163:17'"
           },
           "partialFingerprints": {
             "sentinel/v1": "7129b8ac12d8f0c7dc6824b7e0be3e6ff55c9a6b40477149cae649cdcfc948b8"
@@ -572,7 +572,7 @@
             }
           ],
           "message": {
-            "text": "Server or framework version disclosed on client-portal at GET /: /api/sentinel-afdac9e84df0 error page: Express ^4.22.1; /rest/sentinel-b24c888d75f1 error page: Express ^4.22.1"
+            "text": "Server or framework version disclosed on client-portal at GET /: /api/sentinel-81c22aebd25b error page: Express ^4.22.1; /rest/sentinel-c279e203afe4 error page: Express ^4.22.1"
           },
           "partialFingerprints": {
             "sentinel/v1": "7b95947f2a601540fb363a907b574e4656835a2b76e17aee16b5b13384527c3e"
