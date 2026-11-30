@@ -1,17 +1,50 @@
+# --- Secrets: test-account credentials and tokens come from env / CI secrets only ---
 .env
 .env.*
 !.env.example
-reports/
-output/
+*.pem
+*.key
+*.p12
+*.pfx
+/secrets/
+
+# --- Scanner output: run reports and cross-run state hold sanitized but sensitive evidence ---
+# The one committed sample lives in docs/sample-report/.
+/reports/
+/output/
+/.sentinel/
+/scan-state/
+*.sarif
+!docs/sample-report/*.sarif
 *.sqlite
+
+# --- Python ---
 __pycache__/
-*.pyc
-.pytest_cache/
+*.py[cod]
 .venv/
 venv/
-node_modules/
-.DS_Store
-.sentinel/
+
+# --- Build and packaging ---
+/build/
+/dist/
+*.egg-info/
+*.whl
+
+# --- Tooling caches and coverage ---
+.pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.claude/worktrees/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Editors, OS, local agent state ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+.claude/
+
+# --- Front-end tooling (mock site only, if ever added) ---
+node_modules/
