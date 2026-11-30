@@ -15,6 +15,7 @@ from typing import Any
 import httpx
 
 from sentinel.config import Asset
+from sentinel.evidence import redact
 from sentinel.report import Finding, Run
 from sentinel.score import URGENT
 from sentinel.verify import RANK
@@ -51,7 +52,8 @@ def payload(run: Run, assets: list[Asset], alerts: list[Finding], link: str) -> 
         {
             "id": f.id,
             "check_id": f.check_id,
-            "title": f.title,
+            # Titles carry the location parameter, which can be an account name.
+            "title": redact(f.title),
             "asset": f.asset,
             "owner": owners.get(f.asset, "unassigned"),
             "severity": f.severity,

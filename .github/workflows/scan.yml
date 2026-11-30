@@ -70,7 +70,7 @@ jobs:
         # report.md is appended to $GITHUB_STEP_SUMMARY by sentinel itself.
         run: |
           set +e
-          uv run sentinel scan --mode "$MODE" --state scan-state/state.json --out reports \
+          uv run --locked --no-dev sentinel scan --mode "$MODE" --state scan-state/state.json --out reports \
             ${CHECKS:+--checks "$CHECKS"}
           code=$?
           echo "exit=$code" >> "$GITHUB_OUTPUT"

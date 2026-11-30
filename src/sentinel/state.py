@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from sentinel.registry import Location
 from sentinel.report import Finding, Retest
@@ -15,6 +15,10 @@ OPEN = frozenset({"new", "recurring", "reopened"})
 
 
 class State(BaseModel):
+    # Forbid unknown keys: the pre-routes flat {fingerprint: finding} file would otherwise load
+    # as an empty state, and every finding would come back "new" and trip the gate.
+    model_config = ConfigDict(extra="forbid")
+
     findings: dict[str, Finding] = {}
     # Routes discovered per asset on its last successful discovery: the attack-surface diff.
     routes: dict[str, list[str]] = {}

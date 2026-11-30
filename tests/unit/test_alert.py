@@ -53,12 +53,16 @@ def _exchange() -> Exchange:
 
 def test_payload_never_carries_evidence(make_finding: Callable[..., Finding]) -> None:
     finding = make_finding(
-        severity="High", signal="SIGNAL-TEXT", evidence=[_exchange()], title="CSP missing"
+        severity="High",
+        signal="SIGNAL-TEXT",
+        evidence=[_exchange()],
+        title="CSP missing: admin@corp.example",
     )
     rep = _report([finding])
     message = payload(rep.run, rep.assets, [finding], "https://ci/run/1")
     text = json.dumps(message)
     assert "EVIDENCE-BODY" not in text and "SIGNAL-TEXT" not in text
+    assert "admin@corp.example" not in text
     assert message["findings"][0]["owner"] == rep.assets[0].owner
     assert "CSP missing" in message["text"] and "https://ci/run/1" in message["text"]
 

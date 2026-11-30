@@ -1,3 +1,4 @@
+import json
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -8,7 +9,7 @@ from sentinel.evidence import Exchange
 from sentinel.registry import Location
 from sentinel.report import Finding, Retest
 from sentinel.score import Priority
-from sentinel.state import State, diff, fingerprint, gate, load, save
+from sentinel.state import State, StateError, diff, fingerprint, gate, load, save
 
 T0, T1 = "2026-11-01T00:00:00+00:00", "2026-11-02T00:00:00+00:00"
 LOC = Location(method="GET", route="/", parameter="content-security-policy")
@@ -157,3 +158,10 @@ def test_state_round_trip_drops_evidence(tmp_path: Path, make_finding: FindingFa
     assert loaded.findings[FP].evidence == []
     assert loaded.findings[FP].replay.oracle == "header-weak"
     assert loaded.routes == {"a": ["/b", "/z"]}
+
+
+def test_old_flat_state_is_refused(tmp_path: Path, make_finding: FindingFactory) -> None:
+    path = tmp_path / "state.json"
+    path.write_text(json.dumps({FP: make_finding().model_dump()}))
+    with pytest.raises(StateError):
+        load(path)
