@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 
 import httpx
 import pytest
@@ -6,7 +6,7 @@ import pytest
 from sentinel import http
 from sentinel.config import Asset
 from sentinel.identities import Identity
-from sentinel.verify import Recipe, Request, confidence, execute, resolve
+from sentinel.verify import Recipe, Request, confidence, execute, oracle, replay, resolve
 
 IDENTITIES = {
     "anonymous": Identity("anonymous"),
@@ -70,3 +70,89 @@ def test_execute_sends_role_auth_and_body(make_asset: Callable[..., Asset]) -> N
     assert "authorization" not in seen[1].headers
     assert seen[1].content == b'{"email":'
     assert seen[1].headers["Content-Type"] == "application/json"
+
+
+@oracle("test-status-200")
+def _status_200(responses: Sequence[httpx.Response], args: Mapping[str, str]) -> str | None:
+    return "got 200" if responses[-1].status_code == 200 else None
+
+
+@pytest.mark.parametrize(
+    ("recipe", "status", "outcome", "reason"),
+    [
+        (
+            Recipe(requests=[Request(path="/")], oracle="test-status-200"),
+            200,
+            "still-vulnerable",
+            "got 200",
+        ),
+        (
+            Recipe(requests=[Request(path="/")], oracle="test-status-200"),
+            404,
+            "fixed",
+            "oracle did not fire",
+        ),
+        # Anything that stops the replay from running proves nothing.
+        (
+            Recipe(
+                requests=[Request(path="/")], oracle="test-status-200", replay_limit="one-time id"
+            ),
+            200,
+            "not-retested",
+            "one-time id",
+        ),
+        (
+            Recipe(requests=[Request(path="/")], oracle="gone"),
+            200,
+            "not-retested",
+            "not in this build",
+        ),
+        (
+            Recipe(requests=[Request(path="/", role="admin")], oracle="test-status-200"),
+            200,
+            "not-retested",
+            "identity value unavailable: admin",
+        ),
+        (
+            Recipe(requests=[Request(path="/b/{{customer_b.email}}")], oracle="test-status-200"),
+            200,
+            "not-retested",
+            "customer_b.email",
+        ),
+        (
+            Recipe(requests=[Request(method="POST", path="/x")], oracle="test-status-200"),
+            200,
+            "not-retested",
+            "Refused",
+        ),
+        (
+            Recipe(requests=[Request(path="/{{nope}}")], oracle="test-status-200"),
+            200,
+            "not-retested",
+            "ValueError",
+        ),
+    ],
+)
+def test_replay_outcomes(
+    recipe: Recipe, status: int, outcome: str, reason: str, make_asset: Callable[..., Asset]
+) -> None:
+    transport = httpx.MockTransport(lambda request: httpx.Response(status))
+    # Safe mode: the POST recipe is refused by the method policy, not sent.
+    client = http.client(make_asset(), active=False, run_id="r", transport=transport)
+    got, why = replay(client, IDENTITIES, recipe)
+    assert got == outcome
+    assert reason in why
+
+
+def test_replay_unreachable_target_is_not_retested(make_asset: Callable[..., Asset]) -> None:
+    def down(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("refused")
+
+    client = http.client(
+        make_asset(), active=False, run_id="r", transport=httpx.MockTransport(down)
+    )
+    recipe = Recipe(requests=[Request(path="/")], oracle="test-status-200")
+    assert replay(client, IDENTITIES, recipe) == (
+        "not-retested",
+        "replay could not run: ConnectError",
+    )

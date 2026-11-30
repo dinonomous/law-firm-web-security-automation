@@ -1,0 +1,60 @@
+# OWASP Top 10 (2025) category -> the controls a finding in it bears on.
+# ASVS 5.0 chapters, SOC 2 Trust Services Criteria (2017, revised points of focus 2022) and
+# ISO/IEC 27001:2022 Annex A. Indicative mapping for audit conversations; compliance owns
+# the final word before it goes into a client questionnaire.
+
+[A01]
+asvs = ["V8 Authorization", "V3.5 Browser Origin Separation"]
+soc2 = ["CC6.1", "CC6.3"]
+iso27001 = ["A.5.15 Access control", "A.8.3 Information access restriction"]
+
+[A02]
+asvs = ["V13 Configuration", "V3.4 Browser Security Mechanism Headers", "V3.3 Cookie Setup"]
+soc2 = ["CC7.1", "CC8.1"]
+iso27001 = ["A.8.9 Configuration management"]
+
+[A03]
+asvs = ["V15 Secure Coding and Architecture"]
+soc2 = ["CC7.1", "CC9.2"]
+iso27001 = [
+    "A.5.21 Managing information security in the ICT supply chain",
+    "A.8.8 Management of technical vulnerabilities",
+]
+
+[A04]
+asvs = ["V9 Self-contained Tokens", "V11 Cryptography", "V14 Data Protection"]
+soc2 = ["CC6.1", "CC6.7"]
+iso27001 = ["A.8.24 Use of cryptography", "A.8.12 Data leakage prevention"]
+
+[A05]
+asvs = ["V1 Encoding and Sanitization", "V2 Validation and Business Logic"]
+soc2 = ["CC7.1", "CC8.1"]
+iso27001 = ["A.8.28 Secure coding", "A.8.26 Application security requirements"]
+
+[A06]
+asvs = ["V2 Validation and Business Logic"]
+soc2 = ["CC8.1"]
+iso27001 = [
+    "A.8.25 Secure development life cycle",
+    "A.8.27 Secure system architecture and engineering principles",
+]
+
+[A07]
+asvs = ["V6 Authentication", "V7 Session Management"]
+soc2 = ["CC6.1", "CC6.2"]
+iso27001 = ["A.5.17 Authentication information", "A.8.5 Secure authentication"]
+
+[A08]
+asvs = ["V3.6 External Resource Integrity", "V5 File Handling"]
+soc2 = ["CC6.8", "CC7.1"]
+iso27001 = ["A.8.7 Protection against malware", "A.8.26 Application security requirements"]
+
+[A09]
+asvs = ["V16 Security Logging and Error Handling"]
+soc2 = ["CC7.2", "CC7.3"]
+iso27001 = ["A.8.15 Logging", "A.8.16 Monitoring activities"]
+
+[A10]
+asvs = ["V16.5 Error Handling", "V2 Validation and Business Logic"]
+soc2 = ["CC7.1"]
+iso27001 = ["A.8.28 Secure coding", "A.8.26 Application security requirements"]

@@ -165,6 +165,18 @@
           "title": "Oracle",
           "type": "string"
         },
+        "replay_limit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replay Limit"
+        },
         "requests": {
           "items": {
             "$ref": "#/$defs/Request"
@@ -226,6 +238,34 @@
       ],
       "title": "Request",
       "type": "object"
+    },
+    "Retest": {
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "still-vulnerable",
+            "fixed",
+            "not-retested"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outcome",
+        "at"
+      ],
+      "title": "Retest",
+      "type": "object"
     }
   },
   "properties": {
@@ -236,6 +276,14 @@
     "check_id": {
       "title": "Check Id",
       "type": "string"
+    },
+    "compliance": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Compliance",
+      "type": "array"
     },
     "confidence": {
       "enum": [
@@ -306,6 +354,17 @@
     },
     "replay": {
       "$ref": "#/$defs/Recipe"
+    },
+    "retest": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Retest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "severity": {
       "enum": [

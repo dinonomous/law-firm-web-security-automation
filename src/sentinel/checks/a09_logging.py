@@ -153,7 +153,12 @@ def log_signal(ctx: Context) -> Iterator[Candidate]:
         f"class(es): {', '.join(untraced)}"
     )
     # The stored replay recipe uses {{random}}, so it holds no concrete marker (fingerprint rule).
-    replay = Recipe(requests=[r for _, r in probes(ctx, "{{random}}")], oracle="log-silence")
+    replay = Recipe(
+        requests=[r for _, r in probes(ctx, "{{random}}")],
+        oracle="log-silence",
+        replay_limit="the log gap is read from docker logs, outside the replay; re-judged "
+        "only by a fresh scan",
+    )
     yield Candidate(
         Location(method="*", route="(log-signal)"),
         replay,

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-{{ css_hash }}'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>sentinel {{ run.command }} report {{ run.id }}</title>
+<style>{{ css|safe }}</style>
+</head>
+<body>
+<header>
+<h1>sentinel {{ run.command }} report</h1>
+<p class="muted">Run <code>{{ run.id }}</code>, started {{ run.started_at }}, mode <code>{{ run.mode }}</code>, sentinel {{ run.sentinel_version }}.</p>
+{% if run.baseline %}
+<p class="notice"><strong>Baseline run.</strong> No earlier state existed, so every finding is new, no alert is sent and the CI gate passes.</p>
+{% endif %}
+</header>
+<main>
+<section aria-labelledby="exec">
+<h2 id="exec">Executive summary</h2>
+<div class="summary">
+<p><strong>Posture.</strong> {{ summary.posture }}</p>
+<h3>Top risks</h3>
+{% if summary.risks %}
+<ol>{% for risk in summary.risks %}<li>{{ risk }}</li>{% endfor %}</ol>
+{% else %}<p>None.</p>{% endif %}
+<h3>Is privileged client data exposed?</h3>
+<p>{{ summary.privileged }}</p>
+<p class="muted">{{ privileged_rule }}</p>
+<h3>Trend</h3>
+<p>{{ summary.trend }}</p>
+<h3>Recommended priorities</h3>
+<ul>{% for item in summary.priorities %}<li>{{ item }}</li>{% endfor %}</ul>
+<p>CI gate: {% if run.gate_tripped_by %}<span class="urgent">tripped by {{ run.gate_tripped_by|length }} finding(s)</span>{% else %}<span class="ok">passed</span>{% endif %}.</p>
+</div>
+</section>
+
+<section aria-labelledby="scoring">
+<h2 id="scoring">How findings are scored</h2>
+<p>Severity is the CVSS 4.0 rating of the check's vector. Priority adds asset context: <code>priority = CVSS 4.0 base score × criticality factor × data-sensitivity factor</code>. Bands: {% for name, floor in bands %}{{ name }} ≥ {{ floor }}{% if not loop.last %}, {% endif %}{% endfor %}. Confidence is a gate, not a score input: <em>certain</em> = fired again on an independent replay, <em>firm</em> = fired once or capped by the check, <em>tentative</em> = heuristic only (never alerts or fails CI).</p>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="assets-caption">
+<table>
+<caption id="assets-caption">Asset factors</caption>
+<thead><tr><th scope="col">Asset</th><th scope="col">Criticality</th><th scope="col">Factor</th><th scope="col">Data sensitivity</th><th scope="col">Factor</th><th scope="col">Owner</th></tr></thead>
+<tbody>
+{% for a in report.assets %}
+<tr><th scope="row">{{ a.name }}</th><td data-label="Criticality">{{ a.criticality }}</td><td data-label="Factor">{{ report.scoring.criticality[a.criticality] }}</td><td data-label="Data sensitivity">{{ a.data_sensitivity }}</td><td data-label="Factor">{{ report.scoring.sensitivity[a.data_sensitivity] }}</td><td data-label="Owner">{{ a.owner }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="findings">
+<h2 id="findings">Findings by priority</h2>
+{% if open_findings %}
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="findings-caption">
+<table>
+<caption id="findings-caption">{{ open_findings|length }} open finding(s), highest priority first</caption>
+<thead><tr><th scope="col">Finding</th><th scope="col">Priority</th><th scope="col">Severity (CVSS)</th><th scope="col">Asset</th><th scope="col">Location</th><th scope="col">Confidence</th><th scope="col">Lifecycle</th><th scope="col">Retest</th></tr></thead>
+<tbody>
+{% for f in open_findings %}
+<tr>
+<th scope="row"><a href="#f-{{ f.id[:12] }}">{{ f.title }}</a></th>
+<td data-label="Priority"{% if f.priority.band in urgent %} class="urgent"{% endif %}>{{ f.priority.band }} ({{ f.priority.score }})</td>
+<td data-label="Severity">{{ f.severity }} ({{ f.cvss.score }})</td>
+<td data-label="Asset">{{ f.asset }}</td>
+<td data-label="Location"><code>{{ f.location.method }} {{ f.location.route }}{% if f.location.parameter %} [{{ f.location.parameter }}]{% endif %}</code></td>
+<td data-label="Confidence">{{ f.confidence }}</td>
+<td data-label="Lifecycle">{{ f.lifecycle_status }}{% if f.escalated %} (escalated){% endif %}</td>
+<td data-label="Retest">{{ f.retest.outcome if f.retest else "n/a" }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% for f in open_findings %}
+<article id="f-{{ f.id[:12] }}" aria-labelledby="h-{{ f.id[:12] }}">
+<h3 id="h-{{ f.id[:12] }}">{{ f.title }} <span class="muted">on {{ f.asset }}</span></h3>
+<dl>
+<dt>Check</dt><dd><code>{{ f.check_id }}</code>, {{ f.owasp_category }}, {{ f.cwe }}, {{ f.wstg }}</dd>
+<dt>Observed</dt><dd>{{ f.signal }}</dd>
+<dt>Impact</dt><dd>{{ f.impact }}</dd>
+<dt>Remediation</dt><dd>{{ f.remediation }}</dd>
+<dt>Priority</dt><dd>{{ f.priority.band }} = {{ f.priority.factors.get("cvss", f.cvss.score) }} × {{ f.priority.factors.get("criticality", "?") }} × {{ f.priority.factors.get("sensitivity", "?") }} = {{ f.priority.score }}</dd>
+<dt>CVSS 4.0</dt><dd><code>{{ f.cvss.vector }}</code></dd>
+<dt>Verification</dt><dd>{{ f.verification_status }}, confidence {{ f.confidence }}</dd>
+<dt>Seen</dt><dd>first {{ f.first_seen }}, last {{ f.last_seen }}</dd>
+{% if f.retest %}<dt>Retest</dt><dd>{{ f.retest.outcome }} at {{ f.retest.at }}{% if f.retest.reason %}: {{ f.retest.reason }}{% endif %}</dd>{% endif %}
+<dt>Controls</dt><dd>{{ f.compliance|join("; ") or "not mapped" }}</dd>
+<dt>Fingerprint</dt><dd><code>{{ f.id }}</code></dd>
+</dl>
+<details>
+<summary>Replay recipe ({{ f.replay.requests|length }} request(s), oracle <code>{{ f.replay.oracle }}</code>)</summary>
+<pre>{% for r in f.replay.requests %}{{ r.method }} {{ r.path }} as {{ r.role }}{% if r.body %}
+  body: {{ r.body }}{% endif %}
+{% endfor %}</pre>
+</details>
+{% if f.evidence %}
+<details>
+<summary>Sanitized evidence ({{ f.evidence|length }} exchange(s))</summary>
+{% for e in f.evidence %}
+<pre>{{ e.method }} {{ e.url }}
+{% for k, v in e.request_headers %}{{ k }}: {{ v }}
+{% endfor %}{% if e.request_body %}
+{{ e.request_body }}
+{% endif %}
+HTTP {{ e.status }} ({{ e.response_bytes }} bytes, sha256 {{ e.response_sha256[:16] }}{% if e.truncated %}, truncated{% endif %})
+{% for k, v in e.response_headers %}{{ k }}: {{ v }}
+{% endfor %}
+{{ e.response_body }}</pre>
+{% endfor %}
+</details>
+{% endif %}
+</article>
+{% endfor %}
+{% else %}
+<p>No open findings.</p>
+{% endif %}
+</section>
+
+{% for heading, items in (("Fixed this run", report.fixed), ("Open but not retested this run", report.untested)) if items %}
+<section aria-labelledby="s-{{ loop.index }}">
+<h2 id="s-{{ loop.index }}">{{ heading }}</h2>
+<ul>
+{% for f in items %}
+<li>{{ f.title }} on {{ f.asset }} <code>{{ f.location.method }} {{ f.location.route }}</code>, last seen {{ f.last_seen }}{% if f.retest %}: {{ f.retest.reason }}{% endif %}</li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+
+<section aria-labelledby="coverage">
+<h2 id="coverage">Coverage</h2>
+{% if run.command == "retest" %}
+<p>Retest run: no checks or discovery ran; only stored replay recipes.</p>
+{% else %}
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="coverage-caption">
+<table>
+<caption id="coverage-caption">Check status per asset</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">Asset</th><th scope="col">Status</th><th scope="col">Detail</th></tr></thead>
+<tbody>
+{% for c in report.coverage %}
+<tr><th scope="row"><code>{{ c.check_id }}</code></th><td data-label="Asset">{{ c.asset }}</td><td data-label="Status"{% if c.status != "ran" %} class="urgent"{% endif %}>{{ c.status }}</td><td data-label="Detail">{{ c.detail }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+</section>
+
+<section aria-labelledby="surface">
+<h2 id="surface">Attack surface</h2>
+{% for asset, sentence, new in surface %}
+<p><strong>{{ asset }}</strong>: {{ sentence }}</p>
+{% if new %}<ul>{% for r in new %}<li><code>{{ r }}</code></li>{% endfor %}</ul>{% endif %}
+{% else %}
+<p>No routes discovered.</p>
+{% endfor %}
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">Limitations</h2>
+<ul>
+{% for line in limitations %}<li>{{ line }}</li>
+{% endfor %}
+</ul>
+</section>
+</main>
+</body>
+</html>

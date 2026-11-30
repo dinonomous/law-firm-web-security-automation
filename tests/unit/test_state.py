@@ -5,10 +5,10 @@ from typing import Any
 import pytest
 
 from sentinel.evidence import Exchange
-from sentinel.registry import Coverage, Location
-from sentinel.report import Finding
+from sentinel.registry import Location
+from sentinel.report import Finding, Retest
 from sentinel.score import Priority
-from sentinel.state import diff, fingerprint, gate, load, save
+from sentinel.state import State, diff, fingerprint, gate, load, save
 
 T0, T1 = "2026-11-01T00:00:00+00:00", "2026-11-02T00:00:00+00:00"
 LOC = Location(method="GET", route="/", parameter="content-security-policy")
@@ -16,55 +16,56 @@ FP = fingerprint("A02-HEADERS", "client-portal", LOC)
 FindingFactory = Callable[..., Finding]
 
 
-def _coverage(status: str) -> list[Coverage]:
-    return [Coverage(check_id="A02-HEADERS", asset="client-portal", status=status)]  # type: ignore[arg-type]
+def _retest(outcome: str | None) -> dict[str, Retest]:
+    return {} if outcome is None else {FP: Retest(outcome=outcome, at=T1, reason="why")}  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(
-    ("prior_status", "seen", "coverage", "expected", "bucket"),
+    ("prior_status", "seen", "replay", "expected", "bucket"),
     [
-        (None, True, "ran", "new", "observed"),
-        ("new", True, "ran", "recurring", "observed"),
-        ("recurring", True, "ran", "recurring", "observed"),
-        ("reopened", True, "ran", "recurring", "observed"),
-        ("fixed", True, "ran", "reopened", "observed"),
-        ("new", False, "ran", "fixed", "fixed"),
-        ("recurring", False, "ran", "fixed", "fixed"),
-        ("reopened", False, "ran", "fixed", "fixed"),
-        # Coverage rule: a check that did not run cleanly never fixes anything.
-        ("recurring", False, "skipped", "recurring", "untested"),
-        ("recurring", False, "errored", "recurring", "untested"),
-        ("new", False, "skipped", "new", "untested"),
-        ("fixed", False, "ran", "fixed", None),
-        ("fixed", False, "skipped", "fixed", None),
+        (None, True, None, "new", "observed"),
+        ("new", True, None, "recurring", "observed"),
+        ("recurring", True, None, "recurring", "observed"),
+        ("reopened", True, None, "recurring", "observed"),
+        ("fixed", True, None, "reopened", "observed"),
+        # Unseen and the replay stays silent: the only way to become fixed.
+        ("new", False, "fixed", "fixed", "fixed"),
+        ("recurring", False, "fixed", "fixed", "fixed"),
+        ("reopened", False, "fixed", "fixed", "fixed"),
+        # Unseen but the replay fires: the scan missed it, it stays open.
+        ("new", False, "still-vulnerable", "recurring", "observed"),
+        ("reopened", False, "still-vulnerable", "recurring", "observed"),
+        # Replay could not run, or was never attempted: status untouched.
+        ("recurring", False, "not-retested", "recurring", "untested"),
+        ("new", False, "not-retested", "new", "untested"),
+        ("recurring", False, None, "recurring", "untested"),
+        # Already fixed findings are not replayed and stay fixed.
+        ("fixed", False, None, "fixed", None),
+        ("fixed", False, "still-vulnerable", "fixed", None),
     ],
 )
 def test_lifecycle_transitions(
     prior_status: str | None,
     seen: bool,
-    coverage: str,
+    replay: str | None,
     expected: str,
     bucket: str | None,
     make_finding: FindingFactory,
 ) -> None:
     prior = None if prior_status is None else {FP: make_finding(lifecycle_status=prior_status)}
     current = [make_finding()] if seen else []
-    result = diff(prior, current, _coverage(coverage), T1)
+    result = diff(prior, current, _retest(replay), T1)
     assert result.tracked[FP].lifecycle_status == expected
     buckets = {"observed": result.observed, "fixed": result.fixed, "untested": result.untested}
     for name, findings in buckets.items():
         assert [f.id for f in findings] == ([FP] if name == bucket else [])
-    if seen:
+    replayed = not seen and replay is not None and bucket is not None
+    assert result.tracked[FP].retest == (_retest(replay)[FP] if replayed else None)
+    if seen or (replay == "still-vulnerable" and bucket):
         assert result.tracked[FP].last_seen == T1
         assert result.tracked[FP].first_seen == (T1 if prior is None else T0)
     else:
         assert result.tracked[FP].last_seen == T0
-
-
-def test_other_asset_coverage_does_not_fix(make_finding: FindingFactory) -> None:
-    prior = {FP: make_finding(lifecycle_status="recurring")}
-    coverage = [Coverage(check_id="A02-HEADERS", asset="marketing-site", status="ran")]
-    assert diff(prior, [], coverage, T1).tracked[FP].lifecycle_status == "recurring"
 
 
 @pytest.mark.parametrize(
@@ -89,15 +90,13 @@ def test_escalation(
     old: dict[str, Any], new: dict[str, Any], escalated: bool, make_finding: FindingFactory
 ) -> None:
     prior = {FP: make_finding(lifecycle_status="recurring", **old)}
-    assert (
-        diff(prior, [make_finding(**new)], _coverage("ran"), T1).observed[0].escalated is escalated
-    )
+    assert diff(prior, [make_finding(**new)], {}, T1).observed[0].escalated is escalated
 
 
 def test_baseline_never_trips_gate(make_finding: FindingFactory) -> None:
     high = make_finding(severity="High", confidence="firm")
-    assert gate(diff(None, [high], _coverage("ran"), T1), baseline=True) == []
-    assert gate(diff({}, [high], _coverage("ran"), T1), baseline=False) != []
+    assert gate(diff(None, [high], {}, T1), baseline=True) == []
+    assert gate(diff({}, [high], {}, T1), baseline=False) != []
 
 
 @pytest.mark.parametrize(
@@ -124,7 +123,7 @@ def test_gate(
     prior_status: str | None, overrides: dict[str, Any], trips: bool, make_finding: FindingFactory
 ) -> None:
     prior = {} if prior_status is None else {FP: make_finding(lifecycle_status=prior_status)}
-    result = diff(prior, [make_finding(**overrides)], _coverage("ran"), T1)
+    result = diff(prior, [make_finding(**overrides)], {}, T1)
     assert bool(gate(result, baseline=False)) is trips
 
 
@@ -151,9 +150,10 @@ def test_state_round_trip_drops_evidence(tmp_path: Path, make_finding: FindingFa
     )
     path = tmp_path / "nested" / "state.json"
     assert load(path) is None
-    save(path, {FP: make_finding(evidence=[exchange])})
+    save(path, State(findings={FP: make_finding(evidence=[exchange])}, routes={"a": ["/z", "/b"]}))
     assert "BODY-MARKER" not in path.read_text()
     loaded = load(path)
     assert loaded is not None
-    assert loaded[FP].evidence == []
-    assert loaded[FP].replay.oracle == "header-weak"
+    assert loaded.findings[FP].evidence == []
+    assert loaded.findings[FP].replay.oracle == "header-weak"
+    assert loaded.routes == {"a": ["/b", "/z"]}

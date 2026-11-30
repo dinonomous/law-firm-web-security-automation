@@ -99,6 +99,8 @@ def test_captcha_replay_check_fires_when_reusable(make_context: Callable[..., Co
     [c] = list(captcha_replay(ctx))
     assert c.location.route == "/api/Feedbacks"
     assert c.location.parameter == "captcha"
+    # The recipe bakes in this run's CAPTCHA id: a later replay must not pass for a fix.
+    assert c.recipe.replay_limit
 
     posts = iter([201, 401])  # the control is single-use: only the first post succeeds
 

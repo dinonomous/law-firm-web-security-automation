@@ -8,6 +8,8 @@ from pydantic import BaseModel
 from sentinel.config import Asset, Scoring
 
 Severity = Literal["None", "Low", "Medium", "High", "Critical"]
+# The bands the exec summary recommends acting on now and that can raise an alert.
+URGENT = ("P1", "P2")
 
 
 class Priority(BaseModel):

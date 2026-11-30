@@ -13,8 +13,8 @@ only ever touch objects owned by the scanner's identities (its basket, its feedb
 The CAPTCHA recipe carries the concrete id/answer fetched at scan time so the replay is
 self-contained within the run. Juice Shop never consumes a correct answer, so the two
 feedback posts both succeed on detection and again on the independent reproduction. A
-later `retest`, run against a restarted lab, would see a stale id; that is a known limit
-of replaying a one-time token and is independent of this run's finding.
+later replay would send a stale id and be rejected, which would look like a fix, so the
+recipe is marked `replay_limit`: only a fresh run of this check re-judges the finding.
 """
 
 import json
@@ -158,7 +158,11 @@ def captcha_replay(ctx: Context) -> Iterator[Candidate]:
     post = Request(
         method="POST", path="/api/Feedbacks", body=feedback, content_type="application/json"
     )
-    recipe = Recipe(requests=[post, post], oracle="captcha-replay")
+    recipe = Recipe(
+        requests=[post, post],
+        oracle="captcha-replay",
+        replay_limit="recipe holds a one-time CAPTCHA id; re-judged only by a fresh scan",
+    )
     signal, responses = attempt(ctx.client, ctx.identities, recipe)
     if signal:
         yield Candidate(

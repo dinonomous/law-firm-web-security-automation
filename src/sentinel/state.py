@@ -1,17 +1,23 @@
 """Cross-run dedup and lifecycle. The state file holds findings without evidence or bodies."""
 
 import hashlib
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from pydantic import TypeAdapter, ValidationError
+from pydantic import BaseModel, ValidationError
 
-from sentinel.registry import Coverage, Location
-from sentinel.report import Finding
+from sentinel.registry import Location
+from sentinel.report import Finding, Retest
 from sentinel.verify import RANK
 
 OPEN = frozenset({"new", "recurring", "reopened"})
-_STATE = TypeAdapter(dict[str, Finding])
+
+
+class State(BaseModel):
+    findings: dict[str, Finding] = {}
+    # Routes discovered per asset on its last successful discovery: the attack-surface diff.
+    routes: dict[str, list[str]] = {}
 
 
 class StateError(Exception):
@@ -20,9 +26,9 @@ class StateError(Exception):
 
 @dataclass(frozen=True)
 class Diff:
-    observed: list[Finding]  # seen this run, lifecycle new/recurring/reopened
-    fixed: list[Finding]  # open before, check ran cleanly this run, not seen
-    untested: list[Finding]  # open before, check skipped or errored: status left untouched
+    observed: list[Finding]  # seen this run (by its check or by replay), still open
+    fixed: list[Finding]  # open before, replayed this run and the oracle stayed silent
+    untested: list[Finding]  # open before, could not be retested: status left untouched
     tracked: dict[str, Finding]  # everything to persist
 
 
@@ -32,20 +38,26 @@ def fingerprint(check_id: str, asset: str, location: Location) -> str:
     return hashlib.sha256(key.encode()).hexdigest()
 
 
-def load(path: Path) -> dict[str, Finding] | None:
+def load(path: Path) -> State | None:
     """None means no prior state: this run is the baseline."""
     try:
-        return _STATE.validate_json(path.read_bytes())
+        return State.model_validate_json(path.read_bytes())
     except FileNotFoundError:
         return None
     except (OSError, ValidationError) as e:
         raise StateError(f"{path}: {e}") from e
 
 
-def save(path: Path, tracked: dict[str, Finding]) -> None:
+def save(path: Path, state: State) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    stripped = {fp: tracked[fp].model_copy(update={"evidence": []}) for fp in sorted(tracked)}
-    path.write_bytes(_STATE.dump_json(stripped, indent=2) + b"\n")
+    stripped = State(
+        findings={
+            fp: state.findings[fp].model_copy(update={"evidence": []})
+            for fp in sorted(state.findings)
+        },
+        routes={asset: sorted(state.routes[asset]) for asset in sorted(state.routes)},
+    )
+    path.write_text(stripped.model_dump_json(indent=2) + "\n")
 
 
 def _escalated(old: Finding, new: Finding) -> bool:
@@ -55,8 +67,16 @@ def _escalated(old: Finding, new: Finding) -> bool:
 
 
 def diff(
-    prior: dict[str, Finding] | None, current: list[Finding], coverage: list[Coverage], now: str
+    prior: dict[str, Finding] | None,
+    current: list[Finding],
+    retests: Mapping[str, Retest],
+    now: str,
 ) -> Diff:
+    """`retests` holds the replay outcome of prior open findings this run did not observe.
+
+    Not being observed is never enough to call a finding fixed (discovery can miss a route):
+    only a replay whose oracle stays silent is. A replay that fires keeps it open.
+    """
     prior = prior or {}
     tracked = dict(prior)
     observed: dict[str, Finding] = {}
@@ -74,16 +94,30 @@ def diff(
         observed[finding.id] = tracked[finding.id] = finding.model_copy(
             update=update | {"last_seen": now}
         )
-    ran = {(c.check_id, c.asset) for c in coverage if c.status == "ran"}
     fixed, untested = [], []
     for fp, old in sorted(prior.items()):
         if fp in observed or old.lifecycle_status not in OPEN:
             continue
-        if (old.check_id, old.asset) in ran:
-            tracked[fp] = old.model_copy(update={"lifecycle_status": "fixed", "escalated": False})
-            fixed.append(tracked[fp])
-        else:
+        retest = retests.get(fp)
+        if retest is None:
             untested.append(old)
+            continue
+        if retest.outcome == "fixed":
+            changes = {"retest": retest, "escalated": False, "lifecycle_status": "fixed"}
+            tracked[fp] = old.model_copy(update=changes)
+            fixed.append(tracked[fp])
+        elif retest.outcome == "still-vulnerable":
+            # The scan missed it (e.g. discovery lost the route) but the replay still fires.
+            changes = {
+                "retest": retest,
+                "lifecycle_status": "recurring",
+                "last_seen": now,
+                "escalated": False,
+            }
+            observed[fp] = tracked[fp] = old.model_copy(update=changes)
+        else:
+            tracked[fp] = old.model_copy(update={"retest": retest})
+            untested.append(tracked[fp])
     return Diff(list(observed.values()), fixed, untested, tracked)
 
 

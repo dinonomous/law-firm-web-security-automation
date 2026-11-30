@@ -44,6 +44,8 @@ def test_log_signal_reports_untraced_classes(
     assert "injection" in cands[0].signal and "auth-failure" in cands[0].signal
     # The stored replay recipe holds no concrete marker.
     assert all("{{random}}" in r.path for r in cands[0].recipe.requests)
+    # The log gap is judged outside HTTP, so the replay alone can never call it fixed.
+    assert cands[0].recipe.replay_limit
 
 
 def test_log_signal_silent_when_every_class_is_logged(
