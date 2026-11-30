@@ -1,8 +1,9 @@
 """sentinel scan: discover, run checks, verify, replay what was not seen, score, track
-lifecycle, report, gate. sentinel retest: replay open findings only."""
+lifecycle, report, alert, gate. sentinel retest: replay open findings only."""
 
 import argparse
 import logging
+import os
 import secrets
 from collections.abc import Collection, Mapping
 from datetime import UTC, date, datetime
@@ -12,6 +13,7 @@ import httpx
 
 from sentinel import (
     __version__,
+    alert,
     config,
     discovery,
     evidence,
@@ -253,9 +255,12 @@ def scan(args: argparse.Namespace) -> int:
         gate_tripped_by=sorted(f.id for f in tripped),
     )
     _publish(args.out, cfg, run, result, coverage, routes, {} if baseline else new_routes)
+    alerts = alert.select(result.observed, baseline)
+    link = alert.run_link(os.environ, args.out)
+    alert.send(args.out, alert.payload(run, cfg.assets, alerts, link))
     print(
         f"run {run_id}: {len(result.observed)} findings, {len(result.fixed)} fixed, "
-        f"{len(result.untested)} not retested, "
+        f"{len(result.untested)} not retested, {len(alerts)} alerted, "
         f"{'baseline run, ' if baseline else ''}"
         f"gate {'TRIPPED' if tripped else 'passed'}; report in {args.out}/"
     )
