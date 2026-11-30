@@ -148,12 +148,12 @@ passes through. `config/scope.toml` drives both the safety gate and the scoring.
 flowchart TB
     cfg[("config/scope.toml<br/>assets · authorization · scoring factors")]
 
-    subgraph engine["1 · Scan engine"]
+    subgraph engine["1 · Scan engine · engine/ + checks/"]
         direction LR
         disc["discovery.py<br/>routes + not-found baseline"] --> ids["identities.py<br/>log in test roles"] --> reg["registry.py + checks/<br/>26 checks, A01–A10"] --> ver["verify.py<br/>replay · confidence"]
     end
 
-    subgraph gate["2 · Safety gate: every request"]
+    subgraph gate["2 · Safety gate · safety/"]
         direction LR
         http["http.py<br/>only HTTP client · rate limit"] --> scope["scope.py<br/>allowlist or refuse"]
         http --> ev["evidence.py<br/>redact · truncate · hash"]
@@ -161,12 +161,12 @@ flowchart TB
 
     target[("Authorized targets<br/>client-portal :3000 · marketing-site :8080")]
 
-    subgraph track["3 · Scoring and tracking"]
+    subgraph track["3 · Scoring and tracking · findings/"]
         direction LR
-        score["score.py<br/>CVSS × criticality × sensitivity"] --> state["state.py<br/>fingerprint · lifecycle"]
+        model["model.py<br/>the finding schema"] --> score["score.py<br/>CVSS × criticality × sensitivity"] --> state["state.py<br/>fingerprint · lifecycle"]
     end
 
-    subgraph out["4 · Outputs"]
+    subgraph out["4 · Outputs · output/"]
         direction LR
         rep["report.py + templates/ · sarif.py<br/>JSON · MD · HTML · SARIF"]
         alert["alert.py<br/>new / reopened / escalated"]
@@ -202,25 +202,35 @@ flowchart TD
     gatecheck -- no --> pass["No alert, CI passes"]
 ```
 
-Key modules (`src/sentinel/`):
+Source layout (`src/sentinel/`). Each folder is one layer of the diagram above, and imports
+only point downward: `output/` reads `findings/`, `findings/` reads `engine/`, and nothing
+below `output/` imports it.
 
-| Module | Role |
-|---|---|
-| `cli.py` | `scan` and `retest` orchestration, exit codes. |
-| `config.py` | Load + validate `scope.toml` (pydantic); refuse unauthorized/expired assets. |
-| `scope.py` | Allowlist guard: exact scheme + host + port, no DNS/IP normalization, userinfo refused. |
-| `http.py` | The only HTTP client: scope hook, rate limit, request budget, method policy, run headers. |
-| `evidence.py` | Redact / truncate / hash at capture; the same sanitizer filters logs. |
-| `identities.py` | Log in identities by role; opt-in per-asset self-registration. |
-| `discovery.py` | Mine `/api` and `/rest` routes from bundles and links; learn the per-prefix not-found baseline. |
-| `registry.py` | The `@check` decorator (all check metadata), the runner, and coverage. |
-| `verify.py` | Replay recipes, oracles, and confidence (independent reproduction). |
-| `score.py` | CVSS 4.0 -> severity; asset factors -> priority band. |
-| `state.py` | Fingerprint, lifecycle diff, replay bookkeeping, `state.json`. |
-| `report.py` | The normalized finding schema, canonical JSON, Markdown, single-file no-JS HTML, and the shared exec summary. |
-| `sarif.py` | SARIF 2.1.0 output for GitHub code scanning. |
-| `alert.py` | Anti-fatigue filter + webhook (stub by default). |
-| `checks/a01_*.py … a10_*.py` | One module per OWASP 2025 category; auto-discovered. |
+```
+src/sentinel/
+├── cli.py              scan / retest orchestration, exit codes
+├── config.py           load + validate scope.toml; refuse unauthorized or expired assets
+├── safety/             the safety gate: every request passes through here
+│   ├── scope.py        allowlist: exact scheme + host + port; userinfo refused
+│   ├── http.py         the only HTTP client: scope hook, rate limit, budget, method policy
+│   └── evidence.py     redact / truncate / hash at capture; also filters logs
+├── engine/             the scan engine
+│   ├── discovery.py    mine /api and /rest routes; per-prefix not-found baseline
+│   ├── identities.py   log in test identities by role; opt-in self-registration
+│   ├── registry.py     the @check decorator (all check metadata), runner, coverage
+│   └── verify.py       replay recipes, oracles, confidence
+├── checks/             a01_*.py … a10_*.py: one module per OWASP 2025 category, auto-discovered
+├── findings/           what a finding is, and how it is ranked and tracked
+│   ├── model.py        the normalized finding schema and the run report
+│   ├── score.py        CVSS 4.0 -> severity; asset factors -> priority band
+│   └── state.py        fingerprint, lifecycle diff, replay bookkeeping, state.json
+├── output/             everything a human or a tool reads
+│   ├── report.py       canonical JSON, Markdown, single-file no-JS HTML, exec summary
+│   ├── sarif.py        SARIF 2.1.0 for GitHub code scanning
+│   └── alert.py        anti-fatigue filter + webhook (stub by default)
+├── data/               OSV advisory snapshot, OWASP -> ASVS / SOC 2 / ISO 27001 map
+└── templates/          the HTML report template and stylesheet
+```
 
 Design anchors:
 

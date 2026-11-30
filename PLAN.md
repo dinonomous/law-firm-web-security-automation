@@ -50,26 +50,30 @@ state file (§7), with no database.
 config/
   scope.toml            assets, authorization, weights, rate limits, modes, owners, log source
   access_matrix.toml    role × endpoint expectations (A01), human-written intent
-data/
-  advisories.json       pinned vuln snapshot for A03 (refreshed by script, never fetched mid-scan)
-  compliance.toml       OWASP category → ASVS 5.0 / SOC 2 / ISO 27001:2022
 src/sentinel/
   cli.py                scan | retest  (argparse)
   config.py             load + validate scope.toml (pydantic)
-  scope.py              allowlist guard (scheme+host+port exact; authorization present and unexpired)
-  http.py               the only HTTP client: scope hook, rate limit, method policy, budget, run headers
-  evidence.py           redact / truncate / hash. Also the logging filter
-  identities.py         log in identities from env. Opt-in self-registration per asset
-  discovery.py          bundle route mining, same-origin links, per-prefix not-found baseline
-  registry.py           @check decorator (all check metadata lives here) + runner + coverage
-  verify.py             reproduction → confidence (capped per check)
-  score.py              CVSS 4.0 → severity. Asset factors → priority band
-  state.py              fingerprint, lifecycle diff, replay recipes, state.json
-  report.py             JSON (canonical) + Markdown + exec summary
-  html.py, sarif.py     HTML report, SARIF 2.1.0
-  alert.py              anti-fatigue filter + webhook (stub by default)
+  safety/               the safety gate
+    scope.py            allowlist guard (scheme+host+port exact; authorization present and unexpired)
+    http.py             the only HTTP client: scope hook, rate limit, method policy, budget, run headers
+    evidence.py         redact / truncate / hash. Also the logging filter
+  engine/               the scan engine
+    identities.py       log in identities from env. Opt-in self-registration per asset
+    discovery.py        bundle route mining, same-origin links, per-prefix not-found baseline
+    registry.py         @check decorator (all check metadata lives here) + runner + coverage
+    verify.py           reproduction → confidence (capped per check)
   checks/a01_access_control.py … a10_exceptions.py   one module per OWASP 2025 category
-  templates/report.html.j2
+  findings/             the finding and how it is ranked and tracked
+    model.py            the normalized finding schema + the run report model
+    score.py            CVSS 4.0 → severity. Asset factors → priority band
+    state.py            fingerprint, lifecycle diff, replay recipes, state.json
+  output/               renderings and notification
+    report.py           JSON (canonical) + Markdown + single-file HTML + exec summary
+    sarif.py            SARIF 2.1.0
+    alert.py            anti-fatigue filter + webhook (stub by default)
+  data/advisories.json  pinned vuln snapshot for A03 (refreshed by script, never fetched mid-scan)
+  data/compliance.toml  OWASP category → ASVS 5.0 / SOC 2 / ISO 27001:2022
+  templates/            report.html.j2, report.css
 scripts/refresh_advisories.py, scripts/lifecycle_demo.sh
 tests/unit/             pure tests, no network (httpx.MockTransport)
 tests/ground_truth/     live tests against docker-compose. Per-category files, must-find and must-not-find
@@ -265,7 +269,7 @@ not-retested`).
   factories or managers, no `utils.py`.
 - One source of truth: check metadata on its decorator. Asset facts and weights in `scope.toml`. Compliance
   per category in `data/compliance.toml`.
-- All HTTP goes through `http.py` and all stored evidence through `evidence.py`. No check builds its own client
+- All HTTP goes through `safety/http.py` and all stored evidence through `safety/evidence.py`. No check builds its own client
   or writes files.
 - Narrow exceptions only. The single broad `except` is the runner's per-check boundary, which records
   `errored`.
@@ -282,7 +286,7 @@ not-retested`).
 
 | Wave | Agents | Delivers | Done when |
 |---|---|---|---|
-| **1** | 1 | Everything in §3 except the checks, `html.py`, `sarif.py`, `alert.py` and retest. First checks: **A02-HEADERS** and **A10-ERROR-HANDLING**. JSON + Markdown report. Unit tests. `ci.yml`. | A scan of both assets shows the header finding on both, with the portal ranked higher. A second run shows it as `recurring`. An out-of-scope target exits 2. Tests and lint are green. |
+| **1** | 1 | Everything in §3 except the checks, the HTML report, `sarif.py`, `alert.py` and retest. First checks: **A02-HEADERS** and **A10-ERROR-HANDLING**. JSON + Markdown report. Unit tests. `ci.yml`. | A scan of both assets shows the header finding on both, with the portal ranked higher. A second run shows it as `recurring`. An out-of-scope target exits 2. Tests and lint are green. |
 | **2** | 4 in parallel, each in its own worktree | (a) A01 + A06 + access matrix. (b) A02 rest + A03 + A09 + advisories snapshot. (c) A04 + A07 + A08. (d) A05. Each with unit tests and a ground-truth file. | All checks hit their must-find positives, and the negative controls stay silent. |
 | **3** | 2 in parallel | (e) HTML report, SARIF, exec summary, compliance. (f) retest, alerting, `scan.yml`, state branch, gate, Dependabot. | Gate exit codes are tested. Retest resolves identities fresh. |
 | **4** | 1 | README, DESIGN.md, rules of engagement, lifecycle demo, committed sample report. | Fresh clone → `docker compose up` → scan works from the README alone. |
