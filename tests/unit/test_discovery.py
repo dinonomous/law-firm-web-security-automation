@@ -36,7 +36,7 @@ def _handler(request: httpx.Request) -> httpx.Response:
     return httpx.Response(200, content=SHELL)
 
 
-def _surface(make_asset: Callable[..., Asset]) -> tuple[httpx.Client, object]:
+def _surface(make_asset: Callable[..., Asset]) -> tuple[httpx.Client, Surface]:
     client = http.client(
         make_asset(), active=False, run_id="r", transport=httpx.MockTransport(_handler)
     )
@@ -54,7 +54,7 @@ def test_mine_routes_quoted_and_template_literals() -> None:
 
 def test_discover_routes_and_prefix_baselines(make_asset: Callable[..., Asset]) -> None:
     _, surface = _surface(make_asset)
-    assert surface.routes == (  # type: ignore[attr-defined]
+    assert surface.routes == (
         "/about.html",
         "/api/Challenges",
         "/api/Products",
@@ -63,15 +63,18 @@ def test_discover_routes_and_prefix_baselines(make_asset: Callable[..., Asset]) 
         "/rest/basket/{param}/checkout",
         "/rest/products/search",
     )
-    assert sorted(surface.not_found) == ["/", "/api/", "/assets/", "/rest/"]  # type: ignore[attr-defined]
-    assert surface.not_found["/api/"].status == 500  # type: ignore[attr-defined]
-    assert surface.not_found["/api/"].digest is not None  # type: ignore[attr-defined]
+    assert sorted(surface.not_found) == ["/", "/api/", "/assets/", "/rest/"]
+    assert surface.not_found["/api/"].status == 500
+    assert surface.not_found["/api/"].digest is not None
 
 
 def test_is_not_found_per_prefix(make_asset: Callable[..., Asset]) -> None:
     client, surface = _surface(make_asset)
     notes: list[str] = []
-    nf = lambda path: is_not_found(surface, client.get(path), notes)  # type: ignore[arg-type]  # noqa: E731
+
+    def nf(path: str) -> bool:
+        return is_not_found(surface, client.get(path), notes)
+
     assert nf("/.git/HEAD")  # SPA shell under /
     assert nf("/a")  # short path must not strip "/a" out of "/assets" in the shell
     assert nf("/api/no-such-route")  # echoed path stripped
@@ -84,7 +87,7 @@ def test_is_not_found_per_prefix(make_asset: Callable[..., Asset]) -> None:
 
 def test_unknown_prefix_falls_back_to_root(make_asset: Callable[..., Asset]) -> None:
     client, surface = _surface(make_asset)
-    assert is_not_found(surface, client.get("/ftp/x"), [])  # type: ignore[arg-type]
+    assert is_not_found(surface, client.get("/ftp/x"), [])
 
 
 def test_unstable_baseline_is_noted_once(make_asset: Callable[..., Asset]) -> None:

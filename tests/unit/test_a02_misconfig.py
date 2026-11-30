@@ -24,9 +24,8 @@ from sentinel.registry import Context
 from sentinel.score import cvss
 
 
-def _response(status: int = 200, text: str = "", **headers: str) -> httpx.Response:
-    request = httpx.Request("GET", "http://x.test/api/x")
-    return httpx.Response(status, text=text, headers=headers, request=request)
+def _response(headers: dict[str, str]) -> httpx.Response:
+    return httpx.Response(200, headers=headers, request=httpx.Request("GET", "http://x.test/api/x"))
 
 
 @pytest.mark.parametrize(
@@ -49,7 +48,7 @@ def _response(status: int = 200, text: str = "", **headers: str) -> httpx.Respon
     ],
 )
 def test_header_oracle(header: str, headers: dict[str, str], fires: bool) -> None:
-    assert (header_weak([_response(**headers)], {"header": header}) is not None) is fires
+    assert (header_weak([_response(headers)], {"header": header}) is not None) is fires
 
 
 def test_headers_one_finding_per_header_and_hsts_note(make_context: Callable[..., Context]) -> None:

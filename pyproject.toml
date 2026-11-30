@@ -36,6 +36,7 @@ select = ["E", "F", "W", "I", "S", "B", "UP", "SIM", "PTH", "RUF"]
 
 [tool.mypy]
 strict = true
+files = ["src", "tests", "scripts"]
 python_version = "3.12"
 
 [[tool.mypy.overrides]]

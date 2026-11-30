@@ -1,14 +1,28 @@
 from collections.abc import Callable, Iterator, Sequence
+from typing import TypedDict
 
 import httpx
 import pytest
 
 from sentinel import registry
 from sentinel.registry import Candidate, Context, Location, check, load_checks, run
-from sentinel.verify import ORACLES, Recipe, Request
+from sentinel.verify import ORACLES, Confidence, Recipe, Request
 
 VECTOR = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
-META = {
+
+
+class Meta(TypedDict):
+    owasp: str
+    cwe: str
+    wstg: str
+    cvss_vector: str
+    max_confidence: Confidence
+    title: str
+    impact: str
+    remediation: str
+
+
+META: Meta = {
     "owasp": "A00",
     "cwe": "CWE-0",
     "wstg": "WSTG-X",
@@ -38,30 +52,30 @@ def _candidate(route: str, vector: str | None = None) -> Candidate:
 
 
 def test_runner_applicability_coverage_and_confidence(ctx: Context) -> None:
-    @check(id="T-SAFE", mode="safe", **META)  # type: ignore[arg-type]
+    @check(id="T-SAFE", mode="safe", **META)
     def safe(c: Context) -> Iterator[Candidate]:
         c.notes.append("a note")
         yield _candidate("/a")
         yield _candidate("/b")
 
-    @check(id="T-ACTIVE", mode="active", **META)  # type: ignore[arg-type]
+    @check(id="T-ACTIVE", mode="active", **META)
     def active(c: Context) -> Iterator[Candidate]:
         yield _candidate("/never")
 
-    @check(id="T-PROFILE", mode="safe", profile="other-app", **META)  # type: ignore[arg-type]
+    @check(id="T-PROFILE", mode="safe", profile="other-app", **META)
     def profiled(c: Context) -> Iterator[Candidate]:
         yield _candidate("/never")
 
-    @check(id="T-ADMIN", mode="safe", requires=("admin",), **META)  # type: ignore[arg-type]
+    @check(id="T-ADMIN", mode="safe", requires=("admin",), **META)
     def admin_only(c: Context) -> Iterator[Candidate]:
         yield _candidate("/never")
 
-    @check(id="T-BOOM", mode="safe", **META)  # type: ignore[arg-type]
+    @check(id="T-BOOM", mode="safe", **META)
     def boom(c: Context) -> Iterator[Candidate]:
         raise RuntimeError("token=eyJabc.eyJdef.ghi leaked in an error")
         yield
 
-    @check(id="T-UNSELECTED", mode="safe", **META)  # type: ignore[arg-type]
+    @check(id="T-UNSELECTED", mode="safe", **META)
     def unselected(c: Context) -> Iterator[Candidate]:
         yield _candidate("/never")
 
@@ -89,7 +103,7 @@ def test_runner_applicability_coverage_and_confidence(ctx: Context) -> None:
 def test_bad_vector_rejected_at_registration(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(registry, "CHECKS", {})
     with pytest.raises(Exception, match="CVSS"):
-        check(id="T-BAD", mode="safe", **META | {"cvss_vector": "CVSS:4.0/AV:Q"})  # type: ignore[arg-type]
+        check(id="T-BAD", mode="safe", **META | {"cvss_vector": "CVSS:4.0/AV:Q"})
 
 
 def test_check_modules_auto_discovered() -> None:
@@ -100,7 +114,7 @@ LOW = "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N"
 
 
 def test_candidate_vector_overrides_check_default(ctx: Context) -> None:
-    @check(id="T-VECTORS", mode="safe", **META)  # type: ignore[arg-type]
+    @check(id="T-VECTORS", mode="safe", **META)
     def vectors(c: Context) -> Iterator[Candidate]:
         yield _candidate("/a", LOW)
         yield _candidate("/b")
@@ -110,7 +124,7 @@ def test_candidate_vector_overrides_check_default(ctx: Context) -> None:
 
 
 def test_malformed_candidate_vector_errors_only_that_check(ctx: Context) -> None:
-    @check(id="T-BAD-OVERRIDE", mode="safe", **META)  # type: ignore[arg-type]
+    @check(id="T-BAD-OVERRIDE", mode="safe", **META)
     def bad(c: Context) -> Iterator[Candidate]:
         yield _candidate("/a", "CVSS:4.0/AV:Q")
 

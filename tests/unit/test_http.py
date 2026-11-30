@@ -52,7 +52,12 @@ def test_redirect_to_out_of_scope_host_is_never_sent(make_asset: Callable[..., A
 
 def test_absolute_out_of_scope_url_refused(make_asset: Callable[..., Asset]) -> None:
     seen: list[httpx.Request] = []
-    client = _client(make_asset(), lambda r: seen.append(r) or httpx.Response(200))
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200)
+
+    client = _client(make_asset(), handler)
     for url in ("http://portal.test:8443/", "http://portal.test@evil.example/"):
         with pytest.raises(OutOfScope):
             client.get(url)

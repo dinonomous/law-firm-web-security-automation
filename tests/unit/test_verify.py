@@ -6,7 +6,16 @@ import pytest
 from sentinel import http
 from sentinel.config import Asset
 from sentinel.identities import Identity
-from sentinel.verify import Recipe, Request, confidence, execute, oracle, replay, resolve
+from sentinel.verify import (
+    Confidence,
+    Recipe,
+    Request,
+    confidence,
+    execute,
+    oracle,
+    replay,
+    resolve,
+)
 
 IDENTITIES = {
     "anonymous": Identity("anonymous"),
@@ -25,8 +34,8 @@ IDENTITIES = {
         (False, "tentative", "tentative"),
     ],
 )
-def test_confidence(reproduced: bool, cap: str, expected: str) -> None:
-    assert confidence(reproduced, cap) == expected  # type: ignore[arg-type]
+def test_confidence(reproduced: bool, cap: Confidence, expected: Confidence) -> None:
+    assert confidence(reproduced, cap) == expected
 
 
 def test_placeholders_resolved_at_replay_time() -> None:

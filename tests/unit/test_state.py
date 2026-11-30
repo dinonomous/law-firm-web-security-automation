@@ -7,9 +7,10 @@ import pytest
 
 from sentinel.evidence import Exchange
 from sentinel.registry import Location
-from sentinel.report import Finding, Retest
+from sentinel.report import Finding, Lifecycle, Retest
 from sentinel.score import Priority
 from sentinel.state import State, StateError, diff, fingerprint, gate, load, save
+from sentinel.verify import Outcome
 
 T0, T1 = "2026-11-01T00:00:00+00:00", "2026-11-02T00:00:00+00:00"
 LOC = Location(method="GET", route="/", parameter="content-security-policy")
@@ -17,8 +18,8 @@ FP = fingerprint("A02-HEADERS", "client-portal", LOC)
 FindingFactory = Callable[..., Finding]
 
 
-def _retest(outcome: str | None) -> dict[str, Retest]:
-    return {} if outcome is None else {FP: Retest(outcome=outcome, at=T1, reason="why")}  # type: ignore[arg-type]
+def _retest(outcome: Outcome | None) -> dict[str, Retest]:
+    return {} if outcome is None else {FP: Retest(outcome=outcome, at=T1, reason="why")}
 
 
 @pytest.mark.parametrize(
@@ -46,10 +47,10 @@ def _retest(outcome: str | None) -> dict[str, Retest]:
     ],
 )
 def test_lifecycle_transitions(
-    prior_status: str | None,
+    prior_status: Lifecycle | None,
     seen: bool,
-    replay: str | None,
-    expected: str,
+    replay: Outcome | None,
+    expected: Lifecycle,
     bucket: str | None,
     make_finding: FindingFactory,
 ) -> None:
