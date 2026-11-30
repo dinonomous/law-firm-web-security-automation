@@ -14,3 +14,4 @@ node_modules/
 .sentinel/
 .mypy_cache/
 .ruff_cache/
+.claude/worktrees/

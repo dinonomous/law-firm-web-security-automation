@@ -12,7 +12,7 @@ BODY_LIMIT = 2048
 
 # Every repeat is bounded: unbounded classes go quadratic on 200 KB runs of word characters.
 _SENSITIVE_NAME = (
-    r"[\w-]{0,32}(?:pass|pwd|secret|token|answer|api[_-]?key|credential|totp)[\w-]{0,32}"
+    r"[\w-]{0,32}(?:pass|pwd|secret|token|answer|api[_-]?key|credential|totp|hash)[\w-]{0,32}"
 )
 _PATTERNS = (
     (
