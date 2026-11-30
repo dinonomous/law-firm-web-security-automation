@@ -9,8 +9,8 @@ Logs are read with `docker` via subprocess and LIST arguments (never a shell). T
 `log_source` is its compose service name; the container is resolved by its compose-service
 label so this works regardless of the working directory (a plain `docker compose logs` depends
 on the compose project of the current directory). No docker or no matching container means the
-logging posture could not be observed, so the check raises and the run records it as errored
-(coverage untouched) rather than inventing a finding.
+logging posture could not be observed, so the check raises LogAccessError and the run records it
+as skipped (prior findings keep their status) rather than inventing a finding.
 """
 
 import json
@@ -34,8 +34,6 @@ SUFFIX = {"injection": "inj", "access-denial": "den", "auth-failure": "auth"}
 
 class LogAccessError(SkipCheck):
     """No way to read the asset's logs: a skip, not a finding and not a scan error."""
-
-    """The asset's logs could not be read, so its logging posture was not observed."""
 
 
 def _run(args: list[str], timeout: float) -> str:
