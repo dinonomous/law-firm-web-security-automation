@@ -70,8 +70,9 @@ cp .env.example .env
   `<PREFIX>` is the asset's `credentials_env` (e.g. `JS`).
 - **Admin (optional):** `JS_ADMIN_EMAIL` / `JS_ADMIN_PASSWORD` give a vertical-privilege baseline.
   No check *requires* admin, so the scan runs fully without it; the admin identity is reported
-  `unavailable` and the access-matrix check simply has no admin role to compare against. Use a
-  dedicated test account, never a personal one.
+  `unavailable`. The access-matrix check still finds vertical escalation without it (it fires when
+  a *customer* reaches an admin-only endpoint); admin only adds a logged-in baseline for the
+  negative-control routes. Use a dedicated test account, never a personal one.
 - The portal's **vendor-default admin** (`admin@juice-sh.op`) is listed by name in `scope.toml`
   for the A02-DEFAULT-CREDS check. Its password is a public Juice Shop default built into the
   check, not stored in config.
@@ -102,7 +103,8 @@ uv run sentinel retest                      # replay only the open findings' rec
 | `--out <dir>` | `reports` | Where `report.{json,md,html,sarif}` and `alerts.json` are written. |
 
 **`retest`** provisions fresh identities and replays only the stored recipes of currently-open
-findings — no discovery, no new checks. It has no `--checks` flag and no CI gate (always exits 0).
+findings — no discovery, no new checks. It has no `--checks` flag and no CI gate, so it never exits
+1 (it still exits 2 on a config/scope/authorization error, like `scan`).
 Run it with the **same `--mode`** as the scan that found the issues: a finding from an active-mode
 write check cannot be replayed in safe mode (the write is refused), so it comes back
 `not-retested`.
@@ -125,12 +127,12 @@ One pipeline, run per asset, with a single HTTP client that every request (redir
 passes through:
 
 ```
-scope guard  ->  http client  ->  identities  ->  discovery  ->  checks  ->  verify
-   |                |                 |              |              |           |
- scheme/host/     rate limit,      log in by     routes +       @check      replay the
- port allowlist;  method policy,   role; opt-in   per-prefix    oracles     recipe again;
- authorization    request budget,  self-register  not-found     yield       confidence cap
- present + valid  run headers                      baseline      candidates
+scope guard  ->  http client  ->  discovery  ->  identities  ->  checks  ->  verify
+   |                |               |              |               |           |
+ scheme/host/     rate limit,     routes +       log in by      @check      replay the
+ port allowlist;  method policy,  per-prefix     role; opt-in   oracles     recipe again;
+ authorization    request budget, not-found      self-register  yield       confidence cap
+ present + valid  run headers     baseline                      candidates
                                                                      |
                            score  ->  lifecycle  ->  report / alert / gate
                              |            |              |
@@ -139,6 +141,10 @@ scope guard  ->  http client  ->  identities  ->  discovery  ->  checks  ->  ver
                       -> priority band new/recurring/ exec summary;
                                        fixed/reopened one alert per run
 ```
+
+(Per asset, `cli._scan_asset` discovers the attack surface first, then provisions identities,
+runs the checks, and replays any prior open finding this run did not observe before the lifecycle
+diff decides what is fixed.)
 
 Key modules (`src/sentinel/`):
 
@@ -155,8 +161,8 @@ Key modules (`src/sentinel/`):
 | `verify.py` | Replay recipes, oracles, and confidence (independent reproduction). |
 | `score.py` | CVSS 4.0 -> severity; asset factors -> priority band. |
 | `state.py` | Fingerprint, lifecycle diff, replay bookkeeping, `state.json`. |
-| `report.py` | The normalized finding schema, canonical JSON, Markdown, exec summary. |
-| `html.py` / `sarif.py` | Single-file no-JS HTML report; SARIF 2.1.0. |
+| `report.py` | The normalized finding schema, canonical JSON, Markdown, single-file no-JS HTML, and the shared exec summary. |
+| `sarif.py` | SARIF 2.1.0 output for GitHub code scanning. |
 | `alert.py` | Anti-fatigue filter + webhook (stub by default). |
 | `checks/a01_*.py … a10_*.py` | One module per OWASP 2025 category; auto-discovered. |
 
@@ -228,8 +234,9 @@ anonymous.
 - **Severity** is the CVSS 4.0 qualitative rating of the check's vector.
 - **Priority** = `CVSS 4.0 base score x criticality factor x data-sensitivity factor`, all from
   `scope.toml` (criticality high 1.0 / med 0.85 / low 0.7; sensitivity privileged 1.0 / internal
-  0.9 / public 0.8). Bands: P1 >= 8.0, P2 >= 6.0, P3 >= 3.5, P4 below. The same header finding is
-  P3 (5.3) on the portal but P4 (1.3) on the marketing site. The report prints every factor, and
+  0.9 / public 0.8). Bands: P1 >= 8.0, P2 >= 6.0, P3 >= 3.5, P4 below. The same missing-CSP finding
+  (CVSS 5.3) is P3 (5.3 = 5.3 x 1.0 x 1.0) on the portal but P4 (3.0 = 5.3 x 0.7 x 0.8) on the
+  marketing site. The report prints every factor, and
   the CI gate uses **severity**, not priority, so a Critical on the marketing site still fails the
   build even though it ranks low. This is the "business context, not CVSS alone" requirement.
 
@@ -317,12 +324,14 @@ active scans and drives the lifecycle honestly with one marketing-site security 
 4. Revert the header, reload.
 5. **Run 3** — the check observes it again: `reopened`.
 
-`report.{md,html,json,sarif}` are from run 3 (showing new portal findings + the reopened header +
-recurring). `run2-report.md` is kept because `fixed` only appears in run 2 (and the console prints
-only the fixed *count*, not which finding). `lifecycle-demo.txt` is the full three-run console
-transcript — the honest proof that fixed and reopened actually happened.
+`report.{md,html,json,sarif}` are from run 3 (the reopened header finding + 38 recurring). No
+single report can show all three states at once: `new` is only in run 1 and `fixed` only in run 2,
+so `run2-report.md` is kept for the `fixed` transition (the console prints only the fixed *count*,
+not which finding) and `lifecycle-demo.txt` is the full three-run console transcript — the honest
+proof that new, fixed and reopened all happened.
 
-Run it yourself (lab must be up; leaves the repo clean):
+Run it yourself (lab must be up). It restores `nginx.conf` on exit and regenerates
+`docs/sample-report/` with fresh run ids, so expect a diff there afterwards:
 
 ```bash
 bash scripts/lifecycle_demo.sh
@@ -336,19 +345,21 @@ Honest about what this build does and does not do (the report also prints a per-
 section):
 
 - **Not every weakness exists on this target.** A05-XSS-REFLECT and A05-SSTI **run** on the portal
-  but find nothing — Juice Shop encodes the reflected path, and no server-rendered template sink is
-  reachable over plain HTTP. These are "ran, nothing present here", not "untested".
+  but find nothing on this target: no query-parameter marker comes back unescaped in an HTML
+  response, and no template expression in the profile username is evaluated. These are "ran,
+  nothing present here", not "untested".
 - **A04 is passive-only.** The token check analyzes the issued JWT (algorithm, expiry,
   secret-bearing claims); it does not tamper with or forge tokens.
-- **A03 reads only URL-parsable component versions** from script tags, bundle constants and banners,
-  matched against an in-repo advisory snapshot. Runtime-only or back-end library versions are not
-  probed, and nothing is fetched from the internet.
+- **A03 reads only URL-parsable component versions.** It parses library name + version out of
+  `<script>`/`<link>` URL *text* (CDN `/libs/<name>/<ver>/` paths, npm-style `<name>@<ver>`, or a
+  versioned filename), matched against an in-repo advisory snapshot. The URL is never fetched;
+  runtime-only or back-end library versions are not probed.
 - **A06-CAPTCHA-REPLAY and A09-LOG-SIGNAL are re-judged only by a fresh scan**, never by `retest`:
   the CAPTCHA recipe bakes in a one-time answer, and the log-signal oracle reads outside the HTTP
   exchange. `sentinel retest` reports them `not-retested`.
 - **A02-DEFAULT-CREDS stores a public vendor-default password** (Juice Shop's `admin123` et al.) in
   the replay recipe body, which is **not** redacted (it is a published default, not a firm secret).
-  It therefore appears in `state.json` and `report.json`. For a real engagement, drop
+  It therefore appears in `state.json`, `report.json` and `report.html`. For a real engagement, drop
   `default_accounts` from the asset or treat those reports as sensitive. This is the one place a
   credential value reaches a report by design, and it is called out here deliberately.
 - **A09 needs Docker.** It reads the target's container logs via `docker` (list-arg subprocess, no

@@ -5,8 +5,8 @@ inside a law firm without disrupting attorneys.
 
 ## Dependencies (why each one)
 
-Six libraries, each earning its place; everything else is stdlib (`tomllib`, `hashlib`,
-`subprocess`, `argparse`, `secrets`):
+Four runtime libraries plus three dev tools, each earning its place; everything else is stdlib
+(`tomllib`, `hashlib`, `subprocess`, `argparse`, `secrets`):
 
 - **httpx** — one sync client with request/response event hooks, which is how the scope guard and
   rate limiter sit on *every* request. Sync keeps the oracles readable; throughput is not a goal.
