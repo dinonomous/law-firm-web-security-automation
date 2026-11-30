@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from sentinel import score
 from sentinel.config import Asset, load
+from sentinel.findings import score
 
 SCORING = load(Path(__file__).parents[2] / "config" / "scope.toml", date(2026, 1, 1)).scoring
 

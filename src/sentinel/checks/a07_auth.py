@@ -12,9 +12,9 @@ from collections.abc import Iterator, Mapping, Sequence
 import httpx
 
 from sentinel.checks.a04_crypto import bearer_token, decode_jwt
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
-from sentinel.verify import Recipe, Request, attempt, execute, oracle
+from sentinel.engine.registry import Candidate, Context, Location, check
+from sentinel.engine.verify import Recipe, Request, attempt, execute, oracle
+from sentinel.safety.http import evidence_of
 
 JSON = "application/json"
 # Throwaway literals, safe to persist in a replay recipe (never a scanner session credential).

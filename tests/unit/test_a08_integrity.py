@@ -9,8 +9,8 @@ from sentinel.checks.a08_integrity import (
     upload,
     upload_unvalidated,
 )
-from sentinel.identities import Identity
-from sentinel.registry import Context
+from sentinel.engine.identities import Identity
+from sentinel.engine.registry import Context
 
 _IDENTITIES = {"anonymous": Identity("anonymous"), "customer_a": Identity("customer_a", token="t")}
 

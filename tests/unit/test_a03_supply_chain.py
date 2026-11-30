@@ -9,7 +9,7 @@ from sentinel.checks.a03_supply_chain import (
     supply_chain,
     vulnerable_component,
 )
-from sentinel.registry import Context
+from sentinel.engine.registry import Context
 
 JQUERY = (
     '<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>'

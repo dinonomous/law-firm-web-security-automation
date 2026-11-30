@@ -7,8 +7,9 @@ from typing import cast
 
 import httpx
 
-from sentinel import __version__, evidence, scope
+from sentinel import __version__
 from sentinel.config import Asset
+from sentinel.safety import evidence, scope
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 TIMEOUT = httpx.Timeout(10.0)

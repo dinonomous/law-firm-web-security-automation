@@ -5,10 +5,10 @@ from collections.abc import Iterator, Mapping, Sequence
 
 import httpx
 
-from sentinel.discovery import prefix_of
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
-from sentinel.verify import Recipe, Request, attempt, oracle
+from sentinel.engine.discovery import prefix_of
+from sentinel.engine.registry import Candidate, Context, Location, check
+from sentinel.engine.verify import Recipe, Request, attempt, oracle
+from sentinel.safety.http import evidence_of
 
 JSON = "application/json"
 # Malformed JSON, wrong types, and a value bigger than common body-size limits.

@@ -22,9 +22,9 @@ from collections.abc import Iterator, Mapping, Sequence
 
 import httpx
 
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
-from sentinel.verify import Recipe, Request, attempt, oracle
+from sentinel.engine.registry import Candidate, Context, Location, check
+from sentinel.engine.verify import Recipe, Request, attempt, oracle
+from sentinel.safety.http import evidence_of
 
 # Negative quantity -> negative price: a client can manipulate the order total. Integrity high.
 NEGATIVE_QTY = "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"  # 7.1 High

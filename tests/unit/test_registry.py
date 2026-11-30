@@ -4,9 +4,9 @@ from typing import TypedDict
 import httpx
 import pytest
 
-from sentinel import registry
-from sentinel.registry import Candidate, Context, Location, check, load_checks, run
-from sentinel.verify import ORACLES, Confidence, Recipe, Request
+from sentinel.engine import registry
+from sentinel.engine.registry import Candidate, Context, Location, check, load_checks, run
+from sentinel.engine.verify import ORACLES, Confidence, Recipe, Request
 
 VECTOR = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
 

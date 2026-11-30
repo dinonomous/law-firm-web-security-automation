@@ -3,9 +3,16 @@ from urllib.parse import quote
 
 import httpx
 
-from sentinel import http
 from sentinel.config import Asset
-from sentinel.discovery import Baseline, Surface, discover, is_not_found, mine_routes, prefix_of
+from sentinel.engine.discovery import (
+    Baseline,
+    Surface,
+    discover,
+    is_not_found,
+    mine_routes,
+    prefix_of,
+)
+from sentinel.safety import http
 
 SHELL = b"<html><script src='main.js'></script><link href='/assets/app.css'>" + (
     b'<a href="/about.html">About</a><a href="https://fonts.example/x">font</a>'

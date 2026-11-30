@@ -12,9 +12,9 @@ from typing import Any
 
 import httpx
 
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
-from sentinel.verify import Recipe, Request, attempt, execute, oracle
+from sentinel.engine.registry import Candidate, Context, Location, check
+from sentinel.engine.verify import Recipe, Request, attempt, execute, oracle
+from sentinel.safety.http import evidence_of
 
 # Field-name fragments that denote a stored secret, aligned with evidence._SENSITIVE_NAME.
 _SECRET_NAMES = (

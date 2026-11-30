@@ -19,10 +19,10 @@ import jinja2
 from pydantic import BaseModel
 
 from sentinel.config import Asset, Scoring
-from sentinel.evidence import Exchange
-from sentinel.registry import Coverage, Location
-from sentinel.score import URGENT, Priority, Severity
-from sentinel.verify import RANK, Confidence, Outcome, Recipe
+from sentinel.safety.evidence import Exchange
+from sentinel.engine.registry import Coverage, Location
+from sentinel.findings.score import URGENT, Priority, Severity
+from sentinel.engine.verify import RANK, Confidence, Outcome, Recipe
 
 Lifecycle = Literal["new", "recurring", "fixed", "reopened"]
 

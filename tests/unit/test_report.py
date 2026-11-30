@@ -9,9 +9,9 @@ from typing import Any
 import pytest
 
 from sentinel.config import load
-from sentinel.evidence import Exchange
-from sentinel.registry import Coverage, Location, load_checks
-from sentinel.report import (
+from sentinel.engine.registry import Coverage, Location, load_checks
+from sentinel.findings.score import Priority
+from sentinel.output.report import (
     Cvss,
     Finding,
     Report,
@@ -25,7 +25,7 @@ from sentinel.report import (
     summarize,
     write,
 )
-from sentinel.score import Priority
+from sentinel.safety.evidence import Exchange
 
 SCHEMA = Path(__file__).parents[2] / "schemas" / "finding.schema.json"
 

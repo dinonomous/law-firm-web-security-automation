@@ -6,7 +6,7 @@ import time
 import httpx
 import pytest
 
-from sentinel.evidence import BODY_LIMIT, capture, log_filter, redact
+from sentinel.safety.evidence import BODY_LIMIT, capture, log_filter, redact
 
 JWT = (
     "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9."

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from sentinel.report import Finding, Report, is_open
+from sentinel.output.report import Finding, Report, is_open
 
 SCOPE_FILE = "config/scope.toml"
 _LEVEL = {"Critical": "error", "High": "error", "Medium": "warning"}

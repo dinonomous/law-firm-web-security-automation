@@ -11,22 +11,11 @@ from pathlib import Path
 
 import httpx
 
-from sentinel import (
-    __version__,
-    alert,
-    config,
-    discovery,
-    evidence,
-    http,
-    identities,
-    registry,
-    report,
-    sarif,
-    scope,
-    score,
-    state,
-    verify,
-)
+from sentinel import __version__, config
+from sentinel.engine import discovery, identities, registry, verify
+from sentinel.findings import score, state
+from sentinel.output import alert, report, sarif
+from sentinel.safety import evidence, http, scope
 
 EXIT_OK, EXIT_GATE, EXIT_REFUSED = 0, 1, 2
 

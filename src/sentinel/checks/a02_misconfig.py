@@ -6,10 +6,10 @@ from collections.abc import Iterator, Mapping, Sequence
 
 import httpx
 
-from sentinel.discovery import is_not_found
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
-from sentinel.verify import Recipe, Request, execute, oracle
+from sentinel.engine.discovery import is_not_found
+from sentinel.engine.registry import Candidate, Context, Location, check
+from sentinel.engine.verify import Recipe, Request, execute, oracle
+from sentinel.safety.http import evidence_of
 
 HSTS = "strict-transport-security"
 MEDIUM = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"  # 5.3

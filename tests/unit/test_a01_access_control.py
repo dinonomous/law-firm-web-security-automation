@@ -15,8 +15,8 @@ from sentinel.checks.a01_access_control import (
     mass_assign,
     mass_assignment,
 )
-from sentinel.identities import Identity
-from sentinel.registry import Context
+from sentinel.engine.identities import Identity
+from sentinel.engine.registry import Context
 
 
 def _resp(

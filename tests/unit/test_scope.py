@@ -1,6 +1,6 @@
 import pytest
 
-from sentinel.scope import OutOfScope, origin, require
+from sentinel.safety.scope import OutOfScope, origin, require
 
 ALLOWED = {("http", "localhost", 3000)}
 

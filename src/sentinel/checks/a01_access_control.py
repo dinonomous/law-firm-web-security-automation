@@ -25,9 +25,9 @@ from pathlib import Path
 import httpx
 from pydantic import BaseModel
 
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
-from sentinel.verify import Recipe, Request, attempt, oracle
+from sentinel.engine.registry import Candidate, Context, Location, check
+from sentinel.engine.verify import Recipe, Request, attempt, oracle
+from sentinel.safety.http import evidence_of
 
 # Broken function-level authorization: a low-privilege account reads an admin-only
 # resource (password hashes, every user's record). VC:H, needs a customer account (PR:L).

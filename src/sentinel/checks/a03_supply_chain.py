@@ -15,9 +15,9 @@ from typing import TypedDict
 
 import httpx
 
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
-from sentinel.verify import Recipe, Request, execute, oracle
+from sentinel.engine.registry import Candidate, Context, Location, check
+from sentinel.engine.verify import Recipe, Request, execute, oracle
+from sentinel.safety.http import evidence_of
 
 LOW = "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"  # 2.1
 

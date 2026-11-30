@@ -3,9 +3,9 @@ from collections.abc import Callable
 
 import httpx
 
-from sentinel import http
 from sentinel.config import Asset
-from sentinel.identities import Identity, auth_headers, provision
+from sentinel.engine.identities import Identity, auth_headers, provision
+from sentinel.safety import http
 
 
 def _juice_shop(fail_register: bool = False) -> tuple[httpx.MockTransport, list[dict[str, str]]]:

@@ -13,15 +13,15 @@ from typing import Any
 import httpx
 import pytest
 
-from sentinel import http
 from sentinel.config import Asset, Authorization
-from sentinel.discovery import Baseline, Surface
-from sentinel.identities import Identity
-from sentinel.registry import Context, Location
-from sentinel.report import Cvss, Finding
-from sentinel.score import Priority
-from sentinel.state import fingerprint
-from sentinel.verify import Recipe, Request
+from sentinel.engine.discovery import Baseline, Surface
+from sentinel.engine.identities import Identity
+from sentinel.engine.registry import Context, Location
+from sentinel.engine.verify import Recipe, Request
+from sentinel.findings.score import Priority
+from sentinel.findings.state import fingerprint
+from sentinel.output.report import Cvss, Finding
+from sentinel.safety import http
 
 
 @pytest.fixture

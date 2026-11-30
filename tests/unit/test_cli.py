@@ -5,12 +5,12 @@ from pathlib import Path
 import httpx
 import pytest
 
-from sentinel import http
 from sentinel.cli import main
-from sentinel.registry import Location
-from sentinel.report import Finding
-from sentinel.state import State, fingerprint, load, save
-from sentinel.verify import Recipe, Request
+from sentinel.engine.registry import Location
+from sentinel.engine.verify import Recipe, Request
+from sentinel.findings.state import State, fingerprint, load, save
+from sentinel.output.report import Finding
+from sentinel.safety import http
 
 SCOPE = Path(__file__).parents[2] / "config" / "scope.toml"
 

@@ -14,8 +14,8 @@ from sentinel.checks.a07_auth import (
     weak_accepted,
     weak_password,
 )
-from sentinel.identities import Identity
-from sentinel.registry import Context
+from sentinel.engine.identities import Identity
+from sentinel.engine.registry import Context
 
 
 def _jwt(payload: dict[str, object]) -> str:

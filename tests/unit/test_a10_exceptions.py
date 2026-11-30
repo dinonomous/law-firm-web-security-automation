@@ -4,7 +4,7 @@ import httpx
 import pytest
 
 from sentinel.checks.a10_exceptions import error_handling, error_leak
-from sentinel.registry import Context
+from sentinel.engine.registry import Context
 
 JUICE_500 = (
     "<title>Error: Unexpected path: /api/x</title><h1>OWASP Juice Shop (Express ^4.22.1)</h1>"

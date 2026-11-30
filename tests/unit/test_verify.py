@@ -3,10 +3,9 @@ from collections.abc import Callable, Mapping, Sequence
 import httpx
 import pytest
 
-from sentinel import http
 from sentinel.config import Asset
-from sentinel.identities import Identity
-from sentinel.verify import (
+from sentinel.engine.identities import Identity
+from sentinel.engine.verify import (
     Confidence,
     Recipe,
     Request,
@@ -16,6 +15,7 @@ from sentinel.verify import (
     replay,
     resolve,
 )
+from sentinel.safety import http
 
 IDENTITIES = {
     "anonymous": Identity("anonymous"),

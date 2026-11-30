@@ -22,9 +22,9 @@ from datetime import UTC, datetime, timedelta
 
 import httpx
 
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, SkipCheck, check
-from sentinel.verify import Recipe, Request, execute, oracle
+from sentinel.engine.registry import Candidate, Context, Location, SkipCheck, check
+from sentinel.engine.verify import Recipe, Request, execute, oracle
+from sentinel.safety.http import evidence_of
 
 MEDIUM = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N"  # 6.9
 SETTLE_SECONDS = 2.0  # let the container flush its logs before we read them

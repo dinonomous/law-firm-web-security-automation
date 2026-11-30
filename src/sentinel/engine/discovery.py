@@ -9,7 +9,7 @@ from urllib.parse import quote
 
 import httpx
 
-from sentinel import scope
+from sentinel.safety import scope
 
 _LINK = re.compile(r"""(?:href|src)\s*=\s*["']([^"'#]+)""", re.I)
 # Quoted or template-literal strings; group 1 starts at the /api/ or /rest/ segment.

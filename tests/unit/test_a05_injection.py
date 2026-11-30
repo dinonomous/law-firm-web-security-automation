@@ -16,9 +16,9 @@ from sentinel.checks.a05_injection import (
     xss_reflect,
     xss_reflect_check,
 )
-from sentinel.discovery import Baseline, Surface
-from sentinel.identities import Identity
-from sentinel.registry import Context
+from sentinel.engine.discovery import Baseline, Surface
+from sentinel.engine.identities import Identity
+from sentinel.engine.registry import Context
 
 SEARCH = "/rest/products/search"
 

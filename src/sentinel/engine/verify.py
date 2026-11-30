@@ -12,8 +12,8 @@ from typing import Literal
 import httpx
 from pydantic import BaseModel
 
-from sentinel import http, scope
-from sentinel.identities import Identity, auth_headers
+from sentinel.engine.identities import Identity, auth_headers
+from sentinel.safety import http, scope
 
 Confidence = Literal["tentative", "firm", "certain"]
 RANK: dict[Confidence, int] = {"tentative": 0, "firm": 1, "certain": 2}

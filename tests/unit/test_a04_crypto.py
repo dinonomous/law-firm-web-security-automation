@@ -15,9 +15,9 @@ from sentinel.checks.a04_crypto import (
     token_analysis,
     token_weak,
 )
-from sentinel.discovery import Baseline, Surface
-from sentinel.identities import Identity
-from sentinel.registry import Context
+from sentinel.engine.discovery import Baseline, Surface
+from sentinel.engine.identities import Identity
+from sentinel.engine.registry import Context
 
 
 def _jwt(payload: dict[str, object], header: dict[str, object] | None = None) -> str:

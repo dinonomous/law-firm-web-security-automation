@@ -19,9 +19,9 @@ from sentinel.checks.a02_misconfig import (
     version_disclosure,
     version_leak,
 )
-from sentinel.discovery import Baseline, Surface
-from sentinel.registry import Context
-from sentinel.score import cvss
+from sentinel.engine.discovery import Baseline, Surface
+from sentinel.engine.registry import Context
+from sentinel.findings.score import cvss
 
 
 def _response(headers: dict[str, str]) -> httpx.Response:

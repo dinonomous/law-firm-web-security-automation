@@ -6,10 +6,10 @@ from typing import Any
 import httpx
 import pytest
 
-from sentinel.alert import payload, run_link, select, send
-from sentinel.evidence import Exchange
-from sentinel.report import Finding
-from sentinel.score import Priority
+from sentinel.findings.score import Priority
+from sentinel.output.alert import payload, run_link, select, send
+from sentinel.output.report import Finding
+from sentinel.safety.evidence import Exchange
 from tests.unit.test_report import _report
 
 P1 = Priority(score=8.5, band="P1", factors={})

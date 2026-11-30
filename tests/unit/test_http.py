@@ -4,9 +4,9 @@ from collections.abc import Callable
 import httpx
 import pytest
 
-from sentinel import http
 from sentinel.config import Asset
-from sentinel.scope import OutOfScope
+from sentinel.safety import http
+from sentinel.safety.scope import OutOfScope
 
 DESIGNATED = {"/rest/user/login", "/api/Users"}
 

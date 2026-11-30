@@ -9,8 +9,8 @@ from sentinel.checks.a06_insecure_design import (
     negative_qty,
     negative_quantity,
 )
-from sentinel.identities import Identity
-from sentinel.registry import Context
+from sentinel.engine.identities import Identity
+from sentinel.engine.registry import Context
 
 CUSTOMER_A = Identity("customer_a", token="t", attrs={"basket_id": "1"})
 

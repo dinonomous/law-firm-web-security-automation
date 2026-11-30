@@ -4,7 +4,7 @@ import httpx
 import pytest
 
 from sentinel.checks import a09_logging as a09
-from sentinel.registry import Context
+from sentinel.engine.registry import Context
 
 
 def test_log_silence_oracle_positive_and_negative() -> None:

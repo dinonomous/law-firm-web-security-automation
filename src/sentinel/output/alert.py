@@ -15,10 +15,10 @@ from typing import Any
 import httpx
 
 from sentinel.config import Asset
-from sentinel.evidence import redact
-from sentinel.report import Finding, Run
-from sentinel.score import URGENT
-from sentinel.verify import RANK
+from sentinel.safety.evidence import redact
+from sentinel.output.report import Finding, Run
+from sentinel.findings.score import URGENT
+from sentinel.engine.verify import RANK
 
 log = logging.getLogger("sentinel.alert")
 

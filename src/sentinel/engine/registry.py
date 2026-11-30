@@ -10,12 +10,14 @@ from typing import Literal
 import httpx
 from pydantic import BaseModel
 
-from sentinel import checks, evidence, score
+from sentinel import checks
 from sentinel.config import Asset
-from sentinel.discovery import Surface
-from sentinel.evidence import Exchange
-from sentinel.identities import Identity
-from sentinel.verify import Confidence, Recipe, attempt, confidence
+from sentinel.engine.discovery import Surface
+from sentinel.engine.identities import Identity
+from sentinel.engine.verify import Confidence, Recipe, attempt, confidence
+from sentinel.findings import score
+from sentinel.safety import evidence
+from sentinel.safety.evidence import Exchange
 
 Mode = Literal["safe", "active"]
 

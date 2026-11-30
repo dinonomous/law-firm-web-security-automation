@@ -23,9 +23,9 @@ from urllib.parse import quote, urlencode
 
 import httpx
 
-from sentinel.http import evidence_of
-from sentinel.registry import Candidate, Context, Location, check
-from sentinel.verify import Recipe, Request, attempt, execute, oracle
+from sentinel.engine.registry import Candidate, Context, Location, check
+from sentinel.engine.verify import Recipe, Request, attempt, execute, oracle
+from sentinel.safety.http import evidence_of
 
 # Query parameter names worth fuzzing. "q" is the near-universal search term and the only
 # one the row-count oracle needs; keeping the list to one keeps the probe polite.
