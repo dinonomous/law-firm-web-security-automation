@@ -121,30 +121,86 @@ A **baseline run** (no prior state) records state, sends no alerts and always pa
 
 ---
 
+## Terms used
+
+| Term | Meaning here |
+|---|---|
+| **OWASP Top 10** | The Open Worldwide Application Security Project's list of the ten most critical web-app risk categories. We use the 2025 edition (A01–A10) as the checklist of what to test. |
+| **WSTG** | OWASP's Web Security Testing Guide: the procedure each check follows. |
+| **CVSS** | Common Vulnerability Scoring System. Turns a bug's technical traits into a 0–10 severity. We use v4.0 only. |
+| **CWE** | Common Weakness Enumeration: a numbered catalog of bug *types* (CWE-89 = SQL injection). |
+| **CVE** | An ID for one known bug in one specific product version (used by the A03 component check). |
+| **ASVS, SOC 2, ISO 27001** | Security and compliance control frameworks that findings are mapped to. |
+| **SARIF** | A JSON results format that GitHub code scanning displays natively. |
+| **DAST** | Dynamic testing: probing the *running* app over HTTP, as this tool does (vs SAST, reading source). |
+| **IDOR, SQLi, XSS** | Reading another user's object by changing its ID; smuggling SQL into an input; injecting script that runs in a victim's browser. |
+| **Oracle** | The logic in a check that decides whether a response proves the issue. |
+| **Candidate / recipe** | A suspected finding, plus the replayable requests that triggered it. |
+| **Confidence** | `certain` (reproduced on an independent replay), `firm` (seen once, or capped), `tentative` (heuristic). |
+| **Fingerprint** | A stable hash identifying the same finding across runs. |
+
 ## Architecture
 
 One pipeline, run per asset, with a single HTTP client that every request (redirects included)
-passes through:
+passes through. `config/scope.toml` drives both the safety gate and the scoring.
 
-```
-scope guard  ->  http client  ->  discovery  ->  identities  ->  checks  ->  verify
-   |                |               |              |               |           |
- scheme/host/     rate limit,     routes +       log in by      @check      replay the
- port allowlist;  method policy,  per-prefix     role; opt-in   oracles     recipe again;
- authorization    request budget, not-found      self-register  yield       confidence cap
- present + valid  run headers     baseline                      candidates
-                                                                     |
-                           score  ->  lifecycle  ->  report / alert / gate
-                             |            |              |
-                      CVSS 4.0 +       diff vs       JSON (canonical),
-                      asset factors    state.json:   MD, HTML, SARIF;
-                      -> priority band new/recurring/ exec summary;
-                                       fixed/reopened one alert per run
+```mermaid
+flowchart TB
+    cfg[("config/scope.toml<br/>assets · authorization · scoring factors")]
+
+    subgraph engine["1 · Scan engine"]
+        direction LR
+        disc["discovery.py<br/>routes + not-found baseline"] --> ids["identities.py<br/>log in test roles"] --> reg["registry.py + checks/<br/>26 checks, A01–A10"] --> ver["verify.py<br/>replay · confidence"]
+    end
+
+    subgraph gate["2 · Safety gate: every request"]
+        direction LR
+        http["http.py<br/>only HTTP client · rate limit"] --> scope["scope.py<br/>allowlist or refuse"]
+        http --> ev["evidence.py<br/>redact · truncate · hash"]
+    end
+
+    target[("Authorized targets<br/>client-portal :3000 · marketing-site :8080")]
+
+    subgraph track["3 · Scoring and tracking"]
+        direction LR
+        score["score.py<br/>CVSS × criticality × sensitivity"] --> state["state.py<br/>fingerprint · lifecycle"]
+    end
+
+    subgraph out["4 · Outputs"]
+        direction LR
+        rep["report.py + templates/ · sarif.py<br/>JSON · MD · HTML · SARIF"]
+        alert["alert.py<br/>new / reopened / escalated"]
+    end
+
+    cfg --> engine
+    engine -- requests --> gate
+    gate -- in scope only --> target
+    engine -- observations --> track
+    track --> out
 ```
 
-(Per asset, `cli._scan_asset` discovers the attack surface first, then provisions identities,
-runs the checks, and replays any prior open finding this run did not observe before the lifecycle
-diff decides what is fixed.)
+What one scan does, per asset (`cli._scan_asset`):
+
+```mermaid
+flowchart TD
+    start(["sentinel scan"]) --> authz{"Asset in scope.toml with<br/>valid, unexpired authorization?"}
+    authz -- no --> refuse["Refuse: exit 2,<br/>no request sent"]
+    authz -- yes --> disc["Discover routes and<br/>the not-found baseline"]
+    disc --> ids["Log in test identities by role"]
+    ids --> run["Run each check"]
+    run -- "skipped / errored" --> cov["Coverage row only;<br/>prior findings untouched"]
+    run -- "candidate + recipe" --> replay{"Replay the recipe from scratch:<br/>does the oracle fire again?"}
+    replay -- yes --> certain["certain<br/>(up to the check's cap)"]
+    replay -- no --> firm["firm<br/>(single observation)"]
+    certain --> score["Score: CVSS × criticality × sensitivity<br/>→ priority band P1–P4"]
+    firm --> score
+    score --> diff["Fingerprint + diff against state.json"]
+    diff --> retest["Replay prior open findings<br/>this run did not observe"]
+    retest --> report["Write JSON · Markdown · HTML · SARIF"]
+    report --> gatecheck{"New, reopened or escalated<br/>High/Critical at ≥ firm?"}
+    gatecheck -- yes --> fail["One alert + CI fails"]
+    gatecheck -- no --> pass["No alert, CI passes"]
+```
 
 Key modules (`src/sentinel/`):
 
@@ -248,6 +304,22 @@ finding is marked **fixed only when its stored replay recipe runs with fresh ide
 oracle stays silent** — never merely because a scan didn't observe it (discovery can miss a route).
 A skipped or errored check leaves prior findings untouched. `sentinel retest` is the on-demand
 regression pass over open findings.
+
+```mermaid
+stateDiagram-v2
+    [*] --> new: first observed
+    new --> recurring: observed again
+    recurring --> recurring: observed again
+    new --> fixed: not observed and<br/>replay stays silent
+    recurring --> fixed: not observed and<br/>replay stays silent
+    reopened --> fixed: not observed and<br/>replay stays silent
+    fixed --> reopened: observed again
+    reopened --> recurring: observed again
+    note right of recurring
+        Not observed but the replay still fires: stays recurring.
+        No replay possible (check skipped or errored): status unchanged.
+    end note
+```
 
 ### Reporting
 
