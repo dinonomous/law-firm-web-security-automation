@@ -98,6 +98,7 @@ def test_every_check_category_has_compliance_controls() -> None:
 
 
 PORTAL_READ = "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+LOW_READ = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
 NO_READ = "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N"
 
 
@@ -124,14 +125,19 @@ def test_exec_summary_from_data(make_finding: Callable[..., Finding]) -> None:
     rep = _report(findings)
     rep.fixed = [_f(make_finding, "A10-ERROR-HANDLING", "P3", 5.0, lifecycle_status="fixed")]
     s = summarize(rep)
-    assert s.posture.startswith("Action needed: 5 open findings across 2 of 2 assets, 2 P1, 1 P2")
+    assert s.posture == (
+        "Action needed: 5 open findings across 2 of 2 assets, 2 P1, 1 P2. "
+        "Most urgent: t on client-portal."
+    )
     # Top 3 distinct checks, in priority order, from each check's impact sentence.
     assert [r.split("]")[0] for r in s.risks] == ["[A01-IDOR", "[A02-HEADERS", "[A05-SQLI-BOOL"]
     assert "impact of A01-IDOR" in s.risks[0]
     assert s.privileged.startswith("Yes. 1 confirmed finding on client-portal")
     assert s.trend == "Since the last run: 4 new, 1 reopened, 1 fixed, 0 unchanged, 1 escalated."
-    assert s.priorities[0].startswith("P1: t on client-portal (2 locations); owner: ")
-    assert s.priorities[1].startswith("P2: Missing or weak security header on client-portal")
+    # One line per band and asset, with the owner, each check title once.
+    assert s.priorities[0] == "P1 on client-portal (owner: " + rep.assets[0].owner + "): t"
+    assert s.priorities[1].startswith("P2 on client-portal")
+    assert s.priorities[1].endswith("): Missing or weak security header")
     assert len(s.priorities) == 2
 
 
@@ -146,6 +152,8 @@ def test_exec_summary_from_data(make_finding: Callable[..., Finding]) -> None:
             "1 weaken",
             "This is the baseline",
         ),
+        # A low confidentiality impact (a banner, a header) is not exposure of client data.
+        ([("P2", LOW_READ)], False, "Action needed", "No confirmed", "Since"),
         # Tentative never counts as exposure.
         ([("P1", PORTAL_READ, "tentative")], False, "Action needed", "No confirmed", "Since"),
     ],

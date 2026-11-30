@@ -117,14 +117,15 @@ def is_open(report: Report) -> list[Finding]:
 
 def exposes_data(finding: Finding, assets: Mapping[str, Asset]) -> bool:
     """The privileged-data rule the exec summary states: a finding at Firm or above on a
-    privileged asset whose CVSS vector has a confidentiality impact (VC or SC not None)."""
+    privileged asset whose CVSS vector rates confidentiality impact High (VC:H or SC:H).
+    Low-impact reads (a header, a version banner) would make every portal finding "exposure"."""
     asset = assets.get(finding.asset)
     metrics = finding.cvss.vector.split("/")
     return (
         asset is not None
         and asset.data_sensitivity == "privileged"
         and RANK[finding.confidence] >= RANK["firm"]
-        and any(m in metrics for m in ("VC:H", "VC:L", "SC:H", "SC:L"))
+        and any(m in metrics for m in ("VC:H", "SC:H"))
     )
 
 
@@ -158,7 +159,7 @@ def summarize(report: Report) -> Summary:
             f"{_plural(len(findings), 'open finding')} across "
             f"{len({f.asset for f in findings})} of {_plural(len(assets), 'asset')}, "
             + ", ".join(f"{bands[b]} {b}" for b in URGENT)
-            + f"; the most urgent is {title[top.check_id].lower()} on {top.asset}."
+            + f". Most urgent: {title[top.check_id]} on {top.asset}."
         )
     risks: list[str] = []
     for f in findings:
@@ -195,16 +196,18 @@ def summarize(report: Report) -> Summary:
             f"{len(report.fixed)} fixed, {life['recurring']} unchanged, "
             f"{sum(f.escalated for f in report.findings)} escalated."
         )
-    groups: dict[tuple[str, str, str], int] = {}
+    # One line per band and asset, naming its owner; titles keep priority order (findings is
+    # sorted by priority score) and repeat once only.
+    groups: dict[tuple[str, str], list[str]] = {}
     for f in findings:
         if f.priority.band in URGENT:
-            key = (f.priority.band, f.asset, f.check_id)
-            groups[key] = groups.get(key, 0) + 1
+            names = groups.setdefault((f.priority.band, f.asset), [])
+            if title[f.check_id] not in names:
+                names.append(title[f.check_id])
     priorities = [
-        f"{band}: {title[check_id]} on {asset} ({_plural(n, 'location')}); "
-        f"owner: {assets[asset].owner if asset in assets else 'unassigned'}"
-        # Insertion order is priority order: `findings` is sorted by priority score.
-        for (band, asset, check_id), n in groups.items()
+        f"{band} on {asset} (owner: {assets[asset].owner if asset in assets else 'unassigned'}): "
+        + "; ".join(names)
+        for (band, asset), names in sorted(groups.items(), key=lambda g: URGENT.index(g[0][0]))
     ] or [f"No {' or '.join(URGENT)} findings: handle the rest in the normal patch cycle."]
     return Summary(posture, risks, exposure, trend, priorities)
 
@@ -279,7 +282,7 @@ def limitations(report: Report) -> list[str]:
 
 PRIVILEGED_RULE = (
     "Exposure rule: an open finding at Firm confidence or above, on an asset holding "
-    "privileged data, whose CVSS vector has a confidentiality impact (VC or SC not None)."
+    "privileged data, whose CVSS vector rates confidentiality impact High (VC:H or SC:H)."
 )
 
 
