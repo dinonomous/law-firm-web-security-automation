@@ -19,7 +19,7 @@ SCHEMA = Path(__file__).parents[2] / "schemas" / "finding.schema.json"
 
 
 def test_committed_schema_matches_model() -> None:
-    # Regenerate: uv run python -c 'from sentinel.findings.model import schema_json; print(schema_json())'
+    # Regenerate: python -c 'from sentinel.findings.model import schema_json as s; print(s())'
     assert SCHEMA.read_text() == schema_json() + "\n"
 
 

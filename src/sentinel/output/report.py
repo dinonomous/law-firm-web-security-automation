@@ -4,7 +4,6 @@ share one data-driven executive summary. The schema itself lives in findings.mod
 import base64
 import hashlib
 import html
-import json
 import os
 import tomllib
 from collections import Counter
@@ -13,17 +12,14 @@ from dataclasses import dataclass
 from functools import cache
 from importlib.resources import files
 from pathlib import Path
-from typing import Literal
 
 import jinja2
-from pydantic import BaseModel
 
-from sentinel.findings.model import Finding, Report, Run
-from sentinel.config import Asset, Scoring
-from sentinel.safety.evidence import Exchange
-from sentinel.engine.registry import Coverage, Location
-from sentinel.findings.score import URGENT, Priority, Severity
-from sentinel.engine.verify import RANK, Confidence, Outcome, Recipe
+from sentinel.config import Asset
+from sentinel.engine.verify import RANK
+from sentinel.findings.model import Finding, Report
+from sentinel.findings.score import URGENT
+
 
 @cache
 def _compliance_map() -> dict[str, dict[str, list[str]]]:
