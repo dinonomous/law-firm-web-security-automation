@@ -1,0 +1,161 @@
+name: scan
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, off the hour to avoid the top-of-hour queue
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "safe = read-only probes; active = also the write checks (lab assets allow it)"
+        type: choice
+        options: [active, safe]
+        default: active
+      checks:
+        description: "comma-separated check ids (empty = all)"
+        type: string
+        default: ""
+
+permissions: {}
+
+# One scan at a time: a second run must start from the state the first one persisted.
+concurrency:
+  group: sentinel-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      exit: ${{ steps.scan.outputs.exit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked --no-dev
+      - run: docker compose up -d --wait --wait-timeout 240
+
+      # State lives on the orphan scan-state branch, not the Actions cache: cache entries are
+      # evicted, and lost state would make every finding "new". Only a missing branch means a
+      # baseline run; any other error stops here, before a fake baseline could overwrite it.
+      - name: fetch state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p scan-state
+          if out=$(gh api "repos/$REPO/branches/scan-state" --silent 2>&1); then
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$REPO/contents/state.json?ref=scan-state" > scan-state/state.json
+            echo "previous state fetched"
+          elif [[ "$out" == *"HTTP 404"* ]]; then
+            echo "no scan-state branch yet: this is the baseline run"
+          else
+            echo "$out" >&2
+            exit 1
+          fi
+
+      - name: sentinel scan
+        id: scan
+        env:
+          # Free-text inputs go through env, never inline ${{ }} in the script.
+          MODE: ${{ inputs.mode || 'active' }}
+          CHECKS: ${{ inputs.checks }}
+          JS_ADMIN_EMAIL: ${{ secrets.JS_ADMIN_EMAIL }}
+          JS_ADMIN_PASSWORD: ${{ secrets.JS_ADMIN_PASSWORD }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+        # report.md is appended to $GITHUB_STEP_SUMMARY by sentinel itself.
+        run: |
+          set +e
+          uv run sentinel scan --mode "$MODE" --state scan-state/state.json --out reports \
+            ${CHECKS:+--checks "$CHECKS"}
+          code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          echo "sentinel exited $code (0 passed, 1 gate tripped, 2 refused)"
+
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 90
+      - if: steps.scan.outputs.exit == '0' || steps.scan.outputs.exit == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: state
+          path: scan-state/state.json
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: docker compose down
+      # The gate decides the job result only after reports and state are safe.
+      - name: gate
+        env:
+          CODE: ${{ steps.scan.outputs.exit }}
+        run: exit "${CODE:-2}"
+
+  # Runs when the gate trips too: otherwise the same findings would be "new" every day.
+  persist:
+    needs: scan
+    if: always() && (needs.scan.outputs.exit == '0' || needs.scan.outputs.exit == '1')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: sentinel-scan-state
+      cancel-in-progress: false
+    steps:
+      # Credentials stay persisted here (unlike the scan job): this job's one purpose is the push.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: state
+          path: ${{ runner.temp }}/state
+      - name: commit state.json to scan-state
+        env:
+          STATE: ${{ runner.temp }}/state/state.json
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin scan-state; then
+            git switch -c scan-state FETCH_HEAD
+          else
+            git switch --orphan scan-state
+          fi
+          cp "$STATE" state.json
+          git add state.json
+          if git diff --cached --quiet; then
+            echo "state unchanged"
+          else
+            git commit -q -m "Scan state from run $RUN_ID"
+            git push origin scan-state
+          fi
+
+  # Private repos need GitHub Code Security for code scanning, hence the opt-in variable.
+  # The SARIF file is always kept in the reports artifact either way.
+  code-scanning:
+    needs: scan
+    if: always() && vars.CODE_SCANNING == 'true' && (needs.scan.outputs.exit == '0' || needs.scan.outputs.exit == '1')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: reports
+          path: reports
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: reports/report.sarif
+          category: sentinel
