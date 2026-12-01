@@ -1,0 +1,2739 @@
+{
+  "findings": {
+    "0284bc0baef47f8a1993c2ee89cee9c18debca586147ef435a74a0b9abe590ea": {
+      "id": "0284bc0baef47f8a1993c2ee89cee9c18debca586147ef435a74a0b9abe590ea",
+      "check_id": "A10-ERROR-HANDLING",
+      "title": "Unhandled error leaks stack trace or framework version",
+      "owasp_category": "A10:2025 Mishandling of Exceptional Conditions",
+      "cwe": "CWE-209",
+      "wstg": "WSTG-ERRH-01",
+      "asset": "client-portal",
+      "location": {
+        "method": "*",
+        "route": "/api/*",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 6.9,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "HTTP 500 to GET /api/sentinel-08ed2c38fde9: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'",
+      "evidence": [],
+      "impact": "Unexpected input makes the server reveal internal file paths, code structure and framework versions, which shortens an attacker's path to a targeted exploit.",
+      "remediation": "Handle errors in one global handler that returns a generic message and a correlation id, log details server-side only, disable framework debug error pages, and answer malformed or oversized input with a 4xx instead of an exception.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/sentinel-{{random}}",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "error-leak",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V16.5 Error Handling",
+        "ASVS 5.0 V2 Validation and Business Logic",
+        "SOC 2 CC7.1",
+        "ISO 27001:2022 A.8.28 Secure coding",
+        "ISO 27001:2022 A.8.26 Application security requirements"
+      ]
+    },
+    "097934708b68284a879b93696691cb43ca248da895ca6cd099a89a3f19485a88": {
+      "id": "097934708b68284a879b93696691cb43ca248da895ca6cd099a89a3f19485a88",
+      "check_id": "A05-SQLI-BOOL",
+      "title": "Boolean-based SQL injection in a query parameter: q",
+      "owasp_category": "A05:2025 Injection",
+      "cwe": "CWE-89",
+      "wstg": "WSTG-INPV-05",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/rest/products/search",
+        "parameter": "q"
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 8.7
+      },
+      "priority": {
+        "score": 8.7,
+        "band": "P1",
+        "factors": {
+          "cvss": 8.7,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "true payload returned 56 rows vs baseline 0; false payload returned 0 rows (= baseline)",
+      "evidence": [],
+      "impact": "An attacker can rewrite the database query through a search parameter and read data one true/false answer at a time, so the whole product and user tables are reachable without any account.",
+      "remediation": "Use parameterised queries or an ORM binding for every user-supplied value, validate and reject unexpected input, and never build SQL by string concatenation.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/rest/products/search?q=xyzzy",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/products/search?q=xyzzy%27%29%29%20OR%201%3D1--",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/products/search?q=xyzzy%27%29%29%20AND%201%3D2--",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "sqli-boolean",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V1 Encoding and Sanitization",
+        "ASVS 5.0 V2 Validation and Business Logic",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.28 Secure coding",
+        "ISO 27001:2022 A.8.26 Application security requirements"
+      ]
+    },
+    "0a0421c42736a444d74a0c3e811c54cb5f5a05754a6acc708c75ed5d7907672f": {
+      "id": "0a0421c42736a444d74a0c3e811c54cb5f5a05754a6acc708c75ed5d7907672f",
+      "check_id": "A02-HEADERS",
+      "title": "Missing or weak security header: content-security-policy",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "wstg": "WSTG-CONF-14",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "content-security-policy"
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+        "score": 5.3
+      },
+      "priority": {
+        "score": 5.3,
+        "band": "P3",
+        "factors": {
+          "cvss": 5.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "content-security-policy absent",
+      "evidence": [],
+      "impact": "Browsers are not told to block framing, content sniffing, injected scripts or referrer leaks, so other flaws on the site are easier to turn against its users.",
+      "remediation": "Send Content-Security-Policy (including frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy on every response, and Strict-Transport-Security once the site is served over HTTPS.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "header-weak",
+        "args": {
+          "header": "content-security-policy"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "0d58f8b320e135ad28c8194c0d40accdff66c8a8cdbe0ad6d7ef5a80aef0caea": {
+      "id": "0d58f8b320e135ad28c8194c0d40accdff66c8a8cdbe0ad6d7ef5a80aef0caea",
+      "check_id": "A07-USER-ENUM",
+      "title": "User enumeration via registration: email",
+      "owasp_category": "A07:2025 Authentication Failures",
+      "cwe": "CWE-204",
+      "wstg": "WSTG-IDNT-04",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/api/Users",
+        "parameter": "email"
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 6.9,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "registration reveals account existence: known email -> HTTP 400, unknown email -> HTTP 201",
+      "evidence": [],
+      "impact": "Registration answers differently for a known and an unknown email, letting an attacker confirm which addresses have accounts and target them for phishing or password attacks.",
+      "remediation": "Return an identical generic response for known and unknown accounts across registration, login and password reset, and deliver any 'account exists' notice out of band by email.",
+      "replay": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/Users",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"123\", \"passwordRepeat\": \"123\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/api/Users",
+            "role": "anonymous",
+            "body": "{\"email\": \"sentinel-enum-{{random}}@sentinel.test\", \"password\": \"123\", \"passwordRepeat\": \"123\"}",
+            "content_type": "application/json"
+          }
+        ],
+        "oracle": "register-enum",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V6 Authentication",
+        "ASVS 5.0 V7 Session Management",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.2",
+        "ISO 27001:2022 A.5.17 Authentication information",
+        "ISO 27001:2022 A.8.5 Secure authentication"
+      ]
+    },
+    "0da0007c69146ef1d73ea121bb71c71968d6901f1be88cff3741b167a3966708": {
+      "id": "0da0007c69146ef1d73ea121bb71c71968d6901f1be88cff3741b167a3966708",
+      "check_id": "A02-HEADERS",
+      "title": "Missing or weak security header: permissions-policy",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "wstg": "WSTG-CONF-14",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "permissions-policy"
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+        "score": 2.3
+      },
+      "priority": {
+        "score": 1.3,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.3,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "permissions-policy absent",
+      "evidence": [],
+      "impact": "Browsers are not told to block framing, content sniffing, injected scripts or referrer leaks, so other flaws on the site are easier to turn against its users.",
+      "remediation": "Send Content-Security-Policy (including frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy on every response, and Strict-Transport-Security once the site is served over HTTPS.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "header-weak",
+        "args": {
+          "header": "permissions-policy"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "10c79fb426a72cc1f9b0b75e6c0a4d8675c7d1be69cdbfbcc7a6ee403c9454c2": {
+      "id": "10c79fb426a72cc1f9b0b75e6c0a4d8675c7d1be69cdbfbcc7a6ee403c9454c2",
+      "check_id": "A02-DIR-LISTING",
+      "title": "Directory listing enabled",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-548",
+      "wstg": "WSTG-CONF-04",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/ftp/",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 6.9,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "/ftp/ returns an auto-generated directory listing",
+      "evidence": [],
+      "impact": "A directory serves an auto-generated index, so an attacker can enumerate files that nobody linked to, including forgotten uploads and backups.",
+      "remediation": "Disable automatic directory indexing (autoindex off / Options -Indexes), and add an index file or an explicit 403 for directories that must not be browsed.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/ftp/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "dir-listing",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "140951c9f156191afcd028584d061d211f4a5f7323fcdb0eab186b00a0b42df2": {
+      "id": "140951c9f156191afcd028584d061d211f4a5f7323fcdb0eab186b00a0b42df2",
+      "check_id": "A06-CAPTCHA-REPLAY",
+      "title": "CAPTCHA answer can be replayed: captcha",
+      "owasp_category": "A06:2025 Insecure Design",
+      "cwe": "CWE-799",
+      "wstg": "WSTG-BUSL-07",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/api/Feedbacks",
+        "parameter": "captcha"
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "score": 2.3
+      },
+      "priority": {
+        "score": 2.3,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "the same CAPTCHA answer was accepted 2 times; the control is not single-use, so it does not prevent automated submissions",
+      "evidence": [],
+      "impact": "The feedback form's CAPTCHA can be solved once and reused, so it does not stop a script from submitting in bulk; any action relying on this control can be automated.",
+      "remediation": "Invalidate a CAPTCHA the moment it is answered and bind it to a single request, so a solved challenge cannot be submitted a second time.",
+      "replay": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/Feedbacks",
+            "role": "anonymous",
+            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 6, \"captcha\": \"14\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/api/Feedbacks",
+            "role": "anonymous",
+            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 6, \"captcha\": \"14\"}",
+            "content_type": "application/json"
+          }
+        ],
+        "oracle": "captcha-replay",
+        "args": {},
+        "replay_limit": "recipe holds a one-time CAPTCHA id; re-judged only by a fresh scan"
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V2 Validation and Business Logic",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.25 Secure development life cycle",
+        "ISO 27001:2022 A.8.27 Secure system architecture and engineering principles"
+      ]
+    },
+    "1c056934f4a51a13ff414a3ee1e7148734e95ee5a53061e9018e5920106a3228": {
+      "id": "1c056934f4a51a13ff414a3ee1e7148734e95ee5a53061e9018e5920106a3228",
+      "check_id": "A02-COOKIES",
+      "title": "Cookie set without protective flags: hp_visitor",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-1004",
+      "wstg": "WSTG-SESS-02",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "hp_visitor"
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 2.1
+      },
+      "priority": {
+        "score": 1.2,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.1,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "Set-Cookie hp_visitor is missing httponly, samesite",
+      "evidence": [],
+      "impact": "A cookie set without HttpOnly and SameSite can be read by injected script and sent on cross-site requests, so any scripting or CSRF flaw turns straight into session theft.",
+      "remediation": "Set HttpOnly and SameSite (Lax or Strict) on every cookie, and Secure once the site is served over HTTPS, so session cookies cannot be read by script or replayed cross-site.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "cookie-insecure",
+        "args": {
+          "cookie": "hp_visitor",
+          "https": "0"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "452e18e20fde8652fa1583a024cee65736d8b6fd8c97cddeaf2a1f7e8bea9b40": {
+      "id": "452e18e20fde8652fa1583a024cee65736d8b6fd8c97cddeaf2a1f7e8bea9b40",
+      "check_id": "A02-HEADERS",
+      "title": "Missing or weak security header: x-frame-options",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "wstg": "WSTG-CONF-14",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "x-frame-options"
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+        "score": 5.3
+      },
+      "priority": {
+        "score": 3.0,
+        "band": "P4",
+        "factors": {
+          "cvss": 5.3,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "x-frame-options absent and content-security-policy has no frame-ancestors",
+      "evidence": [],
+      "impact": "Browsers are not told to block framing, content sniffing, injected scripts or referrer leaks, so other flaws on the site are easier to turn against its users.",
+      "remediation": "Send Content-Security-Policy (including frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy on every response, and Strict-Transport-Security once the site is served over HTTPS.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "header-weak",
+        "args": {
+          "header": "x-frame-options"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "4908653722316b2df82460ed8aebf5aaa78d179aac25ad5f1b0fab1c6e3295b1": {
+      "id": "4908653722316b2df82460ed8aebf5aaa78d179aac25ad5f1b0fab1c6e3295b1",
+      "check_id": "A09-LOG-SIGNAL",
+      "title": "Security events leave no log signal",
+      "owasp_category": "A09:2025 Security Logging & Alerting Failures",
+      "cwe": "CWE-778",
+      "wstg": "WSTG-CONF-02",
+      "asset": "client-portal",
+      "location": {
+        "method": "*",
+        "route": "(log-signal)",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 6.9,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "no log entry in client-portal for 3 of 3 event class(es): injection, access-denial, auth-failure",
+      "evidence": [],
+      "impact": "Failed logins, access-control denials and injection attempts produce no correlatable log entry, so an attack in progress cannot be detected, investigated or alerted on.",
+      "remediation": "Log authentication failures, authorization denials and input-validation rejections with a request/correlation id, ship them to a monitored store, and alert on spikes.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/?q={{random}}inj%27%20OR%201%3D1--",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/api/Addresss?probe={{random}}den",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login?probe={{random}}auth",
+            "role": "anonymous",
+            "body": "{\"email\": \"sentinel-{{random}}auth@sentinel.test\", \"password\": \"sentinel-x\"}",
+            "content_type": "application/json"
+          }
+        ],
+        "oracle": "log-silence",
+        "args": {},
+        "replay_limit": "the log gap is read from docker logs, outside the replay; re-judged only by a fresh scan"
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V16 Security Logging and Error Handling",
+        "SOC 2 CC7.2",
+        "SOC 2 CC7.3",
+        "ISO 27001:2022 A.8.15 Logging",
+        "ISO 27001:2022 A.8.16 Monitoring activities"
+      ]
+    },
+    "5065bca7583e1713bcc41babd48ada51383bba5fc0ece3808f0a147e42a20511": {
+      "id": "5065bca7583e1713bcc41babd48ada51383bba5fc0ece3808f0a147e42a20511",
+      "check_id": "A07-WEAK-PASSWORD",
+      "title": "Registration accepts a weak password: password",
+      "owasp_category": "A07:2025 Authentication Failures",
+      "cwe": "CWE-521",
+      "wstg": "WSTG-ATHN-07",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/api/Users",
+        "parameter": "password"
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 6.9,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "registration accepted a trivially weak password",
+      "evidence": [],
+      "impact": "Registration accepts a trivially weak password such as '123', so accounts can be created or taken over with easily guessed credentials.",
+      "remediation": "Enforce a password policy (minimum length and complexity, or a breached-password check) on registration and password change, server-side.",
+      "replay": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/Users",
+            "role": "anonymous",
+            "body": "{\"email\": \"sentinel-weakpw-{{random}}@sentinel.test\", \"password\": \"123\", \"passwordRepeat\": \"123\"}",
+            "content_type": "application/json"
+          }
+        ],
+        "oracle": "weak-accepted",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V6 Authentication",
+        "ASVS 5.0 V7 Session Management",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.2",
+        "ISO 27001:2022 A.5.17 Authentication information",
+        "ISO 27001:2022 A.8.5 Secure authentication"
+      ]
+    },
+    "52a71d747bb6d840298ec16bd96259af74c1a9ec2ac88165f968dcd35644bf64": {
+      "id": "52a71d747bb6d840298ec16bd96259af74c1a9ec2ac88165f968dcd35644bf64",
+      "check_id": "A04-SENSITIVE-DATA",
+      "title": "API response exposes secret-shaped data",
+      "owasp_category": "A04:2025 Cryptographic Failures",
+      "cwe": "CWE-200",
+      "wstg": "WSTG-CRYP-03",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/api/Users",
+        "parameter": ""
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 7.1
+      },
+      "priority": {
+        "score": 7.1,
+        "band": "P2",
+        "factors": {
+          "cvss": 7.1,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "response carries stored secret-shaped field(s): deluxeToken",
+      "evidence": [],
+      "impact": "API responses return stored secrets such as other users' password hashes and deluxe tokens, which an attacker can harvest directly for offline cracking or account takeover.",
+      "remediation": "Strip secret fields (password hashes, tokens, TOTP secrets) from API serializers so they never leave the server, and review each endpoint's response against least-privilege.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/Users",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/api/Users",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "sensitive-field",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V9 Self-contained Tokens",
+        "ASVS 5.0 V11 Cryptography",
+        "ASVS 5.0 V14 Data Protection",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.7",
+        "ISO 27001:2022 A.8.24 Use of cryptography",
+        "ISO 27001:2022 A.8.12 Data leakage prevention"
+      ]
+    },
+    "57ce38e51996ab2eb43da001203722db2d4569f7afa91530aef5e2407521b61f": {
+      "id": "57ce38e51996ab2eb43da001203722db2d4569f7afa91530aef5e2407521b61f",
+      "check_id": "A04-TOKEN",
+      "title": "Weak JSON Web Token configuration: claims",
+      "owasp_category": "A04:2025 Cryptographic Failures",
+      "cwe": "CWE-522",
+      "wstg": "WSTG-SESS-10",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/rest/user/login",
+        "parameter": "claims"
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 7.1
+      },
+      "priority": {
+        "score": 7.1,
+        "band": "P2",
+        "factors": {
+          "cvss": 7.1,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "token payload carries secret-bearing claim(s): password",
+      "evidence": [],
+      "impact": "The session token is a JWT that anyone holding it, including any script on the page since it lives in the browser, can decode to read the user's stored password hash, exposing credentials to offline cracking and reuse.",
+      "remediation": "Keep secrets out of JWT claims: sign only an opaque user id and the minimum needed, store the token in an HttpOnly cookie, and pin the signing algorithm server-side so a token with 'alg: none' is rejected.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "token-weak",
+        "args": {
+          "aspect": "claims"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V9 Self-contained Tokens",
+        "ASVS 5.0 V11 Cryptography",
+        "ASVS 5.0 V14 Data Protection",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.7",
+        "ISO 27001:2022 A.8.24 Use of cryptography",
+        "ISO 27001:2022 A.8.12 Data leakage prevention"
+      ]
+    },
+    "62e435f3c0aa8a2beb5c1ebba09f411188d07d38471c3bb71210d065c472dbd8": {
+      "id": "62e435f3c0aa8a2beb5c1ebba09f411188d07d38471c3bb71210d065c472dbd8",
+      "check_id": "A01-ACCESS-MATRIX",
+      "title": "Missing function-level authorization (BFLA)",
+      "owasp_category": "A01:2025 Broken Access Control",
+      "cwe": "CWE-862",
+      "wstg": "WSTG-ATHZ-02",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/rest/user/authentication-details",
+        "parameter": ""
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 7.1
+      },
+      "priority": {
+        "score": 7.1,
+        "band": "P2",
+        "factors": {
+          "cvss": 7.1,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "customer_a receives HTTP 200 (9755 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)",
+      "evidence": [],
+      "impact": "A low-privilege account reaches administrative data it should never see, such as the full user directory and stored password hashes, enabling account takeover.",
+      "remediation": "Enforce the role check on the server for every administrative route, denying by default, and cover it with authorization tests rather than relying on the UI to hide it.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/rest/user/authentication-details",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/user/authentication-details",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "access-bypass",
+        "args": {
+          "role": "customer_a"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V8 Authorization",
+        "ASVS 5.0 V3.5 Browser Origin Separation",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.3",
+        "ISO 27001:2022 A.5.15 Access control",
+        "ISO 27001:2022 A.8.3 Information access restriction"
+      ]
+    },
+    "6397909659b5bddcf26b032c3bdc5dfda8f33d361f569ab19c4a28f094cc0759": {
+      "id": "6397909659b5bddcf26b032c3bdc5dfda8f33d361f569ab19c4a28f094cc0759",
+      "check_id": "A02-HEADERS",
+      "title": "Missing or weak security header: content-security-policy",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "wstg": "WSTG-CONF-14",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "content-security-policy"
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+        "score": 5.3
+      },
+      "priority": {
+        "score": 3.0,
+        "band": "P4",
+        "factors": {
+          "cvss": 5.3,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "content-security-policy absent",
+      "evidence": [],
+      "impact": "Browsers are not told to block framing, content sniffing, injected scripts or referrer leaks, so other flaws on the site are easier to turn against its users.",
+      "remediation": "Send Content-Security-Policy (including frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy on every response, and Strict-Transport-Security once the site is served over HTTPS.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "header-weak",
+        "args": {
+          "header": "content-security-policy"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "7129b8ac12d8f0c7dc6824b7e0be3e6ff55c9a6b40477149cae649cdcfc948b8": {
+      "id": "7129b8ac12d8f0c7dc6824b7e0be3e6ff55c9a6b40477149cae649cdcfc948b8",
+      "check_id": "A10-ERROR-HANDLING",
+      "title": "Unhandled error leaks stack trace or framework version",
+      "owasp_category": "A10:2025 Mishandling of Exceptional Conditions",
+      "cwe": "CWE-209",
+      "wstg": "WSTG-ERRH-01",
+      "asset": "client-portal",
+      "location": {
+        "method": "*",
+        "route": "/rest/*",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 6.9,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "HTTP 500 to GET /rest/sentinel-85dfe99e7456: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node_modules/raw-body/index.js:163:17'",
+      "evidence": [],
+      "impact": "Unexpected input makes the server reveal internal file paths, code structure and framework versions, which shortens an attacker's path to a targeted exploit.",
+      "remediation": "Handle errors in one global handler that returns a generic message and a correlation id, log details server-side only, disable framework debug error pages, and answer malformed or oversized input with a 4xx instead of an exception.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/rest/sentinel-{{random}}",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\":",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\":123,\"password\":[\"x\"]}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\":\"{{pad:200000}}\",\"password\":\"x\"}",
+            "content_type": "application/json"
+          }
+        ],
+        "oracle": "error-leak",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V16.5 Error Handling",
+        "ASVS 5.0 V2 Validation and Business Logic",
+        "SOC 2 CC7.1",
+        "ISO 27001:2022 A.8.28 Secure coding",
+        "ISO 27001:2022 A.8.26 Application security requirements"
+      ]
+    },
+    "75dd5c500fd637f6e6ee10fa617ebc86557b818bf23bbff21d67b314dc2c4458": {
+      "id": "75dd5c500fd637f6e6ee10fa617ebc86557b818bf23bbff21d67b314dc2c4458",
+      "check_id": "A01-CORS",
+      "title": "Permissive CORS policy",
+      "owasp_category": "A01:2025 Broken Access Control",
+      "cwe": "CWE-942",
+      "wstg": "WSTG-CLNT-07",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": ""
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 2.3
+      },
+      "priority": {
+        "score": 2.3,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "Access-Control-Allow-Origin: * (any origin)",
+      "evidence": [],
+      "impact": "The site lets any web origin read its responses, so a page the victim visits can read data from this site in the victim's browser; with credentials allowed it reads their authenticated data.",
+      "remediation": "Return Access-Control-Allow-Origin only for an explicit allowlist of trusted origins, never `*` on authenticated endpoints, and send Access-Control-Allow-Credentials: true only alongside a single, specific origin.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "cors-open",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V8 Authorization",
+        "ASVS 5.0 V3.5 Browser Origin Separation",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.3",
+        "ISO 27001:2022 A.5.15 Access control",
+        "ISO 27001:2022 A.8.3 Information access restriction"
+      ]
+    },
+    "7897517c8a283f755e517bfd31507e1621af69ad0637f4faefd9ec30d25e00d6": {
+      "id": "7897517c8a283f755e517bfd31507e1621af69ad0637f4faefd9ec30d25e00d6",
+      "check_id": "A01-IDOR",
+      "title": "Insecure direct object reference (IDOR)",
+      "owasp_category": "A01:2025 Broken Access Control",
+      "cwe": "CWE-639",
+      "wstg": "WSTG-ATHZ-04",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/rest/basket/{id}",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 5.3
+      },
+      "priority": {
+        "score": 5.3,
+        "band": "P3",
+        "factors": {
+          "cvss": 5.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "customer_a reads customer_b's object (HTTP 200, 154 bytes); body matches B's own view, differs from A's own object, and anonymous is HTTP 401",
+      "evidence": [],
+      "impact": "One authenticated customer can read another customer's object by its id, so any user can enumerate and read other users' data.",
+      "remediation": "Scope every object lookup to the authenticated owner and return 403/404 for objects the caller does not own, instead of trusting the id in the request.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/rest/basket/{{customer_b.basket_id}}",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/basket/{{customer_b.basket_id}}",
+            "role": "customer_b",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/basket/{{customer_a.basket_id}}",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/basket/{{customer_b.basket_id}}",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "idor-read",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V8 Authorization",
+        "ASVS 5.0 V3.5 Browser Origin Separation",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.3",
+        "ISO 27001:2022 A.5.15 Access control",
+        "ISO 27001:2022 A.8.3 Information access restriction"
+      ]
+    },
+    "79b77e74cdcf8b50912abdaca08ae20bfc9cf5014cdd767d13b03ae3bb32ba4e": {
+      "id": "79b77e74cdcf8b50912abdaca08ae20bfc9cf5014cdd767d13b03ae3bb32ba4e",
+      "check_id": "A02-DIR-LISTING",
+      "title": "Directory listing enabled",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-548",
+      "wstg": "WSTG-CONF-04",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/assets/docs/",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 3.9,
+        "band": "P3",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "/assets/docs/ returns an auto-generated directory listing",
+      "evidence": [],
+      "impact": "A directory serves an auto-generated index, so an attacker can enumerate files that nobody linked to, including forgotten uploads and backups.",
+      "remediation": "Disable automatic directory indexing (autoindex off / Options -Indexes), and add an index file or an explicit 403 for directories that must not be browsed.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/assets/docs/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "dir-listing",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "7a298e5f0f77ae0f659a7466cbdb439f043b3545a2fc997b5c6985f435792309": {
+      "id": "7a298e5f0f77ae0f659a7466cbdb439f043b3545a2fc997b5c6985f435792309",
+      "check_id": "A02-DEFAULT-CREDS",
+      "title": "Vendor-default account is active: admin@juice-sh.op",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-1392",
+      "wstg": "WSTG-ATHN-02",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/rest/user/login",
+        "parameter": "admin@juice-sh.op"
+      },
+      "severity": "Critical",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+        "score": 10.0
+      },
+      "priority": {
+        "score": 10.0,
+        "band": "P1",
+        "factors": {
+          "cvss": 10.0,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "default account [REDACTED:email] logs in with a built-in default password",
+      "evidence": [],
+      "impact": "A shipped default account still accepts a well-known default password, giving anyone who knows the vendor defaults a working, often privileged, login.",
+      "remediation": "Disable or rename vendor-default accounts and force a strong password reset before the system is reachable, so no published default credential works.",
+      "replay": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"admin@juice-sh.op\", \"password\": \"admin123\"}",
+            "content_type": "application/json"
+          }
+        ],
+        "oracle": "default-login",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "7b68a3f764799742667b4f49c91d05b7e11b7695df644e9fbd02a70e4c23d625": {
+      "id": "7b68a3f764799742667b4f49c91d05b7e11b7695df644e9fbd02a70e4c23d625",
+      "check_id": "A02-EXPOSED-PATHS",
+      "title": "Sensitive path exposed",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-538",
+      "wstg": "WSTG-CONF-05",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/metrics",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 6.9,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "/metrics serves prometheus content",
+      "evidence": [],
+      "impact": "A file that should not be web-reachable (metrics, a backup, a VCS or env file, an API spec or a key) is served, handing an attacker internal detail or secrets directly.",
+      "remediation": "Remove the file from the web root or block the path, keep backups, .git, .env and keys out of served directories, and restrict metrics and API specs to trusted networks.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/metrics",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "exposed-path",
+        "args": {
+          "kind": "prometheus",
+          "path": "/metrics"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "7b95947f2a601540fb363a907b574e4656835a2b76e17aee16b5b13384527c3e": {
+      "id": "7b95947f2a601540fb363a907b574e4656835a2b76e17aee16b5b13384527c3e",
+      "check_id": "A02-VERSION-LEAK",
+      "title": "Server or framework version disclosed",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-200",
+      "wstg": "WSTG-INFO-08",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.3
+      },
+      "priority": {
+        "score": 6.3,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "/api/sentinel-ed15ae672c92 error page: Express ^4.22.1; /rest/sentinel-d30543fe0ba9 error page: Express ^4.22.1",
+      "evidence": [],
+      "impact": "The exact server and framework versions are published in headers or error pages, letting an attacker look up version-specific exploits instead of probing blindly.",
+      "remediation": "Turn off version banners (server_tokens off, remove X-Powered-By) and replace framework debug error pages with a generic handler that reveals no version.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/api/sentinel-{{random}}",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/sentinel-{{random}}",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "version-leak",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "7d5d0a31b909e52785edecb5f3db839320d543b7d59cb042e26f78b0197bf0c4": {
+      "id": "7d5d0a31b909e52785edecb5f3db839320d543b7d59cb042e26f78b0197bf0c4",
+      "check_id": "A06-NEGATIVE-QTY",
+      "title": "Basket accepts negative quantity: quantity",
+      "owasp_category": "A06:2025 Insecure Design",
+      "cwe": "CWE-840",
+      "wstg": "WSTG-BUSL-01",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/api/BasketItems",
+        "parameter": "quantity"
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+        "score": 7.1
+      },
+      "priority": {
+        "score": 7.1,
+        "band": "P2",
+        "factors": {
+          "cvss": 7.1,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "the shop accepted a basket line item with negative quantity (-1)",
+      "evidence": [],
+      "impact": "A shopper can put a negative quantity in the basket, pushing the order total below the real price and turning a purchase into a refund or free goods.",
+      "remediation": "Validate quantity as a positive integer server-side on add and update, and reject the request instead of storing the line item.",
+      "replay": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/BasketItems",
+            "role": "customer_a",
+            "body": "{\"BasketId\":{{customer_a.basket_id}},\"ProductId\":1,\"quantity\":-1}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "GET",
+            "path": "/rest/basket/{{customer_a.basket_id}}",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "negative-quantity",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V2 Validation and Business Logic",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.25 Secure development life cycle",
+        "ISO 27001:2022 A.8.27 Secure system architecture and engineering principles"
+      ]
+    },
+    "80bbd4716393466977f2a48984a946c9fefb9db81b0ebd11ad7265c0b7fada95": {
+      "id": "80bbd4716393466977f2a48984a946c9fefb9db81b0ebd11ad7265c0b7fada95",
+      "check_id": "A08-SRI",
+      "title": "Third-party resource without Subresource Integrity",
+      "owasp_category": "A08:2025 Software or Data Integrity Failures",
+      "cwe": "CWE-494",
+      "wstg": "WSTG-CONF-12",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": ""
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "score": 2.3
+      },
+      "priority": {
+        "score": 1.3,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.3,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "third-party resource(s) loaded without Subresource Integrity: script cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js",
+      "evidence": [],
+      "impact": "The page loads script or styles from a third-party CDN with no integrity hash, so if that CDN or its DNS is compromised, attacker-controlled code runs in every visitor's session.",
+      "remediation": "Add an integrity (SRI) hash and crossorigin attribute to every third-party <script> and stylesheet <link>, or self-host the resource so its contents are under your control.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "sri-missing",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V3.6 External Resource Integrity",
+        "ASVS 5.0 V5 File Handling",
+        "SOC 2 CC6.8",
+        "SOC 2 CC7.1",
+        "ISO 27001:2022 A.8.7 Protection against malware",
+        "ISO 27001:2022 A.8.26 Application security requirements"
+      ]
+    },
+    "86fe266a0563ec8253c3b173d5f22bc0071ab608752e5768c9871cade34e8014": {
+      "id": "86fe266a0563ec8253c3b173d5f22bc0071ab608752e5768c9871cade34e8014",
+      "check_id": "A01-ACCESS-MATRIX",
+      "title": "Missing function-level authorization (BFLA)",
+      "owasp_category": "A01:2025 Broken Access Control",
+      "cwe": "CWE-862",
+      "wstg": "WSTG-ATHZ-02",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/api/Users",
+        "parameter": ""
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 7.1
+      },
+      "priority": {
+        "score": 7.1,
+        "band": "P2",
+        "factors": {
+          "cvss": 7.1,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "customer_a receives HTTP 200 (7553 bytes); the anonymous/denied baseline is HTTP 401 (972 bytes)",
+      "evidence": [],
+      "impact": "A low-privilege account reaches administrative data it should never see, such as the full user directory and stored password hashes, enabling account takeover.",
+      "remediation": "Enforce the role check on the server for every administrative route, denying by default, and cover it with authorization tests rather than relying on the UI to hide it.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/Users",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/api/Users",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "access-bypass",
+        "args": {
+          "role": "customer_a"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V8 Authorization",
+        "ASVS 5.0 V3.5 Browser Origin Separation",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.3",
+        "ISO 27001:2022 A.5.15 Access control",
+        "ISO 27001:2022 A.8.3 Information access restriction"
+      ]
+    },
+    "88857eb995a3fc3db9c5c605aa974e21678be6eb06ef0ac17be0576ff6bd40c1": {
+      "id": "88857eb995a3fc3db9c5c605aa974e21678be6eb06ef0ac17be0576ff6bd40c1",
+      "check_id": "A02-HEADERS",
+      "title": "Missing or weak security header: permissions-policy",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "wstg": "WSTG-CONF-14",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "permissions-policy"
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N",
+        "score": 2.3
+      },
+      "priority": {
+        "score": 2.3,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "permissions-policy absent",
+      "evidence": [],
+      "impact": "Browsers are not told to block framing, content sniffing, injected scripts or referrer leaks, so other flaws on the site are easier to turn against its users.",
+      "remediation": "Send Content-Security-Policy (including frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy on every response, and Strict-Transport-Security once the site is served over HTTPS.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "header-weak",
+        "args": {
+          "header": "permissions-policy"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "91f9613eb34ff2e84016f4f4dd9fc2cbc3acd88ec37469b63446a54b446f8d64": {
+      "id": "91f9613eb34ff2e84016f4f4dd9fc2cbc3acd88ec37469b63446a54b446f8d64",
+      "check_id": "A01-MASS-ASSIGN",
+      "title": "Mass assignment grants privileged role at registration: role",
+      "owasp_category": "A01:2025 Broken Access Control",
+      "cwe": "CWE-915",
+      "wstg": "WSTG-ATHZ-03",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/api/Users",
+        "parameter": "role"
+      },
+      "severity": "Critical",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+        "score": 9.3
+      },
+      "priority": {
+        "score": 9.3,
+        "band": "P1",
+        "factors": {
+          "cvss": 9.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "registration accepted field role='admin'; the new account has role 'admin'",
+      "evidence": [],
+      "impact": "The registration endpoint trusts a client-supplied role field, so anyone can create an administrator account without authentication and fully compromise the application.",
+      "remediation": "Bind only the intended fields on registration and set the role server-side; reject or ignore privileged attributes in the request body.",
+      "replay": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/Users",
+            "role": "anonymous",
+            "body": "{\"email\":\"sentinel-massassign-{{random}}@sentinel.test\",\"password\":\"{{pad:16}}\",\"passwordRepeat\":\"{{pad:16}}\",\"securityQuestion\":{\"id\":1},\"securityAnswer\":\"sentinel-{{random}}\",\"role\":\"admin\"}",
+            "content_type": "application/json"
+          }
+        ],
+        "oracle": "mass-assignment",
+        "args": {
+          "role": "admin"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V8 Authorization",
+        "ASVS 5.0 V3.5 Browser Origin Separation",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.3",
+        "ISO 27001:2022 A.5.15 Access control",
+        "ISO 27001:2022 A.8.3 Information access restriction"
+      ]
+    },
+    "97b42c168cde3a18b8559192d611caa96a89621e69c0782adde713e9aa0e2204": {
+      "id": "97b42c168cde3a18b8559192d611caa96a89621e69c0782adde713e9aa0e2204",
+      "check_id": "A08-UPLOAD",
+      "title": "File upload does not validate file type: type",
+      "owasp_category": "A08:2025 Software or Data Integrity Failures",
+      "cwe": "CWE-434",
+      "wstg": "WSTG-BUSL-09",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/file-upload",
+        "parameter": "type"
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "score": 5.3
+      },
+      "priority": {
+        "score": 5.3,
+        "band": "P3",
+        "factors": {
+          "cvss": 5.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "upload accepted a disallowed type (text/html, HTTP 204) while rejecting an oversized file (HTTP 500): type is not validated",
+      "evidence": [],
+      "impact": "The upload endpoint accepts a file type its own declared policy disallows (the form offers only PDF and ZIP), so server-side type validation is not enforced and cannot be relied on to keep unexpected content out.",
+      "remediation": "Validate uploads server-side against an allowlist of expected types (by content, not just extension) and enforce the declared size limit, rejecting anything else with a 4xx.",
+      "replay": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/file-upload",
+            "role": "customer_a",
+            "body": "--sentinelUploadBoundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"sentinel-{{random}}.html\"\r\nContent-Type: text/html\r\n\r\n<html>sentinel upload probe</html>\r\n--sentinelUploadBoundary--\r\n",
+            "content_type": "multipart/form-data; boundary=sentinelUploadBoundary"
+          },
+          {
+            "method": "POST",
+            "path": "/file-upload",
+            "role": "customer_a",
+            "body": "--sentinelUploadBoundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"sentinel-{{random}}.pdf\"\r\nContent-Type: application/pdf\r\n\r\n{{pad:500000}}\r\n--sentinelUploadBoundary--\r\n",
+            "content_type": "multipart/form-data; boundary=sentinelUploadBoundary"
+          }
+        ],
+        "oracle": "upload-unvalidated",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V3.6 External Resource Integrity",
+        "ASVS 5.0 V5 File Handling",
+        "SOC 2 CC6.8",
+        "SOC 2 CC7.1",
+        "ISO 27001:2022 A.8.7 Protection against malware",
+        "ISO 27001:2022 A.8.26 Application security requirements"
+      ]
+    },
+    "a23639fd0ccdae654ad32b7443184e8b5c89ce7b48f29cff4f5f695d53041ae9": {
+      "id": "a23639fd0ccdae654ad32b7443184e8b5c89ce7b48f29cff4f5f695d53041ae9",
+      "check_id": "A02-HEADERS",
+      "title": "Missing or weak security header: x-content-type-options",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "wstg": "WSTG-CONF-14",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "x-content-type-options"
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+        "score": 2.3
+      },
+      "priority": {
+        "score": 1.3,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.3,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "x-content-type-options absent",
+      "evidence": [],
+      "impact": "Browsers are not told to block framing, content sniffing, injected scripts or referrer leaks, so other flaws on the site are easier to turn against its users.",
+      "remediation": "Send Content-Security-Policy (including frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy on every response, and Strict-Transport-Security once the site is served over HTTPS.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "header-weak",
+        "args": {
+          "header": "x-content-type-options"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "b14a64157b4b0711880eb9354e736c45056f812a1893e9b37a3ede13d5b983d0": {
+      "id": "b14a64157b4b0711880eb9354e736c45056f812a1893e9b37a3ede13d5b983d0",
+      "check_id": "A02-HEADERS",
+      "title": "Missing or weak security header: referrer-policy",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "wstg": "WSTG-CONF-14",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "referrer-policy"
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N",
+        "score": 2.3
+      },
+      "priority": {
+        "score": 1.3,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.3,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "referrer-policy absent",
+      "evidence": [],
+      "impact": "Browsers are not told to block framing, content sniffing, injected scripts or referrer leaks, so other flaws on the site are easier to turn against its users.",
+      "remediation": "Send Content-Security-Policy (including frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy on every response, and Strict-Transport-Security once the site is served over HTTPS.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "header-weak",
+        "args": {
+          "header": "referrer-policy"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "b26adb8392baff781254f17a9332b9e0cb7269dbebf274e17abc02d92e3bb293": {
+      "id": "b26adb8392baff781254f17a9332b9e0cb7269dbebf274e17abc02d92e3bb293",
+      "check_id": "A07-RATE-LIMIT",
+      "title": "No lockout or rate limit on failed logins",
+      "owasp_category": "A07:2025 Authentication Failures",
+      "cwe": "CWE-307",
+      "wstg": "WSTG-ATHN-03",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/rest/user/login",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 6.9,
+        "band": "P2",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "15 consecutive failed logins drew no 429, lockout or backoff",
+      "evidence": [],
+      "impact": "The login endpoint accepts unlimited failed attempts with no lockout, rate limit or backoff, so an attacker can brute-force or credential-stuff accounts at full speed.",
+      "remediation": "Rate-limit authentication per account and per source address, add exponential backoff or a temporary lockout after repeated failures, and alert on bursts of failed logins.",
+      "replay": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          },
+          {
+            "method": "POST",
+            "path": "/rest/user/login",
+            "role": "anonymous",
+            "body": "{\"email\": \"{{customer_a.email}}\", \"password\": \"sentinel-wrong-password\"}",
+            "content_type": "application/json"
+          }
+        ],
+        "oracle": "no-lockout",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V6 Authentication",
+        "ASVS 5.0 V7 Session Management",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.2",
+        "ISO 27001:2022 A.5.17 Authentication information",
+        "ISO 27001:2022 A.8.5 Secure authentication"
+      ]
+    },
+    "bc900027a0e344a81f04646c03c1ab23ce2482bafa1e6d795687ad0fea0cfeb8": {
+      "id": "bc900027a0e344a81f04646c03c1ab23ce2482bafa1e6d795687ad0fea0cfeb8",
+      "check_id": "A04-SENSITIVE-DATA",
+      "title": "API response exposes secret-shaped data",
+      "owasp_category": "A04:2025 Cryptographic Failures",
+      "cwe": "CWE-200",
+      "wstg": "WSTG-CRYP-03",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/rest/user/authentication-details",
+        "parameter": ""
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 7.1
+      },
+      "priority": {
+        "score": 7.1,
+        "band": "P2",
+        "factors": {
+          "cvss": 7.1,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "response carries stored secret-shaped field(s): deluxeToken",
+      "evidence": [],
+      "impact": "API responses return stored secrets such as other users' password hashes and deluxe tokens, which an attacker can harvest directly for offline cracking or account takeover.",
+      "remediation": "Strip secret fields (password hashes, tokens, TOTP secrets) from API serializers so they never leave the server, and review each endpoint's response against least-privilege.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/rest/user/authentication-details",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/user/authentication-details",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "sensitive-field",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V9 Self-contained Tokens",
+        "ASVS 5.0 V11 Cryptography",
+        "ASVS 5.0 V14 Data Protection",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.7",
+        "ISO 27001:2022 A.8.24 Use of cryptography",
+        "ISO 27001:2022 A.8.12 Data leakage prevention"
+      ]
+    },
+    "c229bbcd9a3a3c49460cd6826c480b3f2d5cf6fdf562f603076e2717aa148041": {
+      "id": "c229bbcd9a3a3c49460cd6826c480b3f2d5cf6fdf562f603076e2717aa148041",
+      "check_id": "A03-COMPONENTS",
+      "title": "Front-end library with known vulnerabilities: jquery@1.12.4",
+      "owasp_category": "A03:2025 Software Supply Chain Failures",
+      "cwe": "CWE-1395",
+      "wstg": "WSTG-CONF-01",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "jquery@1.12.4"
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "score": 2.1
+      },
+      "priority": {
+        "score": 1.2,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.1,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "jquery 1.12.4 is affected by 4 known advisory(ies): CVE-2015-9251, CVE-2019-11358, CVE-2020-11022, CVE-2020-11023",
+      "evidence": [],
+      "impact": "The site loads a JavaScript library version with publicly documented vulnerabilities, so a known exploit may work against its users without any new research by the attacker.",
+      "remediation": "Upgrade the library to a patched release, pin the version, and track front-end dependencies against an advisory feed so new CVEs are noticed.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "vulnerable-component",
+        "args": {
+          "needle": "https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V15 Secure Coding and Architecture",
+        "SOC 2 CC7.1",
+        "SOC 2 CC9.2",
+        "ISO 27001:2022 A.5.21 Managing information security in the ICT supply chain",
+        "ISO 27001:2022 A.8.8 Management of technical vulnerabilities"
+      ]
+    },
+    "c2df7850028ee5976550973dfd121d9bcbe67fc77fa065bc6f20cdc781cf1897": {
+      "id": "c2df7850028ee5976550973dfd121d9bcbe67fc77fa065bc6f20cdc781cf1897",
+      "check_id": "A02-HEADERS",
+      "title": "Missing or weak security header: referrer-policy",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "wstg": "WSTG-CONF-14",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": "referrer-policy"
+      },
+      "severity": "Low",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N",
+        "score": 2.3
+      },
+      "priority": {
+        "score": 2.3,
+        "band": "P4",
+        "factors": {
+          "cvss": 2.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "referrer-policy absent",
+      "evidence": [],
+      "impact": "Browsers are not told to block framing, content sniffing, injected scripts or referrer leaks, so other flaws on the site are easier to turn against its users.",
+      "remediation": "Send Content-Security-Policy (including frame-ancestors), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and a Permissions-Policy on every response, and Strict-Transport-Security once the site is served over HTTPS.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "header-weak",
+        "args": {
+          "header": "referrer-policy"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "c440fd853884f8282cb8ada65368a5898ced81fa7ee89cda39b51148d397e393": {
+      "id": "c440fd853884f8282cb8ada65368a5898ced81fa7ee89cda39b51148d397e393",
+      "check_id": "A04-SENSITIVE-DATA",
+      "title": "API response exposes secret-shaped data",
+      "owasp_category": "A04:2025 Cryptographic Failures",
+      "cwe": "CWE-200",
+      "wstg": "WSTG-CRYP-03",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/rest/memories",
+        "parameter": ""
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 8.7
+      },
+      "priority": {
+        "score": 8.7,
+        "band": "P1",
+        "factors": {
+          "cvss": 8.7,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "response carries stored secret-shaped field(s): deluxeToken, password",
+      "evidence": [],
+      "impact": "API responses return stored secrets such as other users' password hashes and deluxe tokens, which an attacker can harvest directly for offline cracking or account takeover.",
+      "remediation": "Strip secret fields (password hashes, tokens, TOTP secrets) from API serializers so they never leave the server, and review each endpoint's response against least-privilege.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/rest/memories",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/memories",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "sensitive-field",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V9 Self-contained Tokens",
+        "ASVS 5.0 V11 Cryptography",
+        "ASVS 5.0 V14 Data Protection",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.7",
+        "ISO 27001:2022 A.8.24 Use of cryptography",
+        "ISO 27001:2022 A.8.12 Data leakage prevention"
+      ]
+    },
+    "d71b397caf15cc7d677eafae13eeb38e5d7f414294d5968cc27426162acf0902": {
+      "id": "d71b397caf15cc7d677eafae13eeb38e5d7f414294d5968cc27426162acf0902",
+      "check_id": "A02-EXPOSED-PATHS",
+      "title": "Sensitive path exposed",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-538",
+      "wstg": "WSTG-CONF-05",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/index.html.bak",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.9
+      },
+      "priority": {
+        "score": 3.9,
+        "band": "P3",
+        "factors": {
+          "cvss": 6.9,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "certain",
+      "verification_status": "reproduced",
+      "signal": "/index.html.bak serves backup content",
+      "evidence": [],
+      "impact": "A file that should not be web-reachable (metrics, a backup, a VCS or env file, an API spec or a key) is served, handing an attacker internal detail or secrets directly.",
+      "remediation": "Remove the file from the web root or block the path, keep backups, .git, .env and keys out of served directories, and restrict metrics and API specs to trusted networks.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/index.html.bak",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "exposed-path",
+        "args": {
+          "kind": "backup",
+          "path": "/index.html.bak"
+        },
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "e5f2b20d3b9ac62950fbd4ef9826abd40db15e6186ed45b7d9bc3a0db68e2a0e": {
+      "id": "e5f2b20d3b9ac62950fbd4ef9826abd40db15e6186ed45b7d9bc3a0db68e2a0e",
+      "check_id": "A07-SESSION",
+      "title": "Session token never expires",
+      "owasp_category": "A07:2025 Authentication Failures",
+      "cwe": "CWE-613",
+      "wstg": "WSTG-SESS-07",
+      "asset": "client-portal",
+      "location": {
+        "method": "POST",
+        "route": "/rest/user/login",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+        "score": 5.3
+      },
+      "priority": {
+        "score": 5.3,
+        "band": "P3",
+        "factors": {
+          "cvss": 5.3,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "session token has no expiry claim (exp); the session never times out server-side",
+      "evidence": [],
+      "impact": "The session token carries no expiry, so a token that leaks once stays valid indefinitely and the session cannot be timed out server-side.",
+      "remediation": "Issue short-lived tokens with an exp claim, refresh them server-side, and keep a server-side session or revocation store so logout and compromise can invalidate a token.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "no-expiry",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V6 Authentication",
+        "ASVS 5.0 V7 Session Management",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.2",
+        "ISO 27001:2022 A.5.17 Authentication information",
+        "ISO 27001:2022 A.8.5 Secure authentication"
+      ]
+    },
+    "f3ecd32d27a1b83b2b15d19b45954c8a413219c6718a60a744b1b32ec2e97fbe": {
+      "id": "f3ecd32d27a1b83b2b15d19b45954c8a413219c6718a60a744b1b32ec2e97fbe",
+      "check_id": "A02-VERSION-LEAK",
+      "title": "Server or framework version disclosed",
+      "owasp_category": "A02:2025 Security Misconfiguration",
+      "cwe": "CWE-200",
+      "wstg": "WSTG-INFO-08",
+      "asset": "marketing-site",
+      "location": {
+        "method": "GET",
+        "route": "/",
+        "parameter": ""
+      },
+      "severity": "Medium",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 6.3
+      },
+      "priority": {
+        "score": 3.5,
+        "band": "P3",
+        "factors": {
+          "cvss": 6.3,
+          "criticality": 0.7,
+          "sensitivity": 0.8
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "server: nginx/1.30.8",
+      "evidence": [],
+      "impact": "The exact server and framework versions are published in headers or error pages, letting an attacker look up version-specific exploits instead of probing blindly.",
+      "remediation": "Turn off version banners (server_tokens off, remove X-Powered-By) and replace framework debug error pages with a generic handler that reveals no version.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/",
+            "role": "anonymous",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "version-leak",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V13 Configuration",
+        "ASVS 5.0 V3.4 Browser Security Mechanism Headers",
+        "ASVS 5.0 V3.3 Cookie Setup",
+        "SOC 2 CC7.1",
+        "SOC 2 CC8.1",
+        "ISO 27001:2022 A.8.9 Configuration management"
+      ]
+    },
+    "f62feca233e436d64b1c2435f771fbd660e2068f58c163d665e5988ffc06078f": {
+      "id": "f62feca233e436d64b1c2435f771fbd660e2068f58c163d665e5988ffc06078f",
+      "check_id": "A04-SENSITIVE-DATA",
+      "title": "API response exposes secret-shaped data",
+      "owasp_category": "A04:2025 Cryptographic Failures",
+      "cwe": "CWE-200",
+      "wstg": "WSTG-CRYP-03",
+      "asset": "client-portal",
+      "location": {
+        "method": "GET",
+        "route": "/rest/saveLoginIp",
+        "parameter": ""
+      },
+      "severity": "High",
+      "cvss": {
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+        "score": 7.1
+      },
+      "priority": {
+        "score": 7.1,
+        "band": "P2",
+        "factors": {
+          "cvss": 7.1,
+          "criticality": 1.0,
+          "sensitivity": 1.0
+        }
+      },
+      "confidence": "firm",
+      "verification_status": "reproduced",
+      "signal": "response carries stored secret-shaped field(s): password",
+      "evidence": [],
+      "impact": "API responses return stored secrets such as other users' password hashes and deluxe tokens, which an attacker can harvest directly for offline cracking or account takeover.",
+      "remediation": "Strip secret fields (password hashes, tokens, TOTP secrets) from API serializers so they never leave the server, and review each endpoint's response against least-privilege.",
+      "replay": {
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/rest/saveLoginIp",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          },
+          {
+            "method": "GET",
+            "path": "/rest/saveLoginIp",
+            "role": "customer_a",
+            "body": null,
+            "content_type": null
+          }
+        ],
+        "oracle": "sensitive-field",
+        "args": {},
+        "replay_limit": null
+      },
+      "lifecycle_status": "new",
+      "first_seen": "2026-12-01T20:56:12+00:00",
+      "last_seen": "2026-12-01T20:56:12+00:00",
+      "escalated": false,
+      "retest": null,
+      "compliance": [
+        "ASVS 5.0 V9 Self-contained Tokens",
+        "ASVS 5.0 V11 Cryptography",
+        "ASVS 5.0 V14 Data Protection",
+        "SOC 2 CC6.1",
+        "SOC 2 CC6.7",
+        "ISO 27001:2022 A.8.24 Use of cryptography",
+        "ISO 27001:2022 A.8.12 Data leakage prevention"
+      ]
+    }
+  },
+  "routes": {
+    "client-portal": [
+      "/api/Addresss",
+      "/api/BasketItems",
+      "/api/Cards",
+      "/api/Challenges",
+      "/api/Complaints",
+      "/api/Deliverys",
+      "/api/Feedbacks",
+      "/api/Hints",
+      "/api/Products",
+      "/api/Quantitys",
+      "/api/Recycles",
+      "/api/SecurityAnswers",
+      "/api/SecurityQuestions",
+      "/api/Users",
+      "/assets/public/favicon_js.ico",
+      "/chunk-3CyVWL1v.js",
+      "/chunk-CE5v8pBj.js",
+      "/chunk-CajNVifV.js",
+      "/main.js",
+      "/polyfills.js",
+      "/rest/2fa/disable",
+      "/rest/2fa/setup",
+      "/rest/2fa/status",
+      "/rest/2fa/verify",
+      "/rest/admin",
+      "/rest/basket/{param}",
+      "/rest/basket/{param}/checkout",
+      "/rest/basket/{param}/coupon/{param}",
+      "/rest/captcha",
+      "/rest/chat",
+      "/rest/continue-code",
+      "/rest/continue-code-findIt",
+      "/rest/continue-code-findIt/apply",
+      "/rest/continue-code-fixIt",
+      "/rest/continue-code-fixIt/apply",
+      "/rest/continue-code/apply",
+      "/rest/country-mapping",
+      "/rest/deluxe-membership",
+      "/rest/image-captcha",
+      "/rest/languages",
+      "/rest/memories",
+      "/rest/order-history",
+      "/rest/passkey",
+      "/rest/products",
+      "/rest/products/search",
+      "/rest/repeat-notification",
+      "/rest/saveLoginIp",
+      "/rest/tags",
+      "/rest/track-order",
+      "/rest/user",
+      "/rest/user/authentication-details",
+      "/rest/user/change-password",
+      "/rest/user/login",
+      "/rest/user/reset-password",
+      "/rest/user/security-question",
+      "/rest/user/whoami",
+      "/rest/wallet/balance",
+      "/rest/web3",
+      "/rolldown-runtime-kqx1xuJ_.js",
+      "/scripts.js",
+      "/styles.css"
+    ],
+    "marketing-site": [
+      "/",
+      "/about.html",
+      "/assets/docs/",
+      "/contact.html",
+      "/css/site.css"
+    ]
+  }
+}
