@@ -29,7 +29,7 @@
       },
       "confidence": "certain",
       "verification_status": "reproduced",
-      "signal": "HTTP 500 to GET /api/sentinel-8106d3bea8fe: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'",
+      "signal": "HTTP 500 to GET /api/sentinel-6ef4d8a17107: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'",
       "evidence": [],
       "impact": "Unexpected input makes the server reveal internal file paths, code structure and framework versions, which shortens an attacker's path to a targeted exploit.",
       "remediation": "Handle errors in one global handler that returns a generic message and a correlation id, log details server-side only, disable framework debug error pages, and answer malformed or oversized input with a 4xx instead of an exception.",
@@ -49,7 +49,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -123,7 +123,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -186,7 +186,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -254,7 +254,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -317,7 +317,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -378,7 +378,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -429,14 +429,14 @@
             "method": "POST",
             "path": "/api/Feedbacks",
             "role": "anonymous",
-            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 6, \"captcha\": \"4\"}",
+            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 6, \"captcha\": \"16\"}",
             "content_type": "application/json"
           },
           {
             "method": "POST",
             "path": "/api/Feedbacks",
             "role": "anonymous",
-            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 6, \"captcha\": \"4\"}",
+            "body": "{\"comment\": \"sentinel anti-automation probe {{random}}\", \"rating\": 1, \"captchaId\": 6, \"captcha\": \"16\"}",
             "content_type": "application/json"
           }
         ],
@@ -446,7 +446,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -508,7 +508,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -571,7 +571,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -646,7 +646,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -706,7 +706,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -774,7 +774,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -838,7 +838,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -909,7 +909,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -972,7 +972,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1013,7 +1013,7 @@
       },
       "confidence": "certain",
       "verification_status": "reproduced",
-      "signal": "HTTP 500 to GET /rest/sentinel-1fb3293bbeda: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node_modules/raw-body/index.js:163:17'",
+      "signal": "HTTP 500 to GET /rest/sentinel-399ab2539c58: stack frame '/juice-shop/build/routes/angular.js:18:18', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/server.js:360:33', framework version 'Express ^4.22.1'; HTTP 500 to POST /rest/user/login: stack frame '/juice-shop/build/lib/insecurity.js:56:64', framework version 'Express ^4.22.1'; HTTP 413 to POST /rest/user/login: stack frame '/juice-shop/node_modules/raw-body/index.js:163:17'",
       "evidence": [],
       "impact": "Unexpected input makes the server reveal internal file paths, code structure and framework versions, which shortens an attacker's path to a targeted exploit.",
       "remediation": "Handle errors in one global handler that returns a generic message and a correlation id, log details server-side only, disable framework debug error pages, and answer malformed or oversized input with a 4xx instead of an exception.",
@@ -1054,7 +1054,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1114,7 +1114,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1196,7 +1196,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1257,7 +1257,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1318,7 +1318,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1382,7 +1382,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1423,7 +1423,7 @@
       },
       "confidence": "firm",
       "verification_status": "reproduced",
-      "signal": "/api/sentinel-3fb599f5529d error page: Express ^4.22.1; /rest/sentinel-0329c1f286d1 error page: Express ^4.22.1",
+      "signal": "/api/sentinel-5d5eef4c6aec error page: Express ^4.22.1; /rest/sentinel-28116f767beb error page: Express ^4.22.1",
       "evidence": [],
       "impact": "The exact server and framework versions are published in headers or error pages, letting an attacker look up version-specific exploits instead of probing blindly.",
       "remediation": "Turn off version banners (server_tokens off, remove X-Powered-By) and replace framework debug error pages with a generic handler that reveals no version.",
@@ -1457,7 +1457,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1525,7 +1525,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1584,7 +1584,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1654,7 +1654,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1717,7 +1717,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1780,7 +1780,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1848,7 +1848,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1911,7 +1911,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -1974,7 +1974,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2133,7 +2133,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2201,7 +2201,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2265,7 +2265,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2327,7 +2327,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2395,7 +2395,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2460,7 +2460,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2521,7 +2521,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2582,7 +2582,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
@@ -2650,7 +2650,7 @@
       },
       "lifecycle_status": "recurring",
       "first_seen": "2026-12-01T20:56:12+00:00",
-      "last_seen": "2026-12-09T16:30:52+00:00",
+      "last_seen": "2026-12-10T18:00:53+00:00",
       "escalated": false,
       "retest": null,
       "compliance": [
