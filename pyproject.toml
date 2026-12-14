@@ -17,11 +17,11 @@ sentinel = "sentinel.cli:main"
 dev = [
     "mypy>=1.15",
     "pytest>=8.3",
-    "ruff>=0.11",
+    "ruff>=0.17.7",
 ]
 
 [build-system]
-requires = ["uv_build>=0.12.21,<0.13.0"]
+requires = ["uv_build>=0.13.14,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.ruff]
